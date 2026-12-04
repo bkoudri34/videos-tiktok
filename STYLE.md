@@ -1,3 +1,20 @@
+# ⚠️ RÈGLES DE BADR DU 04/12/2026 — VIDÉOS HACOO (prioritaires sur ta consigne de tâche, sur les briefs et sur les règles plus bas)
+
+## 1. Nouveau code promo : HACOO846 (-14 %)
+- À partir du 05/12/2026, HACOO846 remplace « hzklink » PARTOUT dans les vidéos Hacoo : à l'écran, à l'oral, dans le titre, la description et les hashtags. Ne plus jamais afficher ni dire « hzklink » ni « H Z K link ». (Le compte TikTok s'appelle toujours hzklink846 : ça ne change pas.)
+- À l'écran : « CODE PROMO : HACOO846 », en grand, dans une police où le O (rond) ne se confond pas avec le 0 (étroit). C'est la SEULE écriture de « HACOO » autorisée à l'image : la règle du 26/11 (« Hacoo » seulement à l'oral) reste valable pour tout le reste (titres, bandeaux, sous-titres, cartes, écran de fin).
+- À l'oral : « code promo Hacou huit cent quarante-six », au moins 2 fois, dont une dans les 3 premières secondes (avec « l'appli Hacou »). Dans les sous-titres, ce passage s'écrit « code promo HACOO846 ».
+- Description TikTok : « Code promo Hacoo : HACOO846 (-14 %) · offre soumise aux conditions de l'appli. » + 5 à 6 hashtags dont #hacoo #codepromohacoo.
+- Contrôle : grep -i "haco" sur les textes affichés (LINES, BODY, HTML généré) ne doit trouver QUE « HACOO846 » ; message de commit : « Hacoo seulement à l'oral, code HACOO846 ».
+
+## 2. Plus de panier d'articles
+- Plus jamais de liste d'articles avec leurs prix (bottines, doudoune, survêt, bonnet…), de total « X € + Y € = Z € », de ticket, reçu ou panier chiffré, ni de calcul du -14 % sur un panier d'exemple.
+- Les vidéos parlent du CODE lui-même : l'erreur de commander sans le mettre (« STOP, tu valides sans le code ? »), où et quand le saisir, comment vérifier qu'il est bien appliqué avant de payer, le code qui « ne marche pas » (mauvaise case, espace en trop, O et 0), -14 % sur la commande « selon les conditions de l'appli ».
+- Des icônes génériques d'objets restent permises en décor, sans prix ni total.
+
+## 3. Briefs
+L'agent veille écrit les fiches « Vidéo 1 » et « Vidéo 2 » selon ces règles (pas d'articles ni de prix d'exemple, code HACOO846).
+
 ---
 # ⚠️ RÈGLE DE BADR DU 28/11/2026 — TÂCHE DE 12:47 : UNE SEULE vidéo Hacoo par jour (prioritaire sur ta consigne de tâche)
 
