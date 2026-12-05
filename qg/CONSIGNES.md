@@ -3,7 +3,7 @@
 Ces vidéos sont fabriquées par la routine « Vidéos QG », à part de la routine Claude chat (qui continue seule avec `videos/`). Elles ne sont ni programmées ni publiées : elles sont livrées à Badr.
 
 ## Styles et voix
-1 vidéo par jour (règle de Badr du 28/11/2026). Varier : style et voix différents de la veille, choisis dans qg/STYLES.md et qg/VOIX.md (au moins 1 jour sur 2 en « personnages blancs », V3 « nuit & or » au plus 1 jour sur 3).
+2 vidéos par jour (règle de Badr du 04/12/2026), dont 1 F18. Varier : 2 styles et 2 voix différents dans la journée, et différents de la veille, choisis dans qg/STYLES.md et qg/VOIX.md (au moins 1 vidéo sur 2 en « personnages blancs », V3 « nuit & or » au plus 1 vidéo sur 3).
 
 ## Rangement
 - Vidéos : `videos-qg/AAAA-MM-JJ/<n>_<sujet>_<format>.mp4` ; légendes : `videos-qg/AAAA-MM-JJ/LEGENDES.md` ; journal : `qg/QUALITE.md`.
