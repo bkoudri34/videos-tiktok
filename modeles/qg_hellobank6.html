@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8">
+<title>QG Hello bank F18 ecran</title>
+
+<style>
+:root{--bg:#e8ebf7}
+/* Style E « Écran d'appli en gros plan » (vidéos QG) : bureau clair bleu-gris, gros téléphone dessiné (sans logo),
+   doigt qui tape (ondulation), zoom « punch » sur la case importante, barre de recherche « parrainage <banque> » en haut,
+   étapes 1-2-3-4 en pastilles, sous-titres blancs cerclés de noir. Hors des zones TikTok : 200 px du haut, 150 px de droite, 380 px du bas. */
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#e6edf5}
+body{font-family:'Inter',sans-serif;color:#0f172a;-webkit-font-smoothing:antialiased}
+#stage{position:absolute;inset:0;overflow:hidden;background:#e6edf5}
+#cam{position:absolute;inset:0;transform-origin:470px 900px}
+#bgtex{position:absolute;inset:0;background:radial-gradient(circle at 1px 1px,rgba(15,23,42,.10) 2px,transparent 2.5px) 0 0/44px 44px,linear-gradient(160deg,#f3f7fb 0%,#dfe8f2 60%,#d3dfec 100%)}
+.abs{position:absolute}
+.scene{position:absolute;left:0;top:0;width:1080px;height:1920px}
+#grain{position:absolute;inset:-200px;opacity:.035;mix-blend-mode:multiply;pointer-events:none}
+#vig{position:absolute;inset:0;background:radial-gradient(120% 90% at 45% 45%,rgba(0,0,0,0) 62%,rgba(20,40,80,.16) 100%)}
+#flash{position:absolute;inset:0;background:#fff;opacity:0}
+#sub{position:absolute;left:40px;top:1395px;width:880px;text-align:center;font:900 66px/1.1 'Inter',sans-serif;color:#fff;-webkit-text-stroke:10px #0f172a;letter-spacing:1px;paint-order:stroke fill;transform-origin:50% 50%;z-index:9}
+#sub em{font-style:normal;color:#ffd43b}
+#sub i{font-style:normal;color:#ff6b6b}
+/* barre de recherche (mot-clé visible dès 0 s) */
+.search{position:absolute;left:70px;top:212px;width:800px;height:96px;border-radius:48px;background:#fff;border:4px solid #0f172a;display:flex;align-items:center;padding:0 30px;gap:20px;font:800 44px Inter;box-shadow:0 10px 0 rgba(15,23,42,.15);z-index:8;white-space:nowrap}
+.search svg{flex:none}
+.search .q{color:#0f172a}
+.search .cur{width:4px;height:52px;background:#2563eb}
+/* téléphone en gros plan */
+.ph{position:absolute;left:110px;top:400px;width:720px;height:1500px;border-radius:96px;background:#0f172a;padding:22px;box-shadow:30px 40px 60px rgba(15,23,42,.28)}
+.ph .sc{position:absolute;inset:22px;border-radius:76px;background:#fff;overflow:hidden}
+.ph .isl{position:absolute;left:290px;top:40px;width:140px;height:40px;border-radius:20px;background:#0f172a;z-index:3}
+.ph .bar{position:absolute;left:0;right:0;top:0;height:120px;display:flex;align-items:flex-end;justify-content:space-between;padding:0 64px 14px;font:800 28px Inter;color:#0f172a}
+.ap{position:absolute;left:52px;right:52px;top:140px}
+.ap .hd{display:flex;align-items:center;gap:18px;font:900 44px Inter;margin-bottom:30px}
+.ap .bk{width:60px;height:60px;border-radius:30px;background:#eef2f7;display:flex;align-items:center;justify-content:center;font:900 34px Inter;color:#64748b}
+.ap .lb{font:700 30px Inter;color:#64748b;margin:20px 0 10px}
+.ap .fd{height:104px;border-radius:24px;border:4px solid #cbd5e1;display:flex;align-items:center;padding:0 26px;font:800 40px Inter;white-space:nowrap;background:#f8fafc}
+.ap .fd.on{border-color:#2563eb;background:#eff6ff}
+.ap .ok{margin-left:auto;color:#16a34a;font:900 40px Inter}
+.ap .btn{height:112px;border-radius:56px;background:#2563eb;color:#fff;font:900 40px Inter;display:flex;align-items:center;justify-content:center;margin-top:34px;white-space:nowrap}
+.ap .gl{height:24px;border-radius:12px;background:#e2e8f0;margin:16px 0}
+.ap .big{font:900 150px/1 Inter;letter-spacing:-4px;margin:10px 0}
+.ap .row{display:flex;align-items:center;gap:22px;height:104px;border-bottom:3px solid #eef2f7;font:800 38px Inter;white-space:nowrap}
+.ap .row .n{width:64px;height:64px;border-radius:32px;background:#0f172a;color:#fff;display:flex;align-items:center;justify-content:center;font:900 34px Inter;flex:none}
+.ap .row .v{margin-left:auto;font:900 40px Inter;color:#16a34a}
+.ap .tg{width:120px;height:68px;border-radius:34px;background:#cbd5e1;position:relative;margin-left:auto;flex:none}
+.ap .tg i{position:absolute;left:6px;top:6px;width:56px;height:56px;border-radius:28px;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+.ap .tg.on{background:#16a34a}.ap .tg.on i{left:58px}
+/* pastille d'étape, gain, autocollant */
+.step{position:absolute;left:70px;top:326px;height:64px;padding:0 26px;border-radius:32px;background:#0f172a;color:#fff;font:900 34px Inter;display:flex;align-items:center;gap:12px;letter-spacing:1px;z-index:8;white-space:nowrap}
+.step b{color:#ffd43b}
+.gain{position:absolute;padding:14px 30px;border-radius:30px;background:#16a34a;color:#fff;font:900 70px Inter;box-shadow:0 12px 0 #0f5f2c;white-space:nowrap;z-index:7}
+.stk{position:absolute;padding:12px 28px;border-radius:18px;background:#ffd43b;border:5px solid #0f172a;font:900 58px Inter;color:#0f172a;box-shadow:8px 8px 0 #0f172a;white-space:nowrap;z-index:7}
+.cal{display:flex;gap:18px;margin-top:20px}
+.cal .m{flex:1;height:200px;border-radius:24px;border:4px solid #cbd5e1;display:flex;flex-direction:column;align-items:center;justify-content:center;font:800 32px Inter;color:#64748b;gap:8px}
+.cal .m b{font:900 44px Inter;color:#16a34a}
+.endc{position:absolute;left:80px;top:420px;width:780px;padding:36px 30px 34px;border-radius:44px;background:#0f172a;color:#fff;text-align:center;box-shadow:0 24px 50px rgba(15,23,42,.35);z-index:8}
+.endc .k{font:900 42px Inter;letter-spacing:1px}
+.endc .c{display:inline-block;white-space:nowrap;margin:16px 0;font:900 74px Inter;background:#ffd43b;color:#0f172a;padding:2px 24px;border-radius:16px}
+.endc .d{font:800 38px Inter}
+.endc .b{margin-top:16px;font:800 30px Inter;color:#93c5fd}
+.cond{position:absolute;left:80px;width:780px;font:600 25px/1.35 Inter;color:#334155;text-align:center;background:rgba(255,255,255,.92);border-radius:24px;padding:18px 22px;z-index:8}
+/* doigt + ondulation */
+.hand{position:absolute;width:150px;height:190px;z-index:10;pointer-events:none}
+.rip{position:absolute;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;border:6px solid #2563eb;opacity:0;z-index:9}
+.zm{position:absolute;inset:0}
+
+
+html,body,#stage{background:#e8ebf7}
+#bgtex{background:radial-gradient(circle at 1px 1px,rgba(79,70,229,.13) 2px,transparent 2.5px) 0 0/40px 40px,linear-gradient(165deg,#f4f5fd 0%,#e3e6f6 55%,#d3d8ef 100%)}
+#vig{background:radial-gradient(120% 90% at 45% 45%,rgba(0,0,0,0) 62%,rgba(30,30,100,.16) 100%)}
+.ment{position:absolute;left:30px;top:206px;width:870px;padding:10px 14px;border-radius:18px;background:#1f2937;color:#fff;font:800 33px/1.25 Inter;text-align:center;z-index:12}
+.search{top:306px;border-color:#2a2a6b}
+.search .cur{background:#4f46e5}
+.step{top:416px;background:#2a2a6b}
+.ph{top:490px;background:#2a2a6b}
+.ph .isl{background:#2a2a6b}
+#sub{left:60px;width:840px;font-size:62px;-webkit-text-stroke:0;text-shadow:5px 0 0 #0f172a,-5px 0 0 #0f172a,0 5px 0 #0f172a,0 -5px 0 #0f172a,4px 4px 0 #0f172a,-4px 4px 0 #0f172a,4px -4px 0 #0f172a,-4px -4px 0 #0f172a,0 9px 0 #0f172a}
+.rip{border-color:#4f46e5}
+.ap .btn{background:#4f46e5}
+.hi{font:900 46px Inter;margin-bottom:22px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.tl{height:196px;border-radius:30px;background:#f1f2fb;border:4px solid #d9dcf0;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:10px;font:800 34px Inter;color:#334155}
+.tl span{font-size:60px;line-height:1}
+.tl.par{background:#eef2ff;border-color:#4f46e5;color:#4f46e5;box-shadow:0 0 0 8px rgba(15,118,110,.18)}
+.mail{border-radius:28px;border:4px solid #d9dcf0;background:#fafaff;padding:22px 24px;margin-bottom:22px}
+.mail small{display:block;font:700 26px Inter;color:#94a3b8}
+.mail b{display:block;font:900 38px/1.2 Inter;margin-top:6px}
+.mail p{font:700 28px/1.3 Inter;color:#64748b;margin-top:6px}
+.ck{display:flex;align-items:center;gap:20px;height:100px;border-radius:24px;border:4px solid #d1fae5;background:#f0fdf4;padding:0 24px;font:800 36px Inter;margin:16px 0;white-space:nowrap}
+.ck i{width:58px;height:58px;border-radius:50%;background:#16a34a;color:#fff;font:900 34px/58px Inter;text-align:center;font-style:normal;flex:none}
+.fr{display:flex;align-items:center;gap:20px;height:104px;border-bottom:3px solid #e4e6f4;font:800 36px Inter;white-space:nowrap}
+.fr .av{width:66px;height:66px;border-radius:50%;flex:none}
+.fr .ok{margin-left:auto;color:#16a34a;font:900 34px Inter}
+.chip{position:absolute;padding:12px 24px;border-radius:20px;background:#fff;border:4px solid #2a2a6b;font:800 32px Inter;white-space:nowrap;z-index:7;box-shadow:6px 6px 0 #2a2a6b}
+.slots{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin:26px 0 10px}
+.slots i{height:120px;border-radius:24px;border:4px dashed #b9bfe0;background:#f6f7fd;position:relative;font-style:normal}
+.slots i b{position:absolute;left:50%;top:50%;width:70px;height:70px;margin:-35px 0 0 -35px;border-radius:50%}
+.lim{border-radius:24px;background:#2a2a6b;color:#fff;padding:20px 24px;font:900 38px/1.25 Inter;text-align:center;margin-top:24px}
+.lim small{display:block;font:700 26px Inter;color:#c7d2fe;margin-top:6px}
+.redst{position:absolute;padding:10px 26px;border-radius:16px;border:6px solid #dc2626;color:#dc2626;background:rgba(255,255,255,.94);font:900 54px Inter;white-space:nowrap;z-index:8}
+.tree{position:relative;height:420px}
+.tree .me{position:absolute;left:186px;top:0;width:200px;height:200px;border-radius:50%;background:#2a2a6b;color:#fff;font:900 44px/200px Inter;text-align:center}
+.tree .f{position:absolute;top:250px;width:150px;text-align:center;font:800 28px Inter;color:#334155}
+.tree .f b{display:block;width:120px;height:120px;margin:0 auto 10px;border-radius:50%;border:5px solid #16a34a}
+.tree svg{position:absolute;left:0;top:0}
+.lvl{border-radius:22px;background:#fef3c7;border:4px solid #2a2a6b;padding:16px 22px;font:900 36px Inter;text-align:center}
+.inp{height:110px;border-radius:26px;border:4px solid #4f46e5;background:#eef2ff;display:flex;align-items:center;padding:0 28px;font:800 40px Inter;color:#94a3b8;white-space:nowrap;margin-top:16px}
+.inp .c2{width:4px;height:56px;background:#4f46e5;margin-left:6px}
+.chat{position:absolute;left:80px;top:500px;width:780px;border-radius:44px;background:#fff;border:5px solid #2a2a6b;box-shadow:12px 12px 0 #2a2a6b;padding:30px 30px 34px;z-index:7}
+.chat .h{display:flex;align-items:center;gap:18px;font:900 36px Inter;padding-bottom:18px;border-bottom:3px solid #e4e6f4}
+.chat .h i{width:64px;height:64px;border-radius:50%;background:#f4a261;flex:none}
+.bb{max-width:560px;margin-top:24px;padding:20px 28px;border-radius:34px;font:800 38px/1.25 Inter}
+.bb.you{background:#e4e6f4;border-bottom-left-radius:8px}
+.bb.me{margin-left:auto;background:#4f46e5;color:#fff;border-bottom-right-radius:8px}
+.cond{top:1000px;font-size:31px;line-height:1.3}
+
+</style></head><body>
+<div id="stage">
+ <div id="cam">
+  <div id="bgtex" class="abs"></div>
+<div class="ment">Lien de parrainage : je touche une prime<br>Offre soumise à conditions</div><div class="search"><svg width="50" height="50" viewBox="0 0 50 50"><circle cx="21" cy="21" r="14" fill="none" stroke="#0f172a" stroke-width="6"/><path d="M31 31 L44 44" stroke="#0f172a" stroke-width="7" stroke-linecap="round"/></svg><span class="q">parrainage hello bank</span><span class="cur" id="cur"></span></div>
+  <div class="scene" data-s="0">
+   <div class="zm" data-zg="0.1" data-zs="1.12" style="transform-origin:620px 1080px"><div class="ph"><div class="sc"><div class="isl"></div><div class="bar"><span>9:41</span><span>●●● ▮</span></div><div class="ap"><div class="hi">Mon espace 👋</div>
+     <div class="tiles"><div class="tl"><span>💳</span>Ma carte</div><div class="tl"><span>📊</span>Mes comptes</div>
+     <div class="tl"><span>🐷</span>Épargne</div><div class="tl par"><span>🤝</span>Parrainer</div></div>
+     <div class="gl" style="width:70%;margin-top:40px"></div><div class="gl" style="width:45%"></div></div></div></div></div>
+   <div class="hand" data-tap="0.1" data-fx0="260" data-fy0="420" style="left:559px;top:1079px"><svg width="150" height="190" viewBox="0 0 150 190"><path d="M52 18 Q52 4 66 4 Q80 4 80 18 L80 84 Q84 72 98 74 Q110 76 110 90 Q116 80 128 84 Q140 88 138 104 L136 132 Q132 176 92 184 L70 186 Q40 184 28 156 L10 112 Q4 98 16 92 Q28 88 36 100 L52 124 Z" fill="#fff" stroke="#0f172a" stroke-width="7" stroke-linejoin="round"/>
+<path d="M80 84 L80 112 M110 90 L110 116" stroke="#0f172a" stroke-width="5" stroke-linecap="round"/></svg></div><div class="rip" data-rip="0.1" style="left:625px;top:1085px"></div><i class="abs" data-g="0.1" data-fx="tap"></i>
+   <div class="stk" style="left:440px;top:462px;transform:rotate(4deg);font-size:44px">UNE FOIS CLIENT</div></div>
+  <div class="scene" data-s="1" data-in="right"><div class="step">ÉTAPE <b>1/4</b> · JE TE PARRAINE</div>
+   <div class="zm" data-zg="1.2" data-zs="1.06" style="transform-origin:470px 1100px"><div class="ph"><div class="sc"><div class="isl"></div><div class="bar"><span>9:41</span><span>●●● ▮</span></div><div class="ap"><div class="hd"><span class="bk">‹</span>Messages</div>
+     <div class="mail" data-g="1.0" data-fx="up"><small>en privé · de @htm.invest</small><b>Invitation de parrainage</b><p>Ouvre ton compte avec ce lien</p></div>
+     <div class="ck" data-g="1.1" data-fx="left"><i>✓</i>Compte ouvert</div>
+     <div class="ck" data-g="1.2" data-fx="left"><i>✓</i>Conditions remplies</div></div></div></div></div>
+   <div class="chip" style="left:470px;top:1240px;transform:rotate(-3deg)" data-g="1.2" data-fx="pop">tu es client ✓</div></div>
+  <div class="scene" data-s="2" data-in="right"><div class="step">ÉTAPE <b>2/4</b> · TU INVITES TES AMIS</div>
+   <div class="zm" data-zg="2.2" data-zs="1.05" style="transform-origin:470px 1000px"><div class="ph"><div class="sc"><div class="isl"></div><div class="bar"><span>9:41</span><span>●●● ▮</span></div><div class="ap"><div class="hd"><span class="bk">‹</span>Espace parrainage</div><div class="fr" data-g="2.0" data-fx="left"><i class="av" style="background:#f4a261"></i>Léa<span class="ok">✓ invité</span></div><div class="fr" data-g="2.1" data-fx="left"><i class="av" style="background:#90be6d"></i>Yanis<span class="ok">✓ invité</span></div><div class="fr" data-g="2.1" data-fx="left"><i class="av" style="background:#7cc6fe"></i>Inès<span class="ok">✓ invité</span></div><div class="btn" data-g="2.0" data-fx="fade">Inviter un ami</div></div></div></div></div>
+   <div class="hand" data-tap="2.0" data-fx0="300" data-fy0="380" style="left:404px;top:1144px"><svg width="150" height="190" viewBox="0 0 150 190"><path d="M52 18 Q52 4 66 4 Q80 4 80 18 L80 84 Q84 72 98 74 Q110 76 110 90 Q116 80 128 84 Q140 88 138 104 L136 132 Q132 176 92 184 L70 186 Q40 184 28 156 L10 112 Q4 98 16 92 Q28 88 36 100 L52 124 Z" fill="#fff" stroke="#0f172a" stroke-width="7" stroke-linejoin="round"/>
+<path d="M80 84 L80 112 M110 90 L110 116" stroke="#0f172a" stroke-width="5" stroke-linecap="round"/></svg></div><div class="rip" data-rip="2.0" style="left:470px;top:1150px"></div><i class="abs" data-g="2.0" data-fx="tap"></i>
+   <div class="chip" style="left:130px;top:1290px" data-g="2.2" data-fx="pop">1 prime par ami · si conditions remplies</div></div>
+  <div class="scene" data-s="3" data-in="up"><div class="step">ÉTAPE <b>3/4</b> · LE PLAFOND</div>
+   <div class="zm" data-zg="3.1" data-zs="1.16" style="transform-origin:470px 860px"><div class="ph"><div class="sc"><div class="isl"></div><div class="bar"><span>9:41</span><span>●●● ▮</span></div><div class="ap"><div class="hd"><span class="bk">‹</span>Mes parrainages</div>
+     <div class="lb">Cette année</div>
+     <div class="slots"><i><b data-g="3.0" data-fx="pop" style="background:#f4a261"></b></i><i><b data-g="3.1" data-fx="pop" style="background:#90be6d"></b></i><i><b data-g="3.2" data-fx="pop" style="background:#7cc6fe"></b></i><i><b data-g="3.3" data-fx="pop" style="background:#e5989b"></b></i><i><b data-g="3.4" data-fx="pop" style="background:#cdb4db"></b></i></div>
+     <div class="lim" data-g="3.2" data-fx="pop">Plafond fixé par la banque<small>limite de parrainages par année glissante</small></div></div></div></div></div>
+   <div class="stk" style="left:90px;top:1112px;transform:rotate(-4deg)" data-g="3.0" data-fx="stamp">PRIME PAR AMI</div>
+   <div class="chip" style="left:90px;top:1218px;font-size:31px" data-g="3.3" data-fx="pop">seulement si <b>chacun</b> remplit les conditions</div>
+   <div class="redst" style="left:430px;top:1292px;transform:rotate(-5deg)" data-g="3.6" data-fx="stamp">PAS GARANTI</div></div>
+  <div class="scene" data-s="4" data-in="right"><div class="step">ÉTAPE <b>4/4</b> · UN SEUL NIVEAU</div>
+   <div class="ph"><div class="sc"><div class="isl"></div><div class="bar"><span>9:41</span><span>●●● ▮</span></div><div class="ap"><div class="hd"><span class="bk">‹</span>Mes filleuls</div>
+     <div class="tree"><div class="me" data-g="4.0" data-fx="pop">TOI</div><div class="f" style="left:25px" data-g="4.1" data-fx="up"><b style="background:#f4a261"></b>ami 1</div><div class="f" style="left:211px" data-g="4.1" data-fx="up"><b style="background:#90be6d"></b>ami 2</div><div class="f" style="left:397px" data-g="4.2" data-fx="up"><b style="background:#7cc6fe"></b>ami 3</div></div>
+     <div class="lvl" data-g="4.1" data-fx="pop">1 seul niveau : toi → tes amis</div></div></div></div>
+   <div class="chip" style="left:110px;top:1300px" data-g="4.2" data-fx="pop">moi : rien sur les amis de mes filleuls</div></div>
+  <div class="scene" data-s="5" data-in="pop">
+   <div class="chat" data-g="5.0" data-fx="up"><div class="h"><i></i>Ton ami</div>
+    <div class="bb you" data-g="5.0" data-fx="left">Tu peux me parrainer ?</div>
+    <div class="bb me" data-g="5.2" data-fx="right">Oui, écris-moi en privé 🤝</div></div>
+   <div class="cond" data-g="5.1" data-fx="fade">Offre soumise aux conditions en vigueur. Conditions consultées le 06/12/2026 sur hellobank.fr : prime du parrain par parrainage validé, dans la limite fixée par la banque ; opération jusqu'au 08/12/2026 à 15 h.<br><b>Lien de parrainage : je touche une prime.</b></div></div>
+  <div class="scene" data-s="6" data-in="pop">
+   <div class="ph"><div class="sc"><div class="isl"></div><div class="bar"><span>9:41</span><span>●●● ▮</span></div><div class="ap"><div class="hd"><span class="bk">‹</span>Nouvelle invitation</div>
+     <div class="lb">Prénom de ton 1<sup>er</sup> invité</div>
+     <div class="inp"><span data-g="6.1" data-fx="type">… ?</span><span class="c2" id="cur2"></span></div>
+     <div class="btn" style="background:#cbd5e1;color:#64748b">Inviter</div></div></div></div>
+   <div class="stk" style="left:100px;top:1175px;font-size:50px;transform:rotate(-3deg)" data-g="6.2" data-fx="pop">DIS-LE EN COMMENTAIRE 👇</div>
+   <div class="chip" style="left:470px;top:1060px;transform:rotate(5deg);font-size:40px" data-g="6.0" data-fx="pop">ton 1<sup>er</sup> invité ?</div></div>
+
+  <div id="sub" class="abs"></div>
+ </div>
+ <div id="flash"></div><div id="grain"></div><div id="vig"></div>
+</div>
+<script>
+// Timeline computed from the real voice-over (Speko, speed 1.08): scene starts S, subtitle groups G[scene] = [start, end, text]
+const S=[0.0, 3.508, 6.814, 9.434, 18.371, 21.129, 23.663], END=27.182;
+const G=[[[0.04, 1.206, "<em>Parrainage Hello bank</em> :"], [1.206, 2.158, "une fois client,"], [2.158, 3.528, "à toi de <em>parrainer</em>."]], [[3.548, 4.284, "Avec mon <em>lien</em>,"], [4.284, 5.279, "tu ouvres ton compte"], [5.279, 6.834, "et remplis les <em>conditions</em>."]], [[6.854, 7.622, "Puis tu invites"], [7.622, 8.398, "tes <em>amis</em> :"], [8.398, 9.454, "une prime <em>par ami</em>."]], [[9.474, 10.503, "Au <em>maximum</em>"], [10.503, 10.956, "<em>par ami</em>,"], [10.956, 13.995, "limite <em>fixée</em> par la banque,"], [13.995, 15.143, "seulement si <i>chacun</i>"], [15.143, 16.049, "de tes amis remplit"], [16.049, 16.79, "les conditions."], [16.79, 18.391, "Ce n'est <i>pas garanti</i>."]], [[18.411, 18.804, "Et moi,"], [18.804, 19.591, "je ne touche <em>rien</em>"], [19.591, 21.149, "sur les amis de mes filleuls."]], [[21.169, 21.645, "Si tu veux"], [21.645, 22.578, "que je te parraine,"], [22.578, 23.683, "écris-moi en <em>privé</em>."]], [[23.703, 24.518, "Ton premier <em>invité</em>,"], [24.518, 25.185, "ce serait qui ?"], [25.185, 26.682, "Dis-le en <em>commentaire</em>."]]];
+const CAM=0.35, PUSH=0.002;
+const HANDS=[...document.querySelectorAll('[data-tap]')].map(el=>{const [i,j]=el.dataset.tap.split('.').map(Number);return {el,i,j,fx:+el.dataset.fx0,fy:+el.dataset.fy0}});
+const RIPS=[...document.querySelectorAll('[data-rip]')].map(el=>{const [i,j]=el.dataset.rip.split('.').map(Number);return {el,i,j}});
+const ZMS=[...document.querySelectorAll('.zm[data-zg]')].map(el=>{const [i,j]=el.dataset.zg.split('.').map(Number);return {el,i,j,s:+(el.dataset.zs||1.25)}});
+function extra(t){
+ HANDS.forEach(h=>{const t0=GT(h.i,h.j);const d=t-t0;
+  if(d<-0.55){h.el.style.opacity=0;return}
+  const k=eo((d+0.55)/0.5);const press=(d>-0.05&&d<0.18)?0.86:1;
+  h.el.style.opacity=cl((d+0.55)/0.15);
+  h.el.style.transform=`translate(${(1-k)*h.fx}px,${(1-k)*h.fy}px) scale(${press})`;h.el.style.transformOrigin='44% 3%';});
+ RIPS.forEach(r=>{const d=t-GT(r.i,r.j);if(d<0||d>0.6){r.el.style.opacity=0;return}
+  r.el.style.opacity=1-d/0.6;r.el.style.transform=`scale(${1+d*7})`;});
+ ZMS.forEach(z=>{const d=t-GT(z.i,z.j);const k=d<0?0:eb(d/0.35);z.el.style.transform=`scale(${1+(z.s-1)*k})`;});
+ const c=document.getElementById('cur');if(c)c.style.opacity=(Math.floor(t*2.2)%2)?0:1;
+}
+
+const _ex=extra;extra=function(t){_ex(t);HANDS.forEach(h=>{const d=t-GT(h.i,h.j);if(d>0.7)h.el.style.opacity=Math.max(0,1-(d-0.7)/0.3);});const c=document.getElementById('cur2');if(c)c.style.opacity=(Math.floor(t*2.2)%2)?0:1;};
+
+const $=id=>document.getElementById(id);
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const eo=x=>1-Math.pow(1-cl(x),3);
+const eb=x=>{x=cl(x);const c1=1.70158,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
+// G[i][j] = start time of subtitle group j of scene i (absolute, seconds, from the real voice-over)
+const GT=(i,j)=>G[i][Math.min(j,G[i].length-1)][0];
+(function(){const c=document.createElement('canvas');c.width=c.height=512;const x=c.getContext('2d');const d=x.createImageData(512,512);
+ let s=23;for(let i=0;i<d.data.length;i+=4){s=(s*16807)%2147483647;const v=(s%255);d.data[i]=d.data[i+1]=d.data[i+2]=v;d.data[i+3]=255}
+ x.putImageData(d,0,0);$('grain').style.backgroundImage=`url(${c.toDataURL()})`;})();
+function tr(el,o,tx=0,ty=0,sc=1,rot=0){el.style.opacity=o;el.style.transform=`translate(${tx}px,${ty}px) scale(${sc}) rotate(${rot}deg)`;el.style.visibility=o<=0.001?'hidden':'visible'}
+const scenes=[...document.querySelectorAll('.scene')].map(el=>{const [a,b]=el.dataset.s.split('-').map(Number);return {el,a,b:b===undefined?a:b,inn:el.dataset.in||'up'}});
+document.querySelectorAll('[data-fx=tw]').forEach(el=>{const t=el.textContent;el.innerHTML=[...t].map(c=>`<span class=ch>${c===' '?'&nbsp;':c}</span>`).join('');});
+const CAMA=(typeof CAM!=='undefined')?CAM:1;
+const items=[...document.querySelectorAll('[data-g]')].map(el=>{const [i,j]=el.dataset.g.split('.').map(Number);return {el,i,j,fx:el.dataset.fx||'pop',cnt:el.dataset.count?Number(el.dataset.count):null,suf:el.dataset.suf||' €'}});
+const SLOW=document.querySelector('[data-slow]');
+const slowT=SLOW?GT(...SLOW.dataset.slow.split('.').map(Number)):-9;
+function itemAt(it,t,final){
+ const d=final?9:t-GT(it.i,it.j); const el=it.el;
+ if(d<0){el.style.opacity=0;el.style.visibility='hidden';return}
+ if(it.fx==='tw'){el.style.visibility='visible';el.style.opacity=1;const cs=el.querySelectorAll('.ch');const n=cs.length;const k=d/0.032;cs.forEach((c,i)=>{const v=cl(k-i,0,4)/4;c.style.opacity=v;c.style.filter=v<1?`blur(${(1-v)*8}px)`:'none';});return}
+ if(it.fx==='draw'){el.style.visibility='visible';el.style.opacity=1;el.style.strokeDashoffset=1-eo(d/0.45);return}
+ if(it.fx==='growY'){el.style.visibility='visible';el.style.opacity=1;el.style.transform=`scaleY(${cl(d/1.6)})`;return}
+ if(it.fx==='sweep'){el.style.visibility='visible';el.style.opacity=1;el.style.transform=`rotate(${-90+360*eo(d/1.4)}deg)`;return}
+ if(it.fx==='fade'){el.style.visibility='visible';el.style.opacity=cl(d/0.35);el.style.transform='none';return}
+ if(it.fx==='strike'){el.style.visibility='visible';el.style.opacity=1;el.style.transform=`scaleX(${eo(d/0.25)})`;return}
+ el.style.visibility='visible';
+ let o=cl(d/0.12),tx=0,ty=0,sc=1,rot=0;
+ if(it.fx==='pop'){sc=0.6+0.4*eb(d/0.35)}
+ else if(it.fx==='up'){ty=(1-eb(d/0.4))*160}
+ else if(it.fx==='right'){tx=(1-eb(d/0.4))*420}
+ else if(it.fx==='left'){tx=-(1-eb(d/0.4))*420}
+ else if(it.fx==='stamp'){sc=1+0.7*(1-eo(d/0.28));rot=-6*(1-eo(d/0.28))}
+ else if(it.fx==='tick'){sc=1+0.35*(1-eo(d/0.3))}
+ if(el===SLOW){const md=d;sc*=1+0.12*Math.pow(1-cl(md/1.3),2.5)}
+ if(it.fx==='type'){el.style.opacity=1;el.style.transform='none';const n=el.textContent.length,k=Math.min(n,Math.floor(cl(d/0.7)*n+0.999));el.style.clipPath=`inset(0 ${100-100*k/n}% 0 0)`;}
+ else if(it.fx==='grow'){el.style.opacity=1;el.style.transform=`scaleX(${eb(d/0.5)})`;}
+ else {el.style.opacity=o;el.style.transform=`translate(${tx}px,${ty}px) scale(${sc}) rotate(${rot}deg)`;}
+ if(it.cnt!==null){const dur=el===SLOW?1.1:0.55;el.querySelector('.v').textContent=Math.round(it.cnt*eo(d/dur))+it.suf}
+}
+function sceneAt(sc,t){
+ const t0=S[sc.a], t1=S[sc.b+1]??END;
+ const d=t-t0, o2=t-(t1-0.08);
+ if(d<0||o2>0.18){sc.el.style.opacity=0;sc.el.style.visibility='hidden';return}
+ let o=cl(d/0.1),tx=0,ty=0,s=1;
+ if(sc.a>0){ if(sc.inn==='up')ty=(1-eb(d/0.42))*520; else if(sc.inn==='right')tx=(1-eb(d/0.42))*900; else if(sc.inn==='left')tx=-(1-eb(d/0.42))*900; else if(sc.inn==='pop')s=0.7+0.3*eb(d/0.4);}
+ else o=1;
+ if(o2>0){const k=eo(o2/0.18);o*=1-k;tx-=k*260;}
+ tr(sc.el,o,tx,ty,s);
+}
+function renderAt(t){
+ const hx=(Math.sin(t*1.05)*9+Math.sin(t*3.4+2)*3)*CAMA, hy=(Math.cos(t*0.85)*7+Math.sin(t*2.7)*3)*CAMA, hr=Math.sin(t*0.6+1)*0.6*CAMA;
+ let pz=0;for(const s of S.slice(1)){const d=t-s;if(d>=0&&d<0.35)pz=Math.max(pz,(1-eo(d/0.35))*0.07*CAMA)}
+ const md=t-slowT; let mz=0; if(md>0&&md<1.4) mz=0.05*Math.sin(cl(md/1.4)*Math.PI);
+ const push=(typeof PUSH!=='undefined')?PUSH*((t-(S.filter(x=>x<=t).pop()||0))):0;
+ $('cam').style.transform=`translate(${hx}px,${hy}px) rotate(${hr}deg) scale(${1+pz+mz+push})`;
+ if($('tm')){const r=Math.max(0,END-t);$('tm').textContent='00:'+String(Math.floor(r)).padStart(2,'0')+'.'+String(Math.floor((r%1)*100)).padStart(2,'0');}
+ if($('rec'))$('rec').style.opacity=(Math.floor(t*1.6)%2)?0.25:1;
+ $('flash').style.opacity=(md>=0&&md<0.12)?0.35*(1-md/0.12):0;
+ const lp=t-(END-0.45);
+ for(const sc of scenes){ if(lp>0&&sc.a===0){tr(sc.el,eo(lp/0.25),0,0,1.06-0.06*eo(lp/0.4));} else if(lp>0){sceneAt(sc,t);const o=parseFloat(sc.el.style.opacity||0)*(1-eo(lp/0.2));sc.el.style.opacity=o;} else sceneAt(sc,t);}
+ for(const it of items) itemAt(it,t,lp>0&&it.i===0);
+ if(typeof extra==='function')extra(t);
+ // subtitles
+ let txt='',st=-1;
+ for(let i=0;i<G.length;i++)for(const [ts,te,s] of G[i]){if(t>=ts&&t<te){txt=s;st=ts}}
+ const sub=$('sub');if(sub.dataset.cur!==txt){sub.innerHTML=txt;sub.dataset.cur=txt}
+ sub.style.transform=`scale(${txt?1+0.12*(1-eo((t-st)/0.12)):1})`;sub.style.opacity=txt?1:0;
+ $('grain').style.transform=`translate(${Math.floor((Math.sin(t*91.3)*.5+.5)*180)}px,${Math.floor((Math.cos(t*77.9)*.5+.5)*180)}px)`;
+}
+renderAt(0);
+window.READY=true;
+</script></body></html>
