@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8">
+<title>QG BoursoBank F15 explainer prune</title>
+
+<style>
+:root{--bg:#140a1e}
+/* Style X « Explainer mascotte » (QG, construit le 22/11/2026 d'après la mécanique envoyée par Badr) :
+   fond anthracite chaud + motif de petits points dorés (≈ 8 %) + halo doré au centre, accent or htm.invest #d4af37,
+   blanc cassé #f4efe4, titres Anton en majuscules, mascotte « Sou » (pièce dorée), icônes plates qui surgissent,
+   sous-titre court dans une pastille sombre arrondie en bas au centre (au-dessus de la zone TikTok), mot important en or.
+   Zones de sécurité : rien d'important sous y = 1540, au-delà de x = 930, au-dessus de y = 200. */
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#0d0b09}
+body{font-family:'Inter','Noto Color Emoji',sans-serif;color:#f4efe4;-webkit-font-smoothing:antialiased}
+#stage{position:absolute;inset:0;overflow:hidden;background:#0d0b09}
+#cam{position:absolute;inset:0;transform-origin:465px 860px}
+#bgtex{position:absolute;inset:-60px;
+ background:
+  radial-gradient(46% 30% at 47% 44%,rgba(212,175,55,.16),rgba(212,175,55,0) 70%),
+  radial-gradient(circle,rgba(212,175,55,.08) 2.6px,transparent 3.2px) 0 0/38px 38px,
+  linear-gradient(180deg,#16130f 0%,#0d0b09 100%)}
+.abs{position:absolute}
+.scene{position:absolute;left:0;top:0;width:1080px;height:1920px}
+#grain{position:absolute;inset:-200px;opacity:.05;mix-blend-mode:screen;pointer-events:none}
+#vig{position:absolute;inset:0;background:radial-gradient(120% 90% at 47% 45%,rgba(0,0,0,0) 58%,rgba(0,0,0,.45) 100%)}
+#flash{position:absolute;inset:0;background:#d4af37;opacity:0;mix-blend-mode:screen}
+/* sous-titre en pastille, centré sur la zone sûre (0-930 px) */
+#sub{position:absolute;left:465px;top:1400px;translate:-50% 0;width:max-content;max-width:800px;text-align:center;
+ font:800 54px/1.15 'Inter',sans-serif;color:#f4efe4;background:rgba(18,15,11,.93);border:3px solid rgba(212,175,55,.45);
+ border-radius:46px;padding:16px 38px 18px;box-shadow:0 10px 30px rgba(0,0,0,.55);z-index:8;transform-origin:50% 50%}
+#sub em{font-style:normal;color:#d4af37}
+#sub i{font-style:normal;color:#ff8a5c}
+/* titres */
+.xt{position:absolute;left:40px;width:890px;text-align:center;font-family:'Anton',sans-serif;text-transform:uppercase;line-height:1.02;letter-spacing:1px;white-space:nowrap}
+.xt .l1{font-size:112px;color:#f4efe4}
+.xt .l2{font-size:92px;color:#d4af37}
+.uline{position:absolute}
+.uline path{fill:none;stroke:#d4af37;stroke-width:12;stroke-linecap:round}
+.dr{stroke-dasharray:1;stroke-dashoffset:1}
+.k{font-family:'Anton',sans-serif;text-transform:uppercase;letter-spacing:1px}
+/* pastilles et cartes */
+.pill{position:absolute;white-space:nowrap;font:800 44px Inter;padding:14px 34px;border-radius:44px;background:#d4af37;color:#16130f}
+.pill.dk{background:rgba(18,15,11,.92);color:#f4efe4;border:3px solid rgba(212,175,55,.6)}
+.pill.sm{font:700 30px Inter;padding:10px 24px}
+.stampx{position:absolute;font:400 150px/1 'Anton',sans-serif;color:#d4af37;border:12px solid #d4af37;border-radius:26px;padding:6px 34px 12px;white-space:nowrap}
+.lab{position:absolute;font:800 38px/1.15 Inter;color:#f4efe4;text-align:center;white-space:nowrap}
+.lab em{font-style:normal;color:#d4af37}
+.card{position:absolute;background:#f4efe4;color:#16130f;border-radius:34px;box-shadow:0 18px 40px rgba(0,0,0,.5);padding:26px 32px}
+.card .t{font:800 32px Inter;color:#6b604c;letter-spacing:.5px}
+.card .v{font:400 96px/1.05 'Anton',sans-serif;color:#16130f}
+.card .s{font:800 34px Inter}
+/* notification « virement reçu » */
+.notif{position:absolute;left:90px;width:820px;background:rgba(244,239,228,.97);color:#16130f;border-radius:38px;padding:26px 30px;display:flex;gap:26px;align-items:center;box-shadow:0 20px 50px rgba(0,0,0,.55)}
+.notif .ic{width:110px;height:110px;border-radius:28px;background:#16130f;display:flex;align-items:center;justify-content:center;flex:none}
+.notif .tx{flex:1}
+.notif .a{font:700 30px Inter;color:#6b604c}
+.notif .b{font:800 40px Inter}
+.notif .m{font:400 92px/1 'Anton',sans-serif;color:#1d8a4a}
+.cnote{position:absolute;left:90px;width:820px;text-align:center;font:800 36px Inter;color:#d4af37;white-space:nowrap}
+/* étapes */
+.steps{position:absolute;left:80px;width:540px}
+.steps .r{display:flex;align-items:center;gap:20px;height:96px;font:700 34px Inter;white-space:nowrap;color:#f4efe4}
+.steps .r b{display:inline-flex;align-items:center;justify-content:center;min-width:150px;height:74px;border-radius:37px;background:#d4af37;color:#16130f;font:400 50px 'Anton',sans-serif}
+.steps .tot{margin-top:16px;font:400 70px 'Anton',sans-serif;color:#d4af37;white-space:nowrap}
+/* fausse conversation de messagerie */
+.chat{position:absolute;left:80px;top:250px;width:840px;height:900px;border-radius:50px;background:#1c1813;border:4px solid rgba(212,175,55,.35);overflow:hidden;box-shadow:0 26px 60px rgba(0,0,0,.6)}
+.chat .hd{height:130px;display:flex;align-items:center;gap:22px;padding:0 36px;background:#241f18;border-bottom:3px solid rgba(212,175,55,.25)}
+.chat .av{width:84px;height:84px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe9a6,#d4af37 55%,#8a6a12);flex:none}
+.chat .nm{font:800 40px Inter;color:#f4efe4}
+.chat .st{font:600 26px Inter;color:#9b927f}
+.msg{position:absolute;max-width:600px;font:700 46px/1.2 Inter;padding:22px 34px;border-radius:40px;white-space:nowrap}
+.msg.me{right:40px;background:#d4af37;color:#16130f;border-bottom-right-radius:10px}
+.msg.you{left:40px;background:#f4efe4;color:#16130f;border-bottom-left-radius:10px}
+.msg .tm{display:block;font:600 22px Inter;opacity:.55;margin-top:6px;text-align:right}
+.dots{position:absolute;left:40px;background:#f4efe4;border-radius:36px;padding:24px 30px;display:flex;gap:12px}
+.dots i{width:18px;height:18px;border-radius:50%;background:#6b604c;display:block}
+.cond{position:absolute;left:80px;width:840px;font:600 23px/1.38 Inter;color:#b9ad93;text-align:center}
+.cond b{color:#f4efe4}
+/* icônes plates */
+.ico{position:absolute}
+.ico .f{fill:#d4af37}.ico .w{fill:#f4efe4}.ico .d{fill:#16130f}.ico .g{fill:#1d8a4a}.ico .r{fill:#e0633f}
+.ico .sk{fill:none;stroke:#f4efe4;stroke-width:10;stroke-linecap:round;stroke-linejoin:round}
+.emo{position:absolute;font-size:110px;line-height:1}
+/* bulle de BD de la mascotte */
+.bd{position:absolute;background:#f4efe4;color:#16130f;border-radius:50px;padding:30px 40px;font:400 76px/1.05 'Anton',sans-serif;text-transform:uppercase;text-align:center;white-space:nowrap;box-shadow:0 16px 36px rgba(0,0,0,.5)}
+.bd:after{content:'';position:absolute;left:var(--tx,90px);bottom:-46px;border:26px solid transparent;border-top:30px solid #f4efe4;border-bottom:0;transform:skewX(-18deg)}
+.bd em{font-style:normal;color:#b8901c}
+svg *{transform-box:fill-box;transform-origin:center}
+
+
+html,body,#stage{background:#140a1e}
+#bgtex{background:
+  radial-gradient(46% 30% at 47% 46%,rgba(179,136,235,.17),rgba(179,136,235,0) 70%),
+  radial-gradient(circle,rgba(200,170,245,.09) 2.6px,transparent 3.2px) 0 0/40px 40px,
+  linear-gradient(180deg,#2a1740 0%,#140a1e 100%)}
+#sub{background:rgba(14,6,22,.94);border-color:rgba(179,136,235,.55)}
+#sub em{color:#d9c2ff}
+.xt .l2{color:#d9c2ff}
+.uline path{stroke:#b388eb}
+.lab em{color:#d9c2ff}
+.ment{position:absolute;left:70px;top:208px;width:800px;padding:9px 20px;border-radius:18px;background:rgba(244,239,228,.95);color:#2a1740;font:800 30px/1.3 Inter;text-align:center;z-index:12}
+.stp{position:absolute;left:80px;display:flex;align-items:center;gap:22px;font:800 52px/1.1 Inter;white-space:nowrap;color:#f4efe4}
+.stp b{display:inline-flex;align-items:center;justify-content:center;width:92px;height:92px;border-radius:50%;background:#b388eb;color:#140a1e;font:400 58px Anton;flex:none}
+.stp em{font-style:normal;color:#d9c2ff}
+.stp.dim{opacity:.38}
+.env{position:absolute;width:300px;height:200px;background:#f4efe4;border-radius:20px;box-shadow:0 18px 40px rgba(0,0,0,.5)}
+.env:before{content:'';position:absolute;left:0;top:0;border-left:150px solid transparent;border-right:150px solid transparent;border-top:110px solid #e6dcc8}
+.env span{position:absolute;left:0;right:0;bottom:18px;text-align:center;font:400 40px Anton;color:#2a1740;letter-spacing:2px}
+.ck{position:absolute;font:800 40px Inter;color:#f4efe4;white-space:nowrap}
+.ck i{font-style:normal;display:inline-flex;align-items:center;justify-content:center;width:62px;height:62px;border-radius:16px;background:#3fae74;color:#fff;margin-right:18px;font-size:40px}
+.link{position:absolute;left:150px;width:640px;padding:28px 0;border-radius:60px;background:#f4efe4;color:#2a1740;text-align:center;font:400 78px/1 Anton;letter-spacing:2px;box-shadow:0 18px 40px rgba(0,0,0,.5)}
+.link small{display:block;font:700 28px Inter;color:#8a78a8;letter-spacing:0;margin-top:10px}
+.fr{position:absolute;width:150px;text-align:center}
+.fr .ok{display:inline-block;margin-top:6px;font:800 26px Inter;color:#140a1e;background:#3fae74;border-radius:20px;padding:4px 14px}
+.lim{position:absolute;left:110px;width:720px;border:6px solid #b388eb;border-radius:34px;padding:22px 26px;text-align:center;background:rgba(14,6,22,.7)}
+.lim .a{font:400 80px/1 Anton;color:#f4efe4}
+.lim .b{font:800 36px Inter;color:#d9c2ff;margin-top:8px}
+.lim .c{font:700 28px Inter;color:#c9bfdc;margin-top:6px}
+.bd{font-size:66px}
+.bd em{color:#7a3fc4}
+.no{position:absolute;font:400 70px Anton;color:#ff7a59;border:8px solid #ff7a59;border-radius:20px;padding:4px 26px;rotate:-8deg;white-space:nowrap}
+.qbox{position:absolute;left:80px;width:770px;background:#f4efe4;color:#2a1740;border-radius:40px;padding:34px 30px;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.55)}
+.qbox .q{font:400 84px/1.04 Anton;text-transform:uppercase}
+.qbox .c{font:800 38px Inter;color:#7a3fc4;margin-top:14px}
+.inp{position:absolute;left:80px;width:770px;height:96px;border-radius:48px;background:rgba(244,239,228,.12);border:3px solid rgba(244,239,228,.35);font:600 34px/90px Inter;color:#c9bfdc;padding-left:36px}
+.inp .cur{display:inline-block;width:4px;height:40px;background:#d9c2ff;vertical-align:middle;margin-left:6px}
+.chat{border-color:rgba(179,136,235,.45);background:#1c1030}
+.chat .hd{background:#2a1740}
+.msg.me{background:#b388eb}
+.scarf{position:absolute}
+
+
+
+.pcard{position:absolute;left:150px;width:680px;padding:36px 20px 30px;border-radius:44px;background:#f4efe4;color:#2a1740;text-align:center;box-shadow:0 22px 50px rgba(0,0,0,.55);rotate:-3deg}
+.pcard .ok{display:inline-flex;align-items:center;justify-content:center;width:150px;height:150px;border-radius:50%;background:#3fae74;color:#fff;font:400 100px Anton}
+.pcard .t{font:400 84px/1.05 Anton;margin-top:12px;text-transform:uppercase}
+.cl{position:absolute;left:100px;width:800px;display:flex;align-items:center;gap:22px;font:800 46px/1.1 Inter;color:#f4efe4;white-space:nowrap}
+.cl i{font-style:normal;display:inline-flex;align-items:center;justify-content:center;width:70px;height:70px;border-radius:18px;background:#3fae74;color:#fff;font-size:44px;flex:none}
+
+</style></head><body>
+<div id="stage">
+ <div id="cam">
+  <div id="bgtex" class="abs"></div>
+<div class="ment">Lien de parrainage : je touche une prime · Offre soumise à conditions</div>
+  <div class="scene" data-s="0"><div class="xt" style="top:325px"><div class="l1" style="font-size:84px">Parrainage BoursoBank</div><div class="l2" style="font-size:92px">ta 1re prime validée</div></div><svg class="uline" style="left:135px;top:509px;overflow:visible" width="700" height="30" viewBox="0 0 700 30"><path class="dr" pathLength="1" d="M6 18 Q350.0 4 694 14" data-g="0.1" data-fx="draw"/></svg><svg class="abs masc" data-anim="jump" data-brow="up" style="left:330px;top:640px;overflow:visible" width="315" height="346" viewBox="0 0 300 330"><defs><radialGradient id="cg" cx="38%" cy="30%" r="75%"><stop offset="0" stop-color="#fff0b3"/><stop offset=".45" stop-color="#e3bf4c"/><stop offset="1" stop-color="#9c7716"/></radialGradient></defs><g class="mb"><g class="armL"><path d="M48 160 Q10 120 4 70" style="fill:none;stroke:#e3bf4c;stroke-width:16;stroke-linecap:round"/><circle cx="4" cy="70" r="17" style="fill:#f4efe4;stroke:#9c7716;stroke-width:4"/></g><g class="armR"><path d="M252 160 Q290 120 296 70" style="fill:none;stroke:#e3bf4c;stroke-width:16;stroke-linecap:round"/><circle cx="296" cy="70" r="17" style="fill:#f4efe4;stroke:#9c7716;stroke-width:4"/></g><path d="M118 268 L112 300 M182 268 L188 300" style="stroke:#9c7716;stroke-width:12;stroke-linecap:round"/><ellipse cx="104" cy="306" rx="26" ry="12" style="fill:#16130f"/><ellipse cx="196" cy="306" rx="26" ry="12" style="fill:#16130f"/><circle cx="150" cy="150" r="126" style="fill:url(#cg);stroke:#8a6a12;stroke-width:9"/><circle cx="150" cy="150" r="102" style="fill:none;stroke:rgba(138,106,18,.55);stroke-width:5;stroke-dasharray:4 9"/><text x="150" y="252" text-anchor="middle" style="font:400 34px Anton;letter-spacing:6px;fill:#8a6a12">SOU</text><g class="brows"><path d="M94 92 Q116 78 138 90" style="fill:none;stroke:#16130f;stroke-width:9;stroke-linecap:round"/><path d="M162 90 Q184 78 206 92" style="fill:none;stroke:#16130f;stroke-width:9;stroke-linecap:round"/></g><g class="eyes"><ellipse cx="116" cy="130" rx="23" ry="27" style="fill:#fff"/><ellipse cx="184" cy="130" rx="23" ry="27" style="fill:#fff"/><circle cx="120" cy="134" r="12" style="fill:#16130f"/><circle cx="188" cy="134" r="12" style="fill:#16130f"/><circle cx="124" cy="129" r="4" style="fill:#fff"/><circle cx="192" cy="129" r="4" style="fill:#fff"/></g><g class="mouth"><path d="M114 176 Q150 236 186 176 Z" style="fill:#16130f"/><path d="M130 200 Q150 220 170 200 Z" style="fill:#e0633f"/></g><ellipse cx="96" cy="176" rx="14" ry="8" style="fill:rgba(224,99,63,.35)"/><ellipse cx="204" cy="176" rx="14" ry="8" style="fill:rgba(224,99,63,.35)"/><path d="M52 92 Q150 -40 248 92 Z" style="fill:#7a3fc4;stroke:#3d1d6e;stroke-width:6"/><rect x="44" y="84" width="212" height="22" rx="11" style="fill:#d9c2ff;stroke:#3d1d6e;stroke-width:5"/><circle cx="150" cy="-6" r="18" style="fill:#d9c2ff;stroke:#3d1d6e;stroke-width:5"/></g></svg>
+   <div class="pill" style="left:215px;top:1060px;background:#b388eb;color:#140a1e" data-g="0.2" data-fx="stamp">ça fait quoi ?</div></div>
+  <div class="scene" data-s="1" data-in="right">
+   <div class="stp" style="top:330px" data-g="1.0" data-fx="left"><b>1</b><span>le lien d'un <em>parrain</em></span></div><svg class="ico" style="left:700px;top:380px;rotate:6deg" width="190" height="190" viewBox="0 0 200 200" data-g="1.0" data-fx="pop"><rect class="w" x="46" y="6" width="108" height="188" rx="22"/><rect class="d" x="56" y="24" width="88" height="148" rx="12"/><path class="f" d="M100 54 l10 22 24 3 -18 16 5 24 -21 -12 -21 12 5 -24 -18 -16 24 -3z"/><path class="r" d="M100 158 C88 146 76 140 82 132 C86 126 96 128 100 136 C104 128 114 126 118 132 C124 140 112 146 100 158Z"/></svg>
+   <div class="stp" style="top:620px" data-g="1.1" data-fx="left"><b>2</b>tu ouvres ton compte</div>
+   <div class="stp" style="top:800px" data-g="1.2" data-fx="left"><b>3</b>tu remplis les <em>conditions</em></div><svg class="abs masc" data-anim="idle" data-brow="" style="left:120px;top:1000px;overflow:visible" width="210" height="230" viewBox="0 0 300 330" data-g="1.2" data-fx="pop"><defs><radialGradient id="cg" cx="38%" cy="30%" r="75%"><stop offset="0" stop-color="#fff0b3"/><stop offset=".45" stop-color="#e3bf4c"/><stop offset="1" stop-color="#9c7716"/></radialGradient></defs><g class="mb"><g class="armL"><path d="M48 150 Q0 120 -40 96" style="fill:none;stroke:#e3bf4c;stroke-width:16;stroke-linecap:round"/><circle cx="-40" cy="96" r="17" style="fill:#f4efe4;stroke:#9c7716;stroke-width:4"/></g><g class="armR"><path d="M252 170 Q286 200 294 236" style="fill:none;stroke:#e3bf4c;stroke-width:16;stroke-linecap:round"/><circle cx="294" cy="236" r="17" style="fill:#f4efe4;stroke:#9c7716;stroke-width:4"/></g><path d="M118 268 L112 300 M182 268 L188 300" style="stroke:#9c7716;stroke-width:12;stroke-linecap:round"/><ellipse cx="104" cy="306" rx="26" ry="12" style="fill:#16130f"/><ellipse cx="196" cy="306" rx="26" ry="12" style="fill:#16130f"/><circle cx="150" cy="150" r="126" style="fill:url(#cg);stroke:#8a6a12;stroke-width:9"/><circle cx="150" cy="150" r="102" style="fill:none;stroke:rgba(138,106,18,.55);stroke-width:5;stroke-dasharray:4 9"/><text x="150" y="252" text-anchor="middle" style="font:400 34px Anton;letter-spacing:6px;fill:#8a6a12">SOU</text><g class="brows"><path d="M94 92 Q116 78 138 90" style="fill:none;stroke:#16130f;stroke-width:9;stroke-linecap:round"/><path d="M162 90 Q184 78 206 92" style="fill:none;stroke:#16130f;stroke-width:9;stroke-linecap:round"/></g><g class="eyes"><ellipse cx="116" cy="130" rx="23" ry="27" style="fill:#fff"/><ellipse cx="184" cy="130" rx="23" ry="27" style="fill:#fff"/><circle cx="120" cy="134" r="12" style="fill:#16130f"/><circle cx="188" cy="134" r="12" style="fill:#16130f"/><circle cx="124" cy="129" r="4" style="fill:#fff"/><circle cx="192" cy="129" r="4" style="fill:#fff"/></g><g class="mouth"><path d="M112 178 Q150 214 188 178" style="fill:none;stroke:#16130f;stroke-width:9;stroke-linecap:round"/></g><ellipse cx="96" cy="176" rx="14" ry="8" style="fill:rgba(224,99,63,.35)"/><ellipse cx="204" cy="176" rx="14" ry="8" style="fill:rgba(224,99,63,.35)"/><path d="M52 92 Q150 -40 248 92 Z" style="fill:#7a3fc4;stroke:#3d1d6e;stroke-width:6"/><rect x="44" y="84" width="212" height="22" rx="11" style="fill:#d9c2ff;stroke:#3d1d6e;stroke-width:5"/><circle cx="150" cy="-6" r="18" style="fill:#d9c2ff;stroke:#3d1d6e;stroke-width:5"/></g></svg></div>
+  <div class="scene" data-s="2" data-in="up">
+   <div class="pcard" style="top:330px" data-g="2.0" data-fx="pop"><span class="ok">✓</span><div class="t">Prime<br>validée</div></div>
+   <div class="pill" style="left:130px;top:920px;font-size:40px;background:#b388eb;color:#140a1e" data-g="2.1" data-fx="stamp">prime si conditions remplies</div><svg class="abs masc" data-anim="jump" data-brow="up" style="left:340px;top:1230px;overflow:visible" width="210" height="230" viewBox="0 0 300 330" data-g="2.0" data-fx="pop"><defs><radialGradient id="cg" cx="38%" cy="30%" r="75%"><stop offset="0" stop-color="#fff0b3"/><stop offset=".45" stop-color="#e3bf4c"/><stop offset="1" stop-color="#9c7716"/></radialGradient></defs><g class="mb"><g class="armL"><path d="M48 160 Q10 120 4 70" style="fill:none;stroke:#e3bf4c;stroke-width:16;stroke-linecap:round"/><circle cx="4" cy="70" r="17" style="fill:#f4efe4;stroke:#9c7716;stroke-width:4"/></g><g class="armR"><path d="M252 160 Q290 120 296 70" style="fill:none;stroke:#e3bf4c;stroke-width:16;stroke-linecap:round"/><circle cx="296" cy="70" r="17" style="fill:#f4efe4;stroke:#9c7716;stroke-width:4"/></g><path d="M118 268 L112 300 M182 268 L188 300" style="stroke:#9c7716;stroke-width:12;stroke-linecap:round"/><ellipse cx="104" cy="306" rx="26" ry="12" style="fill:#16130f"/><ellipse cx="196" cy="306" rx="26" ry="12" style="fill:#16130f"/><circle cx="150" cy="150" r="126" style="fill:url(#cg);stroke:#8a6a12;stroke-width:9"/><circle cx="150" cy="150" r="102" style="fill:none;stroke:rgba(138,106,18,.55);stroke-width:5;stroke-dasharray:4 9"/><text x="150" y="252" text-anchor="middle" style="font:400 34px Anton;letter-spacing:6px;fill:#8a6a12">SOU</text><g class="brows"><path d="M94 92 Q116 78 138 90" style="fill:none;stroke:#16130f;stroke-width:9;stroke-linecap:round"/><path d="M162 90 Q184 78 206 92" style="fill:none;stroke:#16130f;stroke-width:9;stroke-linecap:round"/></g><g class="eyes"><ellipse cx="116" cy="130" rx="23" ry="27" style="fill:#fff"/><ellipse cx="184" cy="130" rx="23" ry="27" style="fill:#fff"/><circle cx="120" cy="134" r="12" style="fill:#16130f"/><circle cx="188" cy="134" r="12" style="fill:#16130f"/><circle cx="124" cy="129" r="4" style="fill:#fff"/><circle cx="192" cy="129" r="4" style="fill:#fff"/></g><g class="mouth"><path d="M114 176 Q150 236 186 176 Z" style="fill:#16130f"/><path d="M130 200 Q150 220 170 200 Z" style="fill:#e0633f"/></g><ellipse cx="96" cy="176" rx="14" ry="8" style="fill:rgba(224,99,63,.35)"/><ellipse cx="204" cy="176" rx="14" ry="8" style="fill:rgba(224,99,63,.35)"/><path d="M52 92 Q150 -40 248 92 Z" style="fill:#7a3fc4;stroke:#3d1d6e;stroke-width:6"/><rect x="44" y="84" width="212" height="22" rx="11" style="fill:#d9c2ff;stroke:#3d1d6e;stroke-width:5"/><circle cx="150" cy="-6" r="18" style="fill:#d9c2ff;stroke:#3d1d6e;stroke-width:5"/></g></svg>
+   <div class="lab" style="left:0;width:930px;top:1060px;font-size:34px;color:#c9bfdc" data-g="2.2" data-fx="fade">selon l'offre en cours · jamais garanti</div></div>
+  <div class="scene" data-s="3" data-in="right">
+   <div class="lab" style="left:0;width:930px;top:320px;font:400 100px/1 Anton;text-transform:uppercase" data-g="3.0" data-fx="up">et après ?</div>
+   <div class="cl" style="top:560px" data-g="3.0" data-fx="left"><i>✓</i>un 1er versement</div>
+   <div class="cl" style="top:690px" data-g="3.1" data-fx="left"><i>✓</i>des paiements par carte</div>
+   <div class="cl" style="top:820px" data-g="3.2" data-fx="left"><i>✓</i>la mobilité bancaire</div><svg class="ico" style="left:640px;top:960px;rotate:-6deg" width="220" height="220" viewBox="0 0 200 200" data-g="3.1" data-fx="pop"><rect class="f" x="8" y="40" width="184" height="120" rx="18"/><rect class="d" x="8" y="64" width="184" height="24"/><rect class="w" x="26" y="104" width="38" height="28" rx="6"/><rect class="d" x="110" y="130" width="64" height="10" rx="5"/></svg><svg class="abs masc" data-anim="idle" data-brow="up" style="left:120px;top:1010px;overflow:visible" width="210" height="230" viewBox="0 0 300 330" data-g="3.2" data-fx="pop"><defs><radialGradient id="cg" cx="38%" cy="30%" r="75%"><stop offset="0" stop-color="#fff0b3"/><stop offset=".45" stop-color="#e3bf4c"/><stop offset="1" stop-color="#9c7716"/></radialGradient></defs><g class="mb"><g class="armL"><path d="M48 170 Q14 200 6 236" style="fill:none;stroke:#e3bf4c;stroke-width:16;stroke-linecap:round"/><circle cx="6" cy="236" r="17" style="fill:#f4efe4;stroke:#9c7716;stroke-width:4"/></g><g class="armR"><path d="M252 150 Q300 120 340 96" style="fill:none;stroke:#e3bf4c;stroke-width:16;stroke-linecap:round"/><circle cx="340" cy="96" r="17" style="fill:#f4efe4;stroke:#9c7716;stroke-width:4"/></g><path d="M118 268 L112 300 M182 268 L188 300" style="stroke:#9c7716;stroke-width:12;stroke-linecap:round"/><ellipse cx="104" cy="306" rx="26" ry="12" style="fill:#16130f"/><ellipse cx="196" cy="306" rx="26" ry="12" style="fill:#16130f"/><circle cx="150" cy="150" r="126" style="fill:url(#cg);stroke:#8a6a12;stroke-width:9"/><circle cx="150" cy="150" r="102" style="fill:none;stroke:rgba(138,106,18,.55);stroke-width:5;stroke-dasharray:4 9"/><text x="150" y="252" text-anchor="middle" style="font:400 34px Anton;letter-spacing:6px;fill:#8a6a12">SOU</text><g class="brows"><path d="M94 92 Q116 78 138 90" style="fill:none;stroke:#16130f;stroke-width:9;stroke-linecap:round"/><path d="M162 90 Q184 78 206 92" style="fill:none;stroke:#16130f;stroke-width:9;stroke-linecap:round"/></g><g class="eyes"><ellipse cx="116" cy="130" rx="23" ry="27" style="fill:#fff"/><ellipse cx="184" cy="130" rx="23" ry="27" style="fill:#fff"/><circle cx="120" cy="134" r="12" style="fill:#16130f"/><circle cx="188" cy="134" r="12" style="fill:#16130f"/><circle cx="124" cy="129" r="4" style="fill:#fff"/><circle cx="192" cy="129" r="4" style="fill:#fff"/></g><g class="mouth"><path d="M122 190 L178 190" style="fill:none;stroke:#16130f;stroke-width:9;stroke-linecap:round"/></g><ellipse cx="96" cy="176" rx="14" ry="8" style="fill:rgba(224,99,63,.35)"/><ellipse cx="204" cy="176" rx="14" ry="8" style="fill:rgba(224,99,63,.35)"/><path d="M52 92 Q150 -40 248 92 Z" style="fill:#7a3fc4;stroke:#3d1d6e;stroke-width:6"/><rect x="44" y="84" width="212" height="22" rx="11" style="fill:#d9c2ff;stroke:#3d1d6e;stroke-width:5"/><circle cx="150" cy="-6" r="18" style="fill:#d9c2ff;stroke:#3d1d6e;stroke-width:5"/></g></svg>
+   <div class="pill dk" style="left:120px;top:1260px;font-size:34px" data-g="3.3" data-fx="up">détails sur le site officiel</div></div>
+  <div class="scene" data-s="4" data-in="up">
+   <div class="qbox" style="top:320px" data-g="4.0" data-fx="pop"><div class="q">Tu attends ta prime<br>depuis combien<br>de temps ?</div><div class="c">💬 Dis-le en commentaire</div></div>
+   <div class="inp" style="top:900px" data-g="4.2" data-fx="up">Ajouter un commentaire…<span class="cur"></span></div><svg class="abs masc" data-anim="jump" data-brow="up" style="left:380px;top:1020px;overflow:visible" width="180" height="198" viewBox="0 0 300 330" data-g="4.1" data-fx="pop"><defs><radialGradient id="cg" cx="38%" cy="30%" r="75%"><stop offset="0" stop-color="#fff0b3"/><stop offset=".45" stop-color="#e3bf4c"/><stop offset="1" stop-color="#9c7716"/></radialGradient></defs><g class="mb"><g class="armL"><path d="M48 160 Q10 120 4 70" style="fill:none;stroke:#e3bf4c;stroke-width:16;stroke-linecap:round"/><circle cx="4" cy="70" r="17" style="fill:#f4efe4;stroke:#9c7716;stroke-width:4"/></g><g class="armR"><path d="M252 160 Q290 120 296 70" style="fill:none;stroke:#e3bf4c;stroke-width:16;stroke-linecap:round"/><circle cx="296" cy="70" r="17" style="fill:#f4efe4;stroke:#9c7716;stroke-width:4"/></g><path d="M118 268 L112 300 M182 268 L188 300" style="stroke:#9c7716;stroke-width:12;stroke-linecap:round"/><ellipse cx="104" cy="306" rx="26" ry="12" style="fill:#16130f"/><ellipse cx="196" cy="306" rx="26" ry="12" style="fill:#16130f"/><circle cx="150" cy="150" r="126" style="fill:url(#cg);stroke:#8a6a12;stroke-width:9"/><circle cx="150" cy="150" r="102" style="fill:none;stroke:rgba(138,106,18,.55);stroke-width:5;stroke-dasharray:4 9"/><text x="150" y="252" text-anchor="middle" style="font:400 34px Anton;letter-spacing:6px;fill:#8a6a12">SOU</text><g class="brows"><path d="M94 92 Q116 78 138 90" style="fill:none;stroke:#16130f;stroke-width:9;stroke-linecap:round"/><path d="M162 90 Q184 78 206 92" style="fill:none;stroke:#16130f;stroke-width:9;stroke-linecap:round"/></g><g class="eyes"><ellipse cx="116" cy="130" rx="23" ry="27" style="fill:#fff"/><ellipse cx="184" cy="130" rx="23" ry="27" style="fill:#fff"/><circle cx="120" cy="134" r="12" style="fill:#16130f"/><circle cx="188" cy="134" r="12" style="fill:#16130f"/><circle cx="124" cy="129" r="4" style="fill:#fff"/><circle cx="192" cy="129" r="4" style="fill:#fff"/></g><g class="mouth"><path d="M114 176 Q150 236 186 176 Z" style="fill:#16130f"/><path d="M130 200 Q150 220 170 200 Z" style="fill:#e0633f"/></g><ellipse cx="96" cy="176" rx="14" ry="8" style="fill:rgba(224,99,63,.35)"/><ellipse cx="204" cy="176" rx="14" ry="8" style="fill:rgba(224,99,63,.35)"/><path d="M52 92 Q150 -40 248 92 Z" style="fill:#7a3fc4;stroke:#3d1d6e;stroke-width:6"/><rect x="44" y="84" width="212" height="22" rx="11" style="fill:#d9c2ff;stroke:#3d1d6e;stroke-width:5"/><circle cx="150" cy="-6" r="18" style="fill:#d9c2ff;stroke:#3d1d6e;stroke-width:5"/></g></svg></div>
+  <div class="scene" data-s="5" data-in="up">
+   <div class="chat" style="top:220px;height:800px"><div class="hd"><div class="av"></div><div><div class="nm">@htm.invest</div><div class="st">parrainage BoursoBank</div></div></div>
+    <div class="msg me" style="top:180px" data-g="5.0" data-fx="pop">Tu peux me parrainer ?<span class="tm">lu ✓✓</span></div>
+    <div class="dots" style="top:350px" data-g="5.1" data-fx="pop"><i></i><i></i><i></i></div>
+    <div class="msg you" style="top:350px" data-g="5.2" data-fx="pop">Oui, écris-moi en privé 🤝</div></div>
+   <div class="cond" style="top:1080px;color:#c9bfdc"><b>Offre soumise aux conditions en vigueur.</b> Parrainage BoursoBank, conditions consultées le 07/12/2026 sur boursobank.com : prime filleul selon l'offre en cours, versée si les conditions sont remplies (1er versement, opérations par carte, mobilité bancaire) ; sous réserve d'acceptation du dossier. <b>Lien de parrainage : je touche une prime.</b> Investir comporte un risque de perte en capital.</div></div>
+
+  <div id="sub" class="abs"></div>
+ </div>
+ <div id="flash"></div><div id="grain"></div><div id="vig"></div>
+</div>
+<script>
+// Timeline computed from the real voice-over (Speko, speed 1.08): scene starts S, subtitle groups G[scene] = [start, end, text]
+const S=[0.0, 3.888, 8.333, 14.37, 20.41, 23.993], END=27.414;
+const G=[[[0.04, 1.192, "<em>Parrainage BoursoBank</em> :"], [1.192, 2.271, "la première <em>prime</em>"], [2.271, 2.894, "validée,"], [2.894, 3.948, "ça fait quoi ?"]], [[3.928, 4.912, "Tu ouvres ton compte"], [4.912, 6.553, "avec le <em>lien</em> d'un parrain,"], [6.553, 7.323, "puis tu remplis"], [7.323, 8.393, "les <em>conditions</em>."]], [[8.373, 9.272, "Quand tout est <em>validé</em>,"], [9.272, 10.279, "la banque verse la prime."], [10.279, 10.994, "Jusqu'à"], [10.994, 12.128, "<em>trois cents euros</em>,"], [12.128, 12.668, "seulement si"], [12.668, 13.231, "tu remplis"], [13.231, 14.43, "toutes les <em>conditions</em>."]], [[14.41, 15.195, "<em>1er versement</em>,"], [15.195, 16.745, "paiements par carte,"], [16.745, 18.138, "mobilité bancaire :"], [18.138, 19.062, "tout est détaillé"], [19.062, 20.47, "sur le <em>site officiel</em>."]], [[20.45, 21.322, "Tu attends ta prime"], [21.322, 22.762, "depuis <em>combien</em> de temps ?"], [22.762, 24.053, "Dis-le en <em>commentaire</em>."]], [[24.033, 24.611, "Si tu veux"], [24.611, 25.736, "que je te parraine,"], [25.736, 27.014, "écris-moi en <em>privé</em>."]]];
+const CAM=0.5, PUSH=0.008;
+const MASC=[...document.querySelectorAll('.masc')];
+function extra(t){MASC.forEach((m,i)=>{const p=i*1.37;const an=m.dataset.anim;
+ const b=m.querySelector('.mb'),ey=m.querySelector('.eyes'),br=m.querySelector('.brows'),al=m.querySelector('.armL'),ar=m.querySelector('.armR');
+ let y=Math.sin(t*4.2+p)*7, sq=1;
+ if(an==='jump'){const k=Math.abs(Math.sin(t*5.2+p));y=-k*70;sq=k<0.15?0.93:1;}
+ b.style.transform=`translateY(${y}px) scale(${1/sq},${sq})`;
+ const bl=((t+p*0.9+1.3)%2.6)<0.13; ey.style.transform=`scaleY(${bl?0.12:1})`;
+ const up=m.dataset.brow==='up'?(-12-5*Math.sin(t*3+p)):(-2*Math.sin(t*2+p)); br.style.transform=`translateY(${up}px)`;
+ const wv=an==='jump'?22:8;
+ al.style.transformOrigin='100% 0%';al.style.transform=`rotate(${Math.sin(t*5.1+p)*wv}deg)`;
+ ar.style.transformOrigin='0% 100%';ar.style.transform=`rotate(${Math.sin(t*4.4+p+1)*wv*0.8}deg)`;
+});
+document.querySelectorAll('.dots i').forEach((d,k)=>{d.style.transform=`translateY(${-Math.max(0,Math.sin(t*9-k*0.9))*10}px)`});
+document.querySelectorAll('.fly').forEach((f,k)=>{f.style.translate=`0 ${Math.sin(t*3.1+k)*10}px`;f.style.rotate=`${Math.sin(t*2.3+k*2)*6}deg`});
+}
+
+const $=id=>document.getElementById(id);
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const eo=x=>1-Math.pow(1-cl(x),3);
+const eb=x=>{x=cl(x);const c1=1.70158,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
+// G[i][j] = start time of subtitle group j of scene i (absolute, seconds, from the real voice-over)
+const GT=(i,j)=>G[i][Math.min(j,G[i].length-1)][0];
+(function(){const c=document.createElement('canvas');c.width=c.height=512;const x=c.getContext('2d');const d=x.createImageData(512,512);
+ let s=23;for(let i=0;i<d.data.length;i+=4){s=(s*16807)%2147483647;const v=(s%255);d.data[i]=d.data[i+1]=d.data[i+2]=v;d.data[i+3]=255}
+ x.putImageData(d,0,0);$('grain').style.backgroundImage=`url(${c.toDataURL()})`;})();
+function tr(el,o,tx=0,ty=0,sc=1,rot=0){el.style.opacity=o;el.style.transform=`translate(${tx}px,${ty}px) scale(${sc}) rotate(${rot}deg)`;el.style.visibility=o<=0.001?'hidden':'visible'}
+const scenes=[...document.querySelectorAll('.scene')].map(el=>{const [a,b]=el.dataset.s.split('-').map(Number);return {el,a,b:b===undefined?a:b,inn:el.dataset.in||'up'}});
+document.querySelectorAll('[data-fx=tw]').forEach(el=>{const t=el.textContent;el.innerHTML=[...t].map(c=>`<span class=ch>${c===' '?'&nbsp;':c}</span>`).join('');});
+const CAMA=(typeof CAM!=='undefined')?CAM:1;
+const items=[...document.querySelectorAll('[data-g]')].map(el=>{const [i,j]=el.dataset.g.split('.').map(Number);return {el,i,j,fx:el.dataset.fx||'pop',cnt:el.dataset.count?Number(el.dataset.count):null,suf:el.dataset.suf||' €'}});
+const SLOW=document.querySelector('[data-slow]');
+const slowT=SLOW?GT(...SLOW.dataset.slow.split('.').map(Number)):-9;
+function itemAt(it,t,final){
+ const d=final?9:t-GT(it.i,it.j); const el=it.el;
+ if(d<0){el.style.opacity=0;el.style.visibility='hidden';return}
+ if(it.fx==='tw'){el.style.visibility='visible';el.style.opacity=1;const cs=el.querySelectorAll('.ch');const n=cs.length;const k=d/0.032;cs.forEach((c,i)=>{const v=cl(k-i,0,4)/4;c.style.opacity=v;c.style.filter=v<1?`blur(${(1-v)*8}px)`:'none';});return}
+ if(it.fx==='draw'){el.style.visibility='visible';el.style.opacity=1;el.style.strokeDashoffset=1-eo(d/0.45);return}
+ if(it.fx==='growY'){el.style.visibility='visible';el.style.opacity=1;el.style.transform=`scaleY(${cl(d/1.6)})`;return}
+ if(it.fx==='sweep'){el.style.visibility='visible';el.style.opacity=1;el.style.transform=`rotate(${-90+360*eo(d/1.4)}deg)`;return}
+ if(it.fx==='fade'){el.style.visibility='visible';el.style.opacity=cl(d/0.35);el.style.transform='none';return}
+ if(it.fx==='strike'){el.style.visibility='visible';el.style.opacity=1;el.style.transform=`scaleX(${eo(d/0.25)})`;return}
+ el.style.visibility='visible';
+ let o=cl(d/0.12),tx=0,ty=0,sc=1,rot=0;
+ if(it.fx==='pop'){sc=0.6+0.4*eb(d/0.35)}
+ else if(it.fx==='up'){ty=(1-eb(d/0.4))*160}
+ else if(it.fx==='right'){tx=(1-eb(d/0.4))*420}
+ else if(it.fx==='left'){tx=-(1-eb(d/0.4))*420}
+ else if(it.fx==='stamp'){sc=1+0.7*(1-eo(d/0.28));rot=-6*(1-eo(d/0.28))}
+ else if(it.fx==='tick'){sc=1+0.35*(1-eo(d/0.3))}
+ if(el===SLOW){const md=d;sc*=1+0.12*Math.pow(1-cl(md/1.3),2.5)}
+ if(it.fx==='type'){el.style.opacity=1;el.style.transform='none';const n=el.textContent.length,k=Math.min(n,Math.floor(cl(d/0.7)*n+0.999));el.style.clipPath=`inset(0 ${100-100*k/n}% 0 0)`;}
+ else if(it.fx==='grow'){el.style.opacity=1;el.style.transform=`scaleX(${eb(d/0.5)})`;}
+ else {el.style.opacity=o;el.style.transform=`translate(${tx}px,${ty}px) scale(${sc}) rotate(${rot}deg)`;}
+ if(it.cnt!==null){const dur=el===SLOW?1.1:0.55;el.querySelector('.v').textContent=Math.round(it.cnt*eo(d/dur))+it.suf}
+}
+function sceneAt(sc,t){
+ const t0=S[sc.a], t1=S[sc.b+1]??END;
+ const d=t-t0, o2=t-(t1-0.08);
+ if(d<0||o2>0.18){sc.el.style.opacity=0;sc.el.style.visibility='hidden';return}
+ let o=cl(d/0.1),tx=0,ty=0,s=1;
+ if(sc.a>0){ if(sc.inn==='up')ty=(1-eb(d/0.42))*520; else if(sc.inn==='right')tx=(1-eb(d/0.42))*900; else if(sc.inn==='left')tx=-(1-eb(d/0.42))*900; else if(sc.inn==='pop')s=0.7+0.3*eb(d/0.4);}
+ else o=1;
+ if(o2>0){const k=eo(o2/0.18);o*=1-k;tx-=k*260;}
+ tr(sc.el,o,tx,ty,s);
+}
+function renderAt(t){
+ const hx=(Math.sin(t*1.05)*9+Math.sin(t*3.4+2)*3)*CAMA, hy=(Math.cos(t*0.85)*7+Math.sin(t*2.7)*3)*CAMA, hr=Math.sin(t*0.6+1)*0.6*CAMA;
+ let pz=0;for(const s of S.slice(1)){const d=t-s;if(d>=0&&d<0.35)pz=Math.max(pz,(1-eo(d/0.35))*0.07*CAMA)}
+ const md=t-slowT; let mz=0; if(md>0&&md<1.4) mz=0.05*Math.sin(cl(md/1.4)*Math.PI);
+ const push=(typeof PUSH!=='undefined')?PUSH*((t-(S.filter(x=>x<=t).pop()||0))):0;
+ $('cam').style.transform=`translate(${hx}px,${hy}px) rotate(${hr}deg) scale(${1+pz+mz+push})`;
+ if($('tm')){const r=Math.max(0,END-t);$('tm').textContent='00:'+String(Math.floor(r)).padStart(2,'0')+'.'+String(Math.floor((r%1)*100)).padStart(2,'0');}
+ if($('rec'))$('rec').style.opacity=(Math.floor(t*1.6)%2)?0.25:1;
+ $('flash').style.opacity=(md>=0&&md<0.12)?0.35*(1-md/0.12):0;
+ const lp=t-(END-0.45);
+ for(const sc of scenes){ if(lp>0&&sc.a===0){tr(sc.el,eo(lp/0.25),0,0,1.06-0.06*eo(lp/0.4));} else if(lp>0){sceneAt(sc,t);const o=parseFloat(sc.el.style.opacity||0)*(1-eo(lp/0.2));sc.el.style.opacity=o;} else sceneAt(sc,t);}
+ for(const it of items) itemAt(it,t,lp>0&&it.i===0);
+ if(typeof extra==='function')extra(t);
+ // subtitles
+ let txt='',st=-1;
+ for(let i=0;i<G.length;i++)for(const [ts,te,s] of G[i]){if(t>=ts&&t<te){txt=s;st=ts}}
+ const sub=$('sub');if(sub.dataset.cur!==txt){sub.innerHTML=txt;sub.dataset.cur=txt}
+ sub.style.transform=`scale(${txt?1+0.12*(1-eo((t-st)/0.12)):1})`;sub.style.opacity=txt?1:0;
+ $('grain').style.transform=`translate(${Math.floor((Math.sin(t*91.3)*.5+.5)*180)}px,${Math.floor((Math.cos(t*77.9)*.5+.5)*180)}px)`;
+}
+renderAt(0);
+window.READY=true;
+</script></body></html>
