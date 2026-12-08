@@ -26,3 +26,25 @@ Formats : **F17** (Revolut, 1re question « déjà client », dernier F17 le 26/
   - ⚠️ 0-3 s et 15-19 s quasi fixes ; bandeau et texte légal de fin petits ; la dernière image revient sur la carte d'ouverture ; « écris-moi en privé » dit 1 fois, affiché 1 fois (carte de messagerie) + description.
 - **Gardien anti-ban** : RISQUE MOYEN · 87/100 · PUBLIABLE APRÈS CORRECTIONS (originalité : 3e D2 en 6 jours, 2e Revolut en 3 jours, mêmes mascottes qu'avant ; ne publier qu'une seule des deux vidéos Revolut (06/12 ou 08/12) et pas le même jour que l'autre ; pas de correction de rendu faite, note ≥ 70).
 - **Sources des montants** : aucun montant dans cette vidéo. Conditions Revolut : lien ci-dessus, 08/12/2026.
+
+## 2_boursorama_F18.mp4
+- **Sujet** : BoursoBank. **Format** : F18 « Parraine à ton tour ». **Style** : C (collage en papier découpé, bleu ciel, 5 amis en papier). Config : `modeles/outils/cfg/qg_boursorama7.py`.
+- **Voix** : Louis (smallest lightning_v3.1_pro, atempo 0.9). **Mot-clé** : parrainage BoursoBank. **Durée** : 26,4 s.
+- **À publier quand Badr le décidera (rien n'est programmé), 1 vidéo par jour au maximum, activer l'option contenu commercial et l'étiquette contenu généré par IA.** Ne pas la publier dans les 3 jours après une autre vidéo BoursoBank (04/12 F18, 07/12 F15).
+- **Titre TikTok** (changé après le gardien, pour ne pas reprendre la tournure du 04/12 et du 07/12) : Parrainage BoursoBank : ton lien de parrain, comment ça marche ?
+- **Description** :
+  ```
+  Parrainage BoursoBank : à ton tour de parrainer ?
+  Une fois client, tu as ton propre lien : la banque prévoit une prime pour chaque ami qui remplit les conditions, dans la limite qu'elle fixe. Un seul niveau.
+  Ton premier invité, ce serait qui ? Dis-le en commentaire.
+  Si tu veux que je te parraine, écris-moi en privé.
+  Offre soumise aux conditions en vigueur.
+  Lien de parrainage : je touche une prime.
+  #parrainage #boursobank #banqueenligne #comptebancaire
+  ```
+- **Texte dit à l'oral** : « Parrainage BoursoBank : et si c'était toi, le parrain ? / Je t'invite, tu ouvres ton compte, tu remplis les conditions. / Une fois client, tu as ton propre lien. / Chaque ami qui remplit les conditions déclenche une prime, dans la limite fixée par la banque : vingt sur douze mois. Ce n'est pas garanti. / Et moi, je ne touche rien sur les amis de mes filleuls. / Si tu veux que je te parraine, écris-moi en privé. / Tu inviterais qui en premier ? Dis-le en commentaire. » Le plafond (vingt primes sur douze mois) est dit **à l'oral seulement**. **Pas de total annuel** : la prime parrain BoursoBank n'est pas publiée (« offre en cours »). Rien d'écrit en euros.
+- **Source** : https://www.boursobank.com/bon-plan/parrainage-boursobank consultée le 08/12/2026 : parrain récompensé « dans la limite de 20 primes parrainage sur 12 mois glissants » ; prime parrain = offre en cours (non publiée) ; réservé aux clients avec un produit éligible.
+- **Contrôle qualité** : 82/100, aucun bloquant.
+  - ✅ mot-clé complet, aucun montant, bandeau permanent, fin sur la question à commenter, « rien pour moi » + « un seul niveau », « ce n'est pas garanti ».
+  - ⚠️ 0-5 s et 7-13 s quasi statiques ; texte légal de fin petit ; fondu final qui superpose les textes ; style C déjà vu le 27/11 et le 05/12.
+- **Gardien anti-ban** : RISQUE MOYEN · 87/100 · PUBLIABLE APRÈS CORRECTIONS (titre changé ci-dessus ; 3e BoursoBank en 5 jours : espacer ; oral « vingt sur douze mois » pourrait se lire « vingt euros » : à reformuler « vingt primes » si la vidéo est refaite).
