@@ -19,6 +19,8 @@ Astuces apprises : écrire « trente » en lettres devant un nom (Agathe lit « 
 | Louis (Smallest) | smallest / lightning_v3.1_pro | louis | homme | testé le 03/12 (le connaisseur du duo D2 BoursoBank F16, atempo 0.86-0.92, -2/-3 dB) : réalisme 7, fluidité 7 ; voix posée et nette ; transcription identique au texte sur les 5 répliques du 1er coup (« 180 € » bien dit, « soixante jours », « deux mois » en lettres bien dits) ; débit naturel très rapide (≈ 190-235 mots/min, surtout sur « Et si tu veux que je te parraine… ») → atempo 0.86-0.92 ; niveau fort (≈ -14/-15 dB, crête 0 dB) : -2/-3 dB ; passe en rotation | 03/12/2026 08/12 (F18 BoursoBank style C, voix seule, atempo 0.9) : réalisme 7, fluidité 7 ; réplique du plafond transcrite conforme ; débit naturel rapide (≈ 215 mots/min) → atempo 0.9. |
 | Marc | azure / MAI-Voice-2.1 | fr-FR-Marc:MAI-Voice-2.1 | homme | 19/11 (essai Boursorama, non retenu) : servi par le modèle DragonHDLatestNeural ; pauses de 0,5 à 1,1 s entre presque tous les groupes, ≈ 135 mots/min, voix hachée : réalisme 6, fluidité 4 ; 1re note < 6 | 19/11/2026 (essai) |
 
+Note 09/12/2026 : Leo (xai) utilisé pour le F16 Fortuneo (T), speed 1.05, aucune coupe/atempo : réalisme 7, fluidité 7 ; ≈ 175 mots/min, transcription identique au texte (chiffres et date bien dits). Synthèse d'un seul bloc (répliques séparées par une ligne vide) découpée par `build.py split` : fonctionne bien.
+
 ## À tester
 | Voix | Fournisseur / modèle | voice | Genre | Remarque |
 |---|---|---|---|---|
