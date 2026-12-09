@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8">
+<title>Alerte pas ta taille framboise sauge</title>
+
+<style>
+:root{--bg:#f3ece0}
+/* Style A « Alerte stickers » (repéré chez @hacooultra14 le 22/11) : papier crème à points, gribouillis roses en fond (%, €, étoiles, lunes),
+   étiquette de rubrique jaune en haut à gauche, compte à rebours en haut à droite, titres sur bandeaux noirs penchés (rouge = alerte),
+   dessins plats façon autocollants (contour noir épais + liseré blanc), sous-titres karaoké en pavés noirs, mot clé en pavé jaune. */
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#f3ece0}
+body{font-family:Inter,'Arial Black','Helvetica Neue',Arial,sans-serif;color:#141414;-webkit-font-smoothing:antialiased}
+#stage{position:absolute;inset:0;overflow:hidden;background:#f3ece0}
+#cam{position:absolute;inset:0;transform-origin:540px 900px}
+#bgtex{position:absolute;inset:0;background:radial-gradient(circle,rgba(120,100,80,.22) 2.6px,transparent 3px) 0 0/44px 44px,#f3ece0}
+.abs{position:absolute}
+.scene{position:absolute;left:0;top:0;width:1080px;height:1920px}
+#grain{position:absolute;inset:-200px;opacity:.04;mix-blend-mode:multiply;pointer-events:none}
+#vig{position:absolute;inset:0;background:radial-gradient(120% 90% at 50% 45%,rgba(0,0,0,0) 62%,rgba(90,60,30,.10) 100%)}
+#flash{position:absolute;inset:0;background:#fff;opacity:0}
+/* gribouillis de fond */
+.dood{position:absolute;inset:0;pointer-events:none}
+.dood span{position:absolute;font:900 120px Inter,'Arial Black',sans-serif;color:#e8a3a8;opacity:.42}
+/* étiquette de rubrique + compte à rebours */
+.tag{position:absolute;left:96px;top:205px;padding:8px 22px;border-radius:12px;background:#ffd84a;border:5px solid #141414;font:900 34px Inter,'Arial Black',sans-serif;letter-spacing:1px;text-transform:uppercase;white-space:nowrap;box-shadow:5px 6px 0 #141414;z-index:4}
+#cd{position:absolute;right:96px;top:198px;padding:10px 26px;border-radius:40px;background:#141414;color:#fff;font:900 42px 'DejaVu Sans Mono',Menlo,monospace;z-index:8}
+/* bandeaux de titre */
+.ban{position:absolute;left:0;width:1080px;text-align:center;z-index:3}
+.ban b{display:inline-block;padding:10px 34px 12px;background:#141414;color:#fff;font:900 76px/1.05 Inter,'Arial Black',sans-serif;text-transform:uppercase;letter-spacing:1px;border-radius:12px;box-shadow:8px 10px 0 rgba(0,0,0,.25);white-space:nowrap}
+.ban.red b{background:#ee3b3b;border:6px solid #141414;box-shadow:8px 10px 0 #141414}
+.ban.yel b{background:#ffd84a;color:#141414;border:6px solid #141414;box-shadow:8px 10px 0 #141414}
+.ban.grn b{background:#2fa35a;border:6px solid #141414;box-shadow:8px 10px 0 #141414}
+.ban.sm b{font-size:52px;padding:8px 28px}
+/* autocollants */
+.stk{position:absolute;filter:drop-shadow(0 0 0 #fff) drop-shadow(7px 0 0 #fff) drop-shadow(-7px 0 0 #fff) drop-shadow(0 7px 0 #fff) drop-shadow(0 -7px 0 #fff) drop-shadow(10px 14px 0 rgba(0,0,0,.18))}
+.stk svg{display:block;overflow:visible}
+.ol{stroke:#141414;stroke-width:8;stroke-linejoin:round;stroke-linecap:round}
+.card{position:absolute;background:#fff;border:7px solid #141414;border-radius:30px;box-shadow:10px 12px 0 #141414}
+.pill{display:inline-block;padding:8px 26px;border-radius:40px;border:5px solid #141414;font:900 40px Inter,'Arial Black',sans-serif;white-space:nowrap}
+.mono{font-family:'DejaVu Sans Mono',Menlo,monospace!important}
+/* sous-titres karaoké */
+#sub{position:absolute;left:50px;top:1180px;width:980px;text-align:center;font:900 82px/1.32 Inter,'Arial Black',sans-serif;text-transform:uppercase;transform-origin:50% 50%;z-index:6}
+#sub b,#sub em{display:inline-block;padding:2px 20px 6px;margin:0 4px;border-radius:12px;background:#141414;color:#fff;font-style:normal;box-shadow:6px 7px 0 rgba(0,0,0,.2)}
+#sub em{background:#ffd84a;color:#141414;border:5px solid #141414}
+#sub i{display:inline-block;padding:2px 20px 6px;margin:0 4px;border-radius:12px;background:#ee3b3b;color:#fff;font-style:normal;border:5px solid #141414}
+svg *{transform-box:fill-box;transform-origin:center}
+
+
+.dood span{color:#d6336c;opacity:.4}
+.ban.red b{background:#d6336c}
+.ban.grn b{background:#78a982;color:#141414}
+#sub i{background:#d6336c}
+#sub u{display:inline-block;padding:2px 22px 6px;margin:0 4px;border-radius:12px;background:#78a982;color:#141414;border:5px solid #141414;text-decoration:none;font-family:'Arial Black',Inter,sans-serif;font-weight:900;letter-spacing:3px}
+.code{position:absolute;left:90px;width:900px;text-align:center;z-index:4}
+.code .bx{display:inline-block;background:#fff;border:7px solid #141414;border-radius:28px;box-shadow:10px 12px 0 #141414;padding:14px 40px 18px;white-space:nowrap}
+.code .lab{font:900 34px 'Arial Black',Inter,sans-serif;letter-spacing:3px}
+.code .c{font:900 84px 'Arial Black',Inter,sans-serif;letter-spacing:6px;color:#141414;line-height:1.1}
+.note{position:absolute;left:120px;width:840px;text-align:center;font:700 italic 34px Inter,sans-serif;color:#4a4238}
+.cond{position:absolute;left:90px;width:900px;text-align:center;font:700 28px Inter,sans-serif;color:#4a4238}
+
+</style></head><body>
+<div id="stage">
+ <div id="cam">
+  <div id="bgtex" class="abs"></div>
+<div class="dood"><span style="left:60px;top:330px">♥</span><span style="left:900px;top:300px">?</span><span style="left:820px;top:640px">★</span><span style="left:70px;top:900px">♻</span><span style="left:930px;top:1000px">✓</span><span style="left:120px;top:1560px">?</span><span style="left:860px;top:1620px">★</span><span style="left:640px;top:1760px">♥</span><span style="left:300px;top:470px">✓</span></div><div id="cd">0:30</div>
+  <div class="scene" data-s="0"><div class="tag">MON RÉFLEXE</div><div class="ban red" style="top:290px"><b style="transform:rotate(-3deg);font-size:92px">⚠ Pas ta taille ?</b></div><div class="ban " style="top:430px"><b style="transform:rotate(1deg);font-size:60px">Voilà mon réflexe</b></div><div class="stk" style="left:190px;top:540px" data-wob="1"><svg width="330" height="330" viewBox="0 0 400 400"><path class="ol" d="M70 190 L200 150 L330 190 L330 345 L200 385 L70 345 Z" fill="#d79a5c"/>
+<path class="ol" d="M200 230 L200 385 M70 190 L200 230 L330 190" fill="none"/>
+<path class="ol" d="M70 190 L30 245 L160 285 L200 230 Z" fill="#e8b27a"/><path class="ol" d="M330 190 L370 245 L240 285 L200 230 Z" fill="#c4874a"/>
+<path d="M120 300 L170 315" stroke="#fff" stroke-width="10" stroke-linecap="round" opacity=".55"/></svg></div><div class="stk" style="left:560px;top:560px" data-wob="1"><svg width="300" height="300" viewBox="0 0 400 400"><path class="ol" d="M120 70 L170 48 Q200 80 230 48 L280 70 L335 130 L292 165 L280 152 L280 330 L120 330 L120 152 L108 165 L65 130 Z" fill="#d6336c"/><path d="M170 48 Q200 92 230 48" fill="none" class="ol"/></svg></div><div class="code" style="top:890px"><div class="bx"><div class="lab">CODE PROMO :</div><div class="c" style="font-size:80px">HACOO846</div></div></div></div>
+  <div class="scene" data-s="1" data-in="right"><div class="tag">RÉFLEXE ①</div><div class="ban red" style="top:300px" data-g="1.0" data-fx="pop"><b style="transform:rotate(-2deg);font-size:58px">✖ Je ne le jette pas</b></div><div class="stk" style="left:160px;top:430px" data-g="1.2" data-fx="pop" data-wob="1"><svg width="300" height="300" viewBox="0 0 400 400"><circle class="ol" cx="200" cy="200" r="150" fill="#78a982"/><text x="200" y="262" text-anchor="middle" font-size="190" fill="#fff" font-family="Inter,Arial Black,sans-serif" font-weight="900">♻</text></svg></div><div class="stk" style="left:600px;top:440px" data-g="1.3" data-fx="pop" data-wob="1"><svg width="300" height="300" viewBox="0 0 400 400"><path class="ol" d="M200 330 C80 250 40 190 70 130 C100 75 170 80 200 130 C230 80 300 75 330 130 C360 190 320 250 200 330 Z" fill="#d6336c"/></svg></div><div class="ban grn" style="top:790px" data-g="1.2" data-fx="pop"><b style="transform:rotate(2deg);font-size:56px">✔ Seconde main</b></div><div class="ban yel" style="top:910px" data-g="1.3" data-fx="pop"><b style="transform:rotate(-1deg);font-size:52px">ou je l'offre</b></div></div>
+  <div class="scene" data-s="2" data-in="pop"><div class="tag">RÉFLEXE ②</div><div class="ban yel" style="top:300px" data-g="2.0" data-fx="pop"><b style="transform:rotate(-2deg);font-size:56px">La prochaine fois :</b></div><div class="ban grn" style="top:430px" data-g="2.2" data-fx="pop"><b style="transform:rotate(2deg);font-size:54px">✔ Les avis avec photos</b></div><div class="stk" style="left:240px;top:580px" data-g="2.1" data-fx="pop" data-wob="1"><svg width="600" height="370" viewBox="0 0 600 370"><rect class="ol" x="20" y="20" width="560" height="330" rx="30" fill="#fff"/>
+<text x="60" y="96" font-family="Inter,Arial Black,sans-serif" font-weight="900" font-size="56" fill="#f2b400">★★★★★</text>
+<text x="60" y="150" font-family="Inter,Arial Black,sans-serif" font-weight="900" font-size="30" fill="#141414">Avis avec photos</text>
+<rect x="60" y="180" width="140" height="140" rx="16" fill="#cfe3d3" stroke="#141414" stroke-width="5"/><path d="M84 300 L120 246 L150 280 L170 258 L190 300 Z" fill="#78a982"/>
+<rect x="228" y="180" width="140" height="140" rx="16" fill="#f6d5e0" stroke="#141414" stroke-width="5"/><path d="M262 214 L294 202 Q310 218 326 202 L358 214 L346 236 L336 232 L336 300 L284 300 L284 232 L274 236 Z" fill="#d6336c" stroke="#141414" stroke-width="4"/>
+<rect x="396" y="180" width="140" height="140" rx="16" fill="#e6dccb" stroke="#141414" stroke-width="5"/><circle cx="466" cy="236" r="26" fill="#ffd84a" stroke="#141414" stroke-width="4"/><path d="M420 304 Q466 256 512 304 Z" fill="#8a7a66"/></svg></div></div>
+  <div class="scene" data-s="3" data-in="right"><div class="tag">RÉFLEXE ③</div><div class="ban red" style="top:300px" data-g="3.0" data-fx="pop"><b style="transform:rotate(-2deg);font-size:62px">Avant de valider</b></div><div class="stk" style="left:290px;top:440px" data-g="3.1" data-fx="pop" data-wob="1"><svg width="500" height="210" viewBox="0 0 500 210"><rect class="ol" x="20" y="20" width="460" height="170" rx="26" fill="#fff"/>
+<rect x="20" y="20" width="460" height="56" rx="26" fill="#78a982" stroke="#141414" stroke-width="8"/>
+<text x="250" y="60" text-anchor="middle" font-family="Inter,Arial Black,sans-serif" font-weight="900" font-size="32" fill="#141414">CODE PROMO</text>
+<rect x="50" y="98" width="330" height="70" rx="14" fill="#f3ece0" stroke="#141414" stroke-width="5"/>
+<rect x="394" y="98" width="70" height="70" rx="14" fill="#2fa35a" stroke="#141414" stroke-width="5"/><text x="429" y="148" text-anchor="middle" font-family="Inter,Arial Black,sans-serif" font-weight="900" font-size="40" fill="#fff">✓</text></svg></div><div class="code" style="top:730px" data-g="3.2" data-fx="stamp"><div class="bx"><div class="lab">CODE PROMO :</div><div class="c" style="font-size:84px">HACOO846</div></div></div></div>
+  <div class="scene" data-s="4" data-in="pop"><div class="tag">AVANT DE PAYER</div><div class="ban yel" style="top:300px"><b style="transform:rotate(2deg);font-size:60px">Vérifie cette ligne</b></div><div class="stk" style="left:330px;top:420px" data-g="4.0" data-fx="pop" data-wob="1"><svg width="420" height="504" viewBox="0 0 440 520"><rect class="ol" x="70" y="10" width="300" height="500" rx="44" fill="#141414"/><rect x="90" y="54" width="260" height="420" rx="22" fill="#fff"/>
+<text x="220" y="100" text-anchor="middle" font-family="Inter,Arial Black,sans-serif" font-weight="900" font-size="26" fill="#141414">Ma commande</text>
+<rect x="110" y="126" width="220" height="62" rx="12" fill="#f3ece0" stroke="#141414" stroke-width="4"/><text x="124" y="166" font-family="Inter,Arial Black,sans-serif" font-weight="900" font-size="22" fill="#141414">Taille</text><text x="312" y="168" text-anchor="end" font-family="Inter,Arial Black,sans-serif" font-weight="900" font-size="26" fill="#2fa35a">✓</text>
+<rect x="110" y="200" width="220" height="62" rx="12" fill="#f3ece0" stroke="#141414" stroke-width="4"/><text x="124" y="240" font-family="Inter,Arial Black,sans-serif" font-weight="900" font-size="22" fill="#141414">Livraison</text><text x="312" y="242" text-anchor="end" font-family="Inter,Arial Black,sans-serif" font-weight="900" font-size="26" fill="#2fa35a">✓</text>
+<rect x="104" y="276" width="232" height="72" rx="14" fill="#78a982" stroke="#141414" stroke-width="6"/><text x="118" y="322" font-family="Inter,Arial Black,sans-serif" font-weight="900" font-size="22" fill="#141414">Code promo -14 %</text>
+<rect x="130" y="400" width="180" height="54" rx="27" fill="#141414"/><text x="220" y="436" text-anchor="middle" font-family="Inter,Arial Black,sans-serif" font-weight="900" font-size="24" fill="#fff">Payer</text></svg></div><svg class="abs" style="left:410px;top:690px;overflow:visible;z-index:5" width="330" height="120" viewBox="0 0 330 120"><path pathLength="1" d="M23.1 66.0 C13.200000000000001 9.6,283.8 -4.8,320.09999999999997 54.0 C336.6 110.4,66.0 127.2,16.5 74.4 L36.3 45.6" fill="none" stroke="#ee3b3b" stroke-width="11" stroke-linecap="round" style="stroke-dasharray:1;stroke-dashoffset:1;transform:rotate(-3deg)" data-g="4.1" data-fx="draw"/></svg><div class="note" style="top:1000px" data-g="4.2" data-fx="fade">-14 % sur la commande, selon les conditions de l'appli</div></div>
+  <div class="scene" data-s="5" data-in="pop"><div class="tag">PARTAGE</div><div class="stk" style="left:430px;top:280px" data-g="5.0" data-fx="pop" data-wob="1"><svg width="220" height="300" viewBox="0 0 260 320"><path class="ol" d="M60 20 H200 Q220 20 220 40 V300 L130 240 L40 300 V40 Q40 20 60 20 Z" fill="#ff8a2a"/><path d="M80 50 V200" stroke="#ffc08a" stroke-width="12" stroke-linecap="round"/></svg></div><div class="ban " style="top:620px" data-g="5.0" data-fx="pop"><b style="transform:rotate(-2deg);font-size:52px">Enregistre cette vidéo</b></div><div class="ban red" style="top:735px" data-g="5.1" data-fx="pop"><b style="transform:rotate(2deg);font-size:52px">Envoie-la à ta pote ↗</b></div><div class="code" style="top:860px" data-g="5.1" data-fx="up"><div class="bx"><div class="lab">CODE PROMO :</div><div class="c" style="font-size:78px">HACOO846</div></div></div>
+   <div class="ban" style="top:1440px" data-g="5.2" data-fx="up"><span class="pill" style="background:#fff;font-size:34px">-14 % · liens des articles tendance en bio</span></div>
+   <div class="cond" style="top:1530px">Offre soumise aux conditions de l'appli</div></div>
+
+  <div id="sub" class="abs"></div>
+ </div>
+ <div id="flash"></div><div id="grain"></div><div id="vig"></div>
+</div>
+<script>
+// Timeline computed from the real voice-over (Speko, speed 1.08): scene starts S, subtitle groups G[scene] = [start, end, text]
+const S=[0.0, 4.489, 8.864, 12.072, 17.102, 20.722], END=27.454;
+const G=[[[0.04, 1.131, "<b>Sur</b> <b>l'appli,</b>"], [1.131, 2.025, "<em>code promo</em>"], [2.025, 3.021, "<u>HACOO846</u>"], [3.021, 4.469, "<b>Et</b> <b>si</b> <b>c'est</b> <i>pas ta taille ?</i>"]], [[4.529, 5.923, "<em>Un :</em> <b>tu</b> <b>ne</b> <b>le</b> <b>jettes</b> <b>pas.</b>"], [5.923, 6.518, "<b>Tu</b> <b>le</b> <b>revends</b>"], [6.518, 7.166, "<b>en</b> <em>seconde main,</em>"], [7.166, 7.784, "<b>ou</b> <b>tu</b> <b>l'offres</b>"], [7.784, 8.844, "<b>à</b> <b>qui</b> <b>il</b> <b>va.</b>"]], [[8.904, 10.024, "<em>Deux :</em> <b>la</b> <b>prochaine</b> <b>fois,</b>"], [10.024, 10.924, "<b>regarde</b> <b>d'abord</b>"], [10.924, 12.052, "<b>les</b> <em>avis avec photos.</em>"]], [[12.112, 13.411, "<em>Trois :</em> <b>avant</b> <b>de</b> <b>valider,</b>"], [13.411, 14.341, "<b>le</b> <em>code promo</em>"], [14.341, 15.563, "<u>HACOO846</u>"], [15.563, 17.082, "<b>dans</b> <b>la</b> <b>case</b> <i>code promo.</i>"]], [[17.142, 17.844, "<b>Vérifie</b> <b>la</b> <b>ligne</b>"], [17.844, 18.878, "<em>-14&nbsp;%</em>"], [18.878, 19.885, "<b>selon</b> <b>les</b> <b>conditions</b>"], [19.885, 20.702, "<b>de</b> <b>l'appli.</b>"]], [[20.762, 21.894, "<em>Enregistre</em> <b>cette</b> <b>vidéo,</b>"], [21.894, 23.218, "<b>et</b> <b>envoie-la</b> <b>à</b> <b>ta</b> <b>pote</b>"], [23.218, 25.354, "<b>qui</b> <b>se</b> <b>trompe</b> <i>de taille.</i>"]]];
+const CAM=0.45, PUSH=0.008;
+function extra(t){const cd=document.getElementById('cd');if(cd){const r=Math.max(0,Math.ceil(END-t));cd.textContent=Math.floor(r/60)+':'+String(r%60).padStart(2,'0');}
+ document.querySelectorAll('.dood span').forEach((s,k)=>{s.style.transform=`translate(${Math.sin(t*0.7+k)*10}px,${Math.cos(t*0.55+k*1.7)*12}px) rotate(${(k%2?1:-1)*(12+Math.sin(t*0.4+k)*6)}deg)`});
+ document.querySelectorAll('[data-wob]').forEach((s,k)=>{s.style.rotate=(Math.sin(t*2.2+k)*2.2)+'deg'});}
+const $=id=>document.getElementById(id);
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const eo=x=>1-Math.pow(1-cl(x),3);
+const eb=x=>{x=cl(x);const c1=1.70158,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
+// G[i][j] = start time of subtitle group j of scene i (absolute, seconds, from the real voice-over)
+const GT=(i,j)=>G[i][Math.min(j,G[i].length-1)][0];
+(function(){const c=document.createElement('canvas');c.width=c.height=512;const x=c.getContext('2d');const d=x.createImageData(512,512);
+ let s=23;for(let i=0;i<d.data.length;i+=4){s=(s*16807)%2147483647;const v=(s%255);d.data[i]=d.data[i+1]=d.data[i+2]=v;d.data[i+3]=255}
+ x.putImageData(d,0,0);$('grain').style.backgroundImage=`url(${c.toDataURL()})`;})();
+function tr(el,o,tx=0,ty=0,sc=1,rot=0){el.style.opacity=o;el.style.transform=`translate(${tx}px,${ty}px) scale(${sc}) rotate(${rot}deg)`;el.style.visibility=o<=0.001?'hidden':'visible'}
+const scenes=[...document.querySelectorAll('.scene')].map(el=>{const [a,b]=el.dataset.s.split('-').map(Number);return {el,a,b:b===undefined?a:b,inn:el.dataset.in||'up'}});
+document.querySelectorAll('[data-fx=tw]').forEach(el=>{const t=el.textContent;el.innerHTML=[...t].map(c=>`<span class=ch>${c===' '?'&nbsp;':c}</span>`).join('');});
+const CAMA=(typeof CAM!=='undefined')?CAM:1;
+const items=[...document.querySelectorAll('[data-g]')].map(el=>{const [i,j]=el.dataset.g.split('.').map(Number);return {el,i,j,fx:el.dataset.fx||'pop',cnt:el.dataset.count?Number(el.dataset.count):null,suf:el.dataset.suf||' €'}});
+const SLOW=document.querySelector('[data-slow]');
+const slowT=SLOW?GT(...SLOW.dataset.slow.split('.').map(Number)):-9;
+function itemAt(it,t,final){
+ const d=final?9:t-GT(it.i,it.j); const el=it.el;
+ if(d<0){el.style.opacity=0;el.style.visibility='hidden';return}
+ if(it.fx==='tw'){el.style.visibility='visible';el.style.opacity=1;const cs=el.querySelectorAll('.ch');const n=cs.length;const k=d/0.032;cs.forEach((c,i)=>{const v=cl(k-i,0,4)/4;c.style.opacity=v;c.style.filter=v<1?`blur(${(1-v)*8}px)`:'none';});return}
+ if(it.fx==='draw'){el.style.visibility='visible';el.style.opacity=1;el.style.strokeDashoffset=1-eo(d/0.45);return}
+ if(it.fx==='growY'){el.style.visibility='visible';el.style.opacity=1;el.style.transform=`scaleY(${cl(d/1.6)})`;return}
+ if(it.fx==='sweep'){el.style.visibility='visible';el.style.opacity=1;el.style.transform=`rotate(${-90+360*eo(d/1.4)}deg)`;return}
+ if(it.fx==='fade'){el.style.visibility='visible';el.style.opacity=cl(d/0.35);el.style.transform='none';return}
+ if(it.fx==='strike'){el.style.visibility='visible';el.style.opacity=1;el.style.transform=`scaleX(${eo(d/0.25)})`;return}
+ el.style.visibility='visible';
+ let o=cl(d/0.12),tx=0,ty=0,sc=1,rot=0;
+ if(it.fx==='pop'){sc=0.6+0.4*eb(d/0.35)}
+ else if(it.fx==='up'){ty=(1-eb(d/0.4))*160}
+ else if(it.fx==='right'){tx=(1-eb(d/0.4))*420}
+ else if(it.fx==='left'){tx=-(1-eb(d/0.4))*420}
+ else if(it.fx==='stamp'){sc=1+0.7*(1-eo(d/0.28));rot=-6*(1-eo(d/0.28))}
+ else if(it.fx==='tick'){sc=1+0.35*(1-eo(d/0.3))}
+ if(el===SLOW){const md=d;sc*=1+0.12*Math.pow(1-cl(md/1.3),2.5)}
+ if(it.fx==='type'){el.style.opacity=1;el.style.transform='none';const n=el.textContent.length,k=Math.min(n,Math.floor(cl(d/0.7)*n+0.999));el.style.clipPath=`inset(0 ${100-100*k/n}% 0 0)`;}
+ else if(it.fx==='grow'){el.style.opacity=1;el.style.transform=`scaleX(${eb(d/0.5)})`;}
+ else {el.style.opacity=o;el.style.transform=`translate(${tx}px,${ty}px) scale(${sc}) rotate(${rot}deg)`;}
+ if(it.cnt!==null){const dur=el===SLOW?1.1:0.55;el.querySelector('.v').textContent=Math.round(it.cnt*eo(d/dur))+it.suf}
+}
+function sceneAt(sc,t){
+ const t0=S[sc.a], t1=S[sc.b+1]??END;
+ const d=t-t0, o2=t-(t1-0.08);
+ if(d<0||o2>0.18){sc.el.style.opacity=0;sc.el.style.visibility='hidden';return}
+ let o=cl(d/0.1),tx=0,ty=0,s=1;
+ if(sc.a>0){ if(sc.inn==='up')ty=(1-eb(d/0.42))*520; else if(sc.inn==='right')tx=(1-eb(d/0.42))*900; else if(sc.inn==='left')tx=-(1-eb(d/0.42))*900; else if(sc.inn==='pop')s=0.7+0.3*eb(d/0.4);}
+ else o=1;
+ if(o2>0){const k=eo(o2/0.18);o*=1-k;tx-=k*260;}
+ tr(sc.el,o,tx,ty,s);
+}
+function renderAt(t){
+ const hx=(Math.sin(t*1.05)*9+Math.sin(t*3.4+2)*3)*CAMA, hy=(Math.cos(t*0.85)*7+Math.sin(t*2.7)*3)*CAMA, hr=Math.sin(t*0.6+1)*0.6*CAMA;
+ let pz=0;for(const s of S.slice(1)){const d=t-s;if(d>=0&&d<0.35)pz=Math.max(pz,(1-eo(d/0.35))*0.07*CAMA)}
+ const md=t-slowT; let mz=0; if(md>0&&md<1.4) mz=0.05*Math.sin(cl(md/1.4)*Math.PI);
+ const push=(typeof PUSH!=='undefined')?PUSH*((t-(S.filter(x=>x<=t).pop()||0))):0;
+ $('cam').style.transform=`translate(${hx}px,${hy}px) rotate(${hr}deg) scale(${1+pz+mz+push})`;
+ if($('tm')){const r=Math.max(0,END-t);$('tm').textContent='00:'+String(Math.floor(r)).padStart(2,'0')+'.'+String(Math.floor((r%1)*100)).padStart(2,'0');}
+ if($('rec'))$('rec').style.opacity=(Math.floor(t*1.6)%2)?0.25:1;
+ $('flash').style.opacity=(md>=0&&md<0.12)?0.35*(1-md/0.12):0;
+ const lp=t-(END-0.45);
+ for(const sc of scenes){ if(lp>0&&sc.a===0){tr(sc.el,eo(lp/0.25),0,0,1.06-0.06*eo(lp/0.4));} else if(lp>0){sceneAt(sc,t);const o=parseFloat(sc.el.style.opacity||0)*(1-eo(lp/0.2));sc.el.style.opacity=o;} else sceneAt(sc,t);}
+ for(const it of items) itemAt(it,t,lp>0&&it.i===0);
+ if(typeof extra==='function')extra(t);
+ // subtitles
+ let txt='',st=-1;
+ for(let i=0;i<G.length;i++)for(const [ts,te,s] of G[i]){if(t>=ts&&t<te){txt=s;st=ts}}
+ const sub=$('sub');if(sub.dataset.cur!==txt){sub.innerHTML=txt;sub.dataset.cur=txt}
+ sub.style.transform=`scale(${txt?1+0.12*(1-eo((t-st)/0.12)):1})`;sub.style.opacity=txt?1:0;
+ $('grain').style.transform=`translate(${Math.floor((Math.sin(t*91.3)*.5+.5)*180)}px,${Math.floor((Math.cos(t*77.9)*.5+.5)*180)}px)`;
+}
+renderAt(0);
+window.READY=true;
+</script></body></html>
