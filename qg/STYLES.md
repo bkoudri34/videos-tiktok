@@ -31,3 +31,5 @@ Veille du 23/11/2026 (influencers-club tiktok/creator-posts) : @theo.lesbonstuya
 Veille du 04/12/2026 (influencers-club tiktok/creator-posts, option `url` obligatoire) : @pileinfo.tv est passé à la mode « sappes » (meilleure ≈ 182 k vues le 14/11, hors finance : à retirer des comptes à suivre ?) ; @loick.vision ≈ 13-18 k vues max (face caméra, Amex et « mission ✅ » BoursoBank, montants et codes dans la légende : rien à reprendre). Aucun nouveau style ajouté cette semaine. Prochaine veille : @hacooultra14 et @cryptoboye, plus une recherche de nouveaux comptes de parrainage.
 
 Mise à jour 09/12/2026 : style T utilisé pour le F16 Fortuneo (cfg/qg_fortuneo5.py, papier bleu ciel quadrillé, frise verticale d'étapes `.stp`, carte `.card`, bonshommes spiky / bun). Aucune veille styles cette semaine (lundi 07/12 non faite : à prévoir).
+
+Mise à jour 10/12/2026 : style E utilisé pour le F18 Monabanq (cfg/qg_monabanq10.py, variante bureau corail, téléphone bordeaux, copie de qg_hellobank6.py). Veille styles du lundi 07/12 toujours non faite.

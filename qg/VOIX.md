@@ -35,3 +35,5 @@ Note 09/12/2026 : Leo (xai) utilisé pour le F16 Fortuneo (T), speed 1.05, aucun
 
 ## Écartées
 (aucune)
+
+Note 10/12/2026 : Etienne (cartesia) utilisé pour le F18 Monabanq (E), synthèse d'un bloc, speed 1.25, sans atempo : réalisme 7, fluidité 7 ; ≈ 183 mots/min, transcription identique au texte (« 250 € » dit « 250 euros »), crête -1,4 dB après mix. Voix ElevenLabs non retentées.
