@@ -33,3 +33,5 @@ Veille du 04/12/2026 (influencers-club tiktok/creator-posts, option `url` obliga
 Mise à jour 09/12/2026 : style T utilisé pour le F16 Fortuneo (cfg/qg_fortuneo5.py, papier bleu ciel quadrillé, frise verticale d'étapes `.stp`, carte `.card`, bonshommes spiky / bun). Aucune veille styles cette semaine (lundi 07/12 non faite : à prévoir).
 
 Mise à jour 10/12/2026 : style E utilisé pour le F18 Monabanq (cfg/qg_monabanq10.py, variante bureau corail, téléphone bordeaux, copie de qg_hellobank6.py). Veille styles du lundi 07/12 toujours non faite.
+
+Mise à jour 11/12/2026 : style D2 utilisé pour le F14 Fortuneo (cfg/qg_fortuneo6.py, variante papier rose poudré, copie de qg_revolut5.py). Veille styles du lundi 07/12 toujours non faite (à prévoir lundi 14/12).
