@@ -67,6 +67,15 @@ function guy(o){
   const hood=sph(0.12,top);hood.scale.set(1.3,0.55,1.0);hood.position.set(0,0.6,-0.06);torso.add(hood);
   const pouch=box(0.18,0.07,0.02,mat(o.top));pouch.position.set(0,0.2,0.105);torso.add(pouch);
   for(const s of [-1,1]){const str=cap(0.006,0.09,mat(0xdddddd));str.position.set(s*0.04,0.5,0.14);torso.add(str)}
+ } else if(o.overshirt){
+  // surchemise ouverte sur un t-shirt (couleur o.tee, blanc par défaut) : bande du t-shirt devant, revers et poches poitrine
+  const tee=box(0.1,0.42,0.02,mat(o.tee||0xf2f2ee));tee.position.set(0,0.33,0.125);tee.rotation.x=-0.06;torso.add(tee);
+  const neckT=box(0.11,0.03,0.02,mat(o.tee||0xf2f2ee));neckT.position.set(0,0.58,0.09);torso.add(neckT);
+  for(const s of [-1,1]){
+   const lap=box(0.05,0.15,0.02,mat(o.top));lap.position.set(s*0.065,0.54,0.12);lap.rotation.set(-0.15,0,s*0.3);torso.add(lap);
+   const pk=box(0.075,0.065,0.012,mat(o.top));pk.position.set(s*0.12,0.43,0.135);torso.add(pk);
+   const fl=box(0.08,0.014,0.014,mat(0x2a2f22));fl.position.set(s*0.12,0.465,0.14);torso.add(fl);
+  }
  }
  const shY=0.55,shX=0.24-thin*0.03;
  for(const s of [-1,1]){const d=sph(0.08-thin*0.01,top);d.position.set(s*shX,shY,0);torso.add(d)}
@@ -111,7 +120,7 @@ function guy(o){
  return {root,body,torso,head,arms,legs,lids};
 }
 
-// tenues réglables par épisode : GLOW.J / GLOW.A remplacent les valeurs par défaut (top, bottom, shoe, hair, thin, acne, stubble, headset, messy, sad, suit, hood:false)
+// tenues réglables par épisode : GLOW.J / GLOW.A remplacent les valeurs par défaut (top, bottom, shoe, hair, thin, acne, stubble, headset, messy, sad, suit, hood:false, overshirt + tee)
 const J=guy(Object.assign({skin:0xead9c6,top:0x8c8f98,bottom:0x7c808a,shoe:0xf0f0f0,hair:0x2d221c,thin:1,acne:true,stubble:true,headset:true,messy:true,sad:true},GLOW.J||{}));
 const A=guy(Object.assign({skin:0xead9c6,top:0x1f2b47,bottom:0x23293a,shoe:0x15151a,hair:0x2d221c,suit:true},GLOW.A||{}));
 J.root.position.set(0,0,0);sc.add(J.root);
