@@ -35,3 +35,5 @@ Mise à jour 09/12/2026 : style T utilisé pour le F16 Fortuneo (cfg/qg_fortuneo
 Mise à jour 10/12/2026 : style E utilisé pour le F18 Monabanq (cfg/qg_monabanq10.py, variante bureau corail, téléphone bordeaux, copie de qg_hellobank6.py). Veille styles du lundi 07/12 toujours non faite.
 
 Mise à jour 11/12/2026 : style D2 utilisé pour le F14 Fortuneo (cfg/qg_fortuneo6.py, variante papier rose poudré, copie de qg_revolut5.py). Veille styles du lundi 07/12 toujours non faite (à prévoir lundi 14/12).
+
+Mise à jour 12/12/2026 : style D2 utilisé pour le S9 BoursoBank (cfg/qg_boursorama8.py, variante papier pêche, copie de qg_fortuneo6.py ; bonnet rouge + nœud doré / chignon + écharpe verte).

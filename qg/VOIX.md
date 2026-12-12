@@ -39,3 +39,5 @@ Note 09/12/2026 : Leo (xai) utilisé pour le F16 Fortuneo (T), speed 1.05, aucun
 Note 10/12/2026 : Etienne (cartesia) utilisé pour le F18 Monabanq (E), synthèse d'un bloc, speed 1.25, sans atempo : réalisme 7, fluidité 7 ; ≈ 183 mots/min, transcription identique au texte (« 250 € » dit « 250 euros »), crête -1,4 dB après mix. Voix ElevenLabs non retentées.
 
 Note 11/12/2026 : Mathieu (inworld, M) + Eve (xai, speed 1.1, P) pour le F14 Fortuneo (D2), une synthèse par réplique, atempo 1.03 : Mathieu réalisme 7, fluidité 7 (« 90 € » dit « 90 euros », pauses ≈ 0,35 s à raccourcir) ; Eve réalisme 7, fluidité 7 (« Parrainage Fortuneo » bien compris) ; ≈ 182 mots/min ; transcriptions conformes. Voix ElevenLabs non retentées.
+
+Note 12/12/2026 : Cosmo (xai, A, speed 1.05) + Manon (cartesia, B, speed 1.15) pour le S9 BoursoBank (D2), une synthèse par réplique, atempo 1.1 : réalisme 7, fluidité 7 ; ≈ 175 mots/min ; « BoursoBank » en début de phrase compris « Bourse aux banques » → écrit « Bourso Bank » (OK) ; « par étapes » transcrit « par étape » ; « 300 » et « 150 euros » bien dits. Voix identiques au 08/12 : en changer. Voix ElevenLabs non retentées.

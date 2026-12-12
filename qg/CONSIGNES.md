@@ -1,55 +1,69 @@
-# Vidéos « QG » : consignes (règles de Badr du 18/11/2026)
+# Vidéos « QG » : consignes (version du 12/12/2026)
 
-Ces vidéos sont fabriquées par la routine « Vidéos QG », à part de la routine Claude chat (qui continue seule avec `videos/`). Elles ne sont ni programmées ni publiées : elles sont livrées à Badr.
+Fabriquées par la routine « Vidéos QG » (1 vidéo par jour). Jamais programmées ni publiées : livrées à Badr.
 
-## Styles et voix
-2 vidéos par jour (règle de Badr du 04/12/2026), dont 1 F18. Varier : 2 styles et 2 voix différents dans la journée, et différents de la veille, choisis dans qg/STYLES.md et qg/VOIX.md (au moins 1 vidéo sur 2 en « personnages blancs », V3 « nuit & or » au plus 1 vidéo sur 3).
+## Principe
+Une vidéo utile et naturelle d'abord, l'offre en deux phrases à la fin. Les gens ne veulent pas entendre le détail des offres : c'est Badr qui le donne en privé.
 
-## Rangement
-- Vidéos : `videos-qg/AAAA-MM-JJ/<n>_<sujet>_<format>.mp4` ; légendes : `videos-qg/AAAA-MM-JJ/LEGENDES.md` ; journal : `qg/QUALITE.md`.
-- Configs préfixées `qg_`. Ne jamais modifier les fichiers de la routine Claude chat.
+## Structure (18 à 25 s)
+1. 0-1 s, l'accroche : une question, une situation ou une idée qui surprend, montrée et dite dès la 1re image. Jamais un titre fixe.
+2. 1 s à la fin, l'utile : une astuce, une erreur à éviter, une idée reçue, une petite histoire « Imagine : … ». La vidéo vaut le coup même sans l'offre.
+3. La fin, deux phrases au maximum : « Si tu veux ouvrir chez <banque>, je peux te parrainer : écris-moi. » puis, subtilement : « Et une fois client, toi aussi tu pourras parrainer tes amis : <banque> verse jusqu'à <X> euros par ami qui remplit les conditions. » (prime parrain officielle vérifiée le jour même, à l'oral seulement ; sinon sans chiffre). Reformule ces deux phrases chaque jour.
 
-## Règles anti-bannissement (26/11/2026, prioritaires)
-Aucun montant écrit (écran, titre, description, hashtags, couverture) : montants à l'oral seulement. Pas de fausse preuve de gain (virement, solde, relevé), pas d'argent à l'image, mots interdits : « argent gratuit », « gagne de l'argent », « cash », « facile », « sans rien faire », « revenu », « argent qui tombe », « à gagner en cumulé ». Appel à l'action unique et discret à la fin. Bandeau « Lien de parrainage : je touche une prime · Offre soumise à conditions » pendant toute la vidéo. 1 jour sur 2 en F18 (total maximum par an à l'oral seulement, voir la règle 6 du message de la routine). Les exemples d'accroche ci-dessous qui citent un montant se disent à l'oral, jamais à l'écran.
+## Ton
+Tutoiement, phrases de 10 mots maximum, comme un pote qui explique. Pas de vocabulaire de pub. Une voix au débit naturel.
 
-## Mot-clé de recherche (priorité n°1)
-La Recherche TikTok fait ≈ +65 % de vues sur @htm.invest. Mot-clé : « parrainage <banque> ». Il doit être lisible à l'écran au plus tard à 0,5 s (accroche fixe ou bandeau), dit à l'oral dans les 2 premières secondes, dans le titre TikTok, dans la 1re ligne de la description et en hashtags (#parrainage + #<banque>).
-
-## Formats
-| Code | Format | Exemple d'accroche (à reformuler) |
+## Scénarios
+| Code | Scénario | Exemple d'accroche (à reformuler) |
 |---|---|---|
-| F1 | STOP / erreur à éviter | « STOP avant d'ouvrir ton compte Fortuneo » |
-| F2 | Démystification | « Comment marche VRAIMENT le parrainage Hello bank » |
-| F3 | Anti-arnaque / confiance | « Des primes énormes partout ? Voici comment repérer la vraie offre » |
-| F4 | Avantage oublié | « Ton avantage Hello bank que tu oublies sans le savoir » |
-| F5 | Défi chrono | « Compte ouvert en moins de 5 minutes, chrono » |
-| F6 | Le chemin de ta prime | de l'ouverture au virement, étape par étape, avec les délais |
-| F7 | Tuto écran 1-2-3 | téléphone illustré, étapes numérotées, sans logo |
-| F8 | Résultat d'abord | la liste des conditions déjà cochée ✓ dès la 1re image, puis comment y arriver (plus de notification de virement ni de solde) |
-| F9 | Duel / comparatif | « Gold ou Fosfo ? », « BoursoBank ou Fortuneo ? » |
-| F10 | Le connaisseur vs l'ignorant | 2 personnages qui dialoguent (style Duo 3D) |
-| F11 | POV / mème | « POV : tu montres le parrainage Hello bank à ton pote » (2 personnages, humour) |
-| F12 | Info choc / actu | « Nouvelle condition chez BoursoBank : attention » (une info vérifiée du jour) |
-| F13 | Réaction express (10-14 s) | « Arrête-toi : parrainage Hello bank, ça finit bientôt » (1 seule idée, rythme très rapide) |
-| F14 | Pourquoi la banque te paie | « Parrainage Hello bank : pourquoi la banque te paie pour ouvrir un compte ? » (question → « arnaque ? non » → la banque paie la pub très cher → le parrainage donne cet argent au filleul → elle espère un client fidèle → gagnant-gagnant ; au moins 1 fois par semaine) |
-| F15 | La 1re prime | « Parrainage Hello bank : ce que ça fait de recevoir sa 1re prime » (une carte dessinée « Prime validée ✓ » sans montant, la mascotte qui saute de joie, puis « et après ? » : les conditions à remplir pour la toucher ; « prime si conditions remplies » à l'écran ; inspiré de « la meilleure sensation » de @loick.vision) |
-| F16 | Quand est-ce que je suis payé ? | « Parrainage BoursoBank : ta prime arrive quand ? » (frise animée ouverture → conditions → validation → virement, avec les délais officiels de la banque et leur date ; rassure ceux qui attendent ; inspiré de « la banque a enfin payé » de @loick.vision) |
-| F17 | Problème / solution (FAQ) | « Parrainage Fortuneo : je suis déjà client, je peux être parrainé ? » (une question fréquente : commentaires de @htm.invest si tu peux les lire, sinon questions relevées dans rapports et analyses, par ex. déjà client, combien de temps garder le compte, dossier refusé… ; réponse tirée des conditions officielles ; jamais de conseil pour contourner la banque ; inspiré de « dossier refusé » de @loick.vision) |
-| F18 | Parraine à ton tour (1 jour sur 2) | « Parrainage Monabanq : et si c'était toi le parrain ? » (je te parraine en privé → tu ouvres et remplis les conditions → une fois client tu as ton lien → tes amis, une prime par ami dans la limite du plafond de la banque ; prime par ami, plafond et total maximum par an (prime × plafond) dits à l'oral seulement, une fois, s'ils sont officiels, avec « au maximum », « seulement si chacun de tes amis remplit les conditions », « ce n'est pas garanti » ; jamais écrits ; jamais de « revenu » ; « je ne touche rien sur les amis de mes filleuls ») |
+| S1 | L'erreur à éviter | « Tout le monde rate ça en ouvrant un compte en ligne » |
+| S2 | Vrai ou faux ? | « Une banque en ligne, c'est moins sûr ? Vrai ou faux. » (réponse tirée d'une source officielle) |
+| S3 | Conversation de potes | fausse conversation de messagerie dessinée : « Tu payes encore des frais de carte ? » |
+| S4 | Pourquoi la banque te paie | « Pourquoi une banque te paie pour venir chez elle ? » (elle dépense beaucoup en pub ; avec le parrainage, elle préfère récompenser le filleul et le parrain ; elle espère que tu restes ; aucun chiffre de coût de pub) |
+| S5 | La checklist | « 3 choses à vérifier avant d'ouvrir un compte » |
+| S6 | Ce qu'on ne te dit pas | « Ce que personne ne te dit sur <banque> » (appli, carte, service client : seulement ce qui est écrit sur le site officiel) |
+| S7 | Réponse à une question | une question vraiment reçue par Badr ; sinon « Imagine : quelqu'un me demande si on peut être parrainé quand on est déjà client » (réponse tirée des conditions officielles) |
+| S8 | Duel sans chiffres | « <banque A> ou <banque B> : laquelle pour toi ? » (selon l'usage : appli, carte, voyage ; faits sourcés, jamais « la meilleure ») |
+| S9 | Scénarios de Badr | S9 « Cadeau de Noël » (BoursoBank, 12 au 14/12/2026 seulement, voir la demande de Badr du 12/12/2026) : histoire dessinée à 2 personnages, A n'a pas le budget pour le cadeau de Noël de sa copine, B parle du parrainage BoursoBank ; « Imagine : … », jamais un témoignage ; montants à l'oral seulement. Retour à la rotation normale le 15/12/2026. |
 
-## Comptes d'inspiration (on reprend la mécanique, jamais le texte, les visuels, les sons ni les codes promo)
-- @pileinfo.tv : personnages blancs animés (tuto illustré sur fond blanc, duo « le connaisseur vs l'ignorant »), sous-titres géants mot par mot, rythme très rapide, légende très courte.
-- @hacooultra14 : tutos éducatifs, « STOP avant de payer » (≈ 161 k vues), « comment ça marche VRAIMENT » (≈ 50 k), anti-arnaque, défi chrono.
-- @cryptoboye (parrainage) : POV / mèmes humoristiques, légende ultra courte « lien en bio / DM », beaucoup d'interactions.
-- @theo.lesbonstuyaux (parrainage) : réactions express très courtes et enthousiastes (« Arrête-toi là… », « la folie »), une seule offre par vidéo.
-- @labanquieredesreseaux (finance) : info choc / actu et pédagogie, ton de confiance.
-- @monde_du_parrainage1 (parrainage) : urgence de fin d'offre (« fin demain 10h »), quand la date de fin est vérifiée.
-- @xenoprime1 (parrainage) : explainer animé « pourquoi la banque te paie » (≈ 20 k vues avec 87 abonnés), mascotte 2D sur fond nuit quadrillé, icônes qui surgissent, fin en fausse conversation de messagerie.
-- @loick.vision (parrainage) : face caméra (on ne reprend que les SUJETS, adaptés en motion design : F15, F16, F17), preuves de paiement (on ne les reprend pas : pas de faux virement), rassurance sur les délais, réponses aux problèmes (« dossier refusé »), urgence de fin de mois, vidéos qui font écrire « qui parraine ? » en commentaires. On ne reprend PAS ses vidéos « voyage / business class » (promesse de train de vie ; Badr ne parraine pas chez Amex, conditions à vérifier), ni ses conseils pour contourner un refus de dossier.
+## Univers (décor différent chaque jour, toujours dessiné)
+Cuisine, bureau, rue la nuit, salle d'attente, tableau blanc, carnet à spirale, conversation de messagerie, plateau de quiz, chambre, quai de gare, caisse de supermarché, parc, café, bibliothèque, bus. Pas le même univers, la même mascotte ni la même voix deux jours de suite.
 
-## Contrôle qualité (sous-agent qui n'a pas fabriqué la vidéo)
-Vérifie : ffprobe (1080x1920, 18 à 28 s ; F13 : 10 à 14 s) ; images fixes à 0 / 0,5 / 1 / 2 / 3 s puis toutes les 2 s (planche de contact, regardée) ; voix (Speko audio.transcribe, word_timestamps) ; crête audio ≤ -1 dB.
-Note /100 : accroche 0-1,5 s (25) · mot-clé (20 : 5 écran, 5 oral, 4 titre, 4 1re ligne, 2 hashtags) · rythme/rétention (20) · clarté offre + appel à l'action (15) · variété (10) · technique (10).
-Pour F15, F16, F17 et F18 : la vidéo se termine par une question qui invite à commenter (sinon -5 en « clarté offre + appel à l'action »).
-Bloquants : montant écrit à l'écran, dans le titre, la description, les hashtags ou la couverture ; fausse preuve de gain (virement, solde, relevé) ; argent à l'image ; bandeau « Lien de parrainage : je touche une prime · Offre soumise à conditions » absent pendant une partie de la vidéo ; mots interdits (argent gratuit, gagne de l'argent, cash, facile, sans rien faire, revenu, argent qui tombe, à gagner en cumulé) ; F18 avec un total écrit, non officiel, additionnant plusieurs banques, sans « au maximum », « seulement si chacun de tes amis remplit les conditions » et « ce n'est pas garanti », ou avec une chaîne de parrainages ; montant non vérifié, mention des conditions absente, texte illisible ou qui déborde, son absent ou saturé, logo, Revolut « illimité » ou prime filleul en argent.
-Décision : ≥ 70 et aucun bloquant = OK ; sinon corriger et refaire une fois ; toujours bloquant = livrer avec « ⚠️ À NE PAS PUBLIER ».
+## Mot-clé de recherche
+« parrainage <banque> » : petit à l'écran avant 1 s, dit avant 3 s, dans le titre, la 1re ligne de la description et en hashtags (#parrainage + #<banque>).
+
+## Comptes d'inspiration (on reprend la mise en scène, jamais le texte, les visuels, les sons ni les codes)
+@pileinfo.tv (personnages blancs, sous-titres mot par mot), @hacooultra14 (tutos, « STOP avant de payer »), @xenoprime1 (explainer « pourquoi la banque te paie »), @cryptoboye (POV / mèmes), @labanquieredesreseaux (pédagogie, ton de confiance).
+
+## Contrôle qualité
+Vérifie : ffprobe (1080x1920, 18 à 25 s) ; planche de contact (images à 0 / 0,5 / 1 / 2 / 3 s puis toutes les 2 s) ; voix (Speko audio.transcribe) ; crête audio ≤ -1 dB.
+Note /100 : accroche 0-1 s (25) · utile sans l'offre (20) · ton naturel (15) · rythme (15) · mot-clé (10) · variété sur 14 jours (10) · technique (5).
+Bloquants : texte illisible ou qui déborde, son absent ou saturé, durée hors limites, fait non sourcé. Décision : ≥ 70 et aucun bloquant = OK.
+
+## Gardien anti-ban
+Tu penses comme la modération de TikTok : elle lit l'écran, écoute la voix, lit la légende et compare avec les vidéos précédentes du compte. Tu ne caches jamais le caractère commercial (bandeau et mentions obligatoires) et tu ne donnes aucun conseil de contournement.
+Points ÉLEVÉS :
+- un montant écrit (écran, couverture, titre, description, hashtags) ;
+- à l'oral, un autre montant que la prime parrain par ami de la phrase de fin, ou ce montant dit plus d'une fois ou non sourcé ;
+- un total, un plafond, une chaîne ou un réseau de filleuls (« et leurs amis… »), « revenu », le mot « réseau » ;
+- toute invitation à recruter des amis autre que la phrase de fin autorisée ;
+- fausse preuve de gain, billets ou argent à l'image ;
+- un mot interdit : argent gratuit, gagner (toutes les formes), cash, facile, sans rien faire, revenu, argent qui tombe, cumulé, garanti, sans risque, rapide, offert, cadeau, bon plan, profite, exceptionnel ;
+- bandeau « Lien de parrainage : je touche une prime · Offre soumise à conditions » absent pendant une partie de la vidéo, mention absente de la légende ;
+- crypto, effet de levier, crédit ; Revolut ; Trade Republic sans « Investir comporte un risque de perte en capital » ;
+- logo, musique ou visuel de marque, texte ou visuel copié ;
+- contenu qui vise les mineurs ; faux témoignage présenté comme vrai.
+Points MOYENS :
+- l'offre évoquée avant la fin (sauf S4 et S7, qui peuvent expliquer le principe sans montant, sans « prime » et sans appel à l'action), ou en plus de deux phrases ;
+- « prime » plus d'une fois, ou « lien », « code », « bio », « DM » hors bandeau et mention légale ;
+- plus de 5 hashtags ;
+- accroche, univers, mascotte, voix ou structure déjà vus dans les 14 derniers jours ;
+- rappel « contenu commercial » ou « contenu généré par IA » absent de LEGENDES.md ;
+- une accroche qui sonne comme une promesse d'argent (ex. « la banque te paie » sans le ton explicatif de S4).
+Points FAIBLES : tout autre détail à améliorer.
+Note : 100, moins 30 par point élevé, moins 15 par point moyen, moins 3 par point faible.
+RISQUE FAIBLE = aucun point moyen ni élevé. Verdict : PUBLIABLE seulement si RISQUE FAIBLE ; sinon À NE PAS PUBLIER (avec la correction précise à faire).
+Format de réponse : « RISQUE : FAIBLE | MOYEN | ÉLEVÉ · Note anti-ban NN/100 », points relevés (critère, seconde ou ligne, niveau), corrections, verdict.
+
+## Scénario spécial BoursoBank du 12 au 14/12/2026 (Badr, 12/12/2026)
+Passe avant les règles 1, 3 et 6 et le mot « cadeau » (uniquement pour le cadeau de Noël de la copine). Exceptions de grille du Gardien (ne comptent pas) : les deux montants dits à l'oral (jusqu'à 300 euros prime filleul ; 150 euros par ami prime parrain), le principe du parrainage expliqué dans l'histoire, « prime » jusqu'à 2 fois. Vérités : la prime filleul arrive par étapes sur plusieurs semaines (jamais « rapide », jamais « paiera le cadeau avant Noël ») ; seule la prime parrain est versée dès l'ouverture effective du compte du filleul. Une erreur sur ces vérités = point ÉLEVÉ.
