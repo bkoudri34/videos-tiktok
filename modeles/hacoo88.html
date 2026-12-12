@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8">
+<title>Tuto dicter le code bleu pétrole</title>
+
+<style>
+:root{--bg:#faf9f6}
+/* Style T « Tuto illustré » : papier blanc cassé, dessins au trait noir, annotations au feutre rouge, surligneur jaune.
+   Sous-titres façon TikTok mot par mot (noir, pastille jaune pour le mot clé), au centre-bas hors des 380 px du bas. */
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#faf9f6}
+body{font-family:'Inter',sans-serif;color:#111;-webkit-font-smoothing:antialiased}
+#stage{position:absolute;inset:0;overflow:hidden;background:#faf9f6}
+#cam{position:absolute;inset:0;transform-origin:540px 900px}
+#bgtex{position:absolute;inset:0;background:linear-gradient(rgba(60,90,160,.07) 2px,transparent 2px) 0 0/100% 64px,#faf9f6}
+.abs{position:absolute}
+.scene{position:absolute;left:0;top:0;width:1080px;height:1920px}
+#grain{position:absolute;inset:-200px;opacity:.05;mix-blend-mode:multiply;pointer-events:none}
+#vig{position:absolute;inset:0;background:radial-gradient(120% 90% at 50% 45%,rgba(0,0,0,0) 60%,rgba(60,40,10,.12) 100%)}
+#flash{position:absolute;inset:0;background:#fff3a0;opacity:0;mix-blend-mode:multiply}
+#sub{position:absolute;left:60px;top:1375px;width:960px;text-align:center;font:900 70px/1.12 'Inter',sans-serif;color:#111;transform-origin:50% 50%;z-index:6}
+#sub em{font-style:normal;background:#ffe14d;padding:0 12px;border-radius:10px}
+#sub i{font-style:normal;color:#e63946}
+.ttl{position:absolute;left:60px;top:220px;width:960px;text-align:center;font:900 76px/1.08 'Inter',sans-serif;text-transform:uppercase;color:#111}
+.ttl em{font-style:normal;color:#e63946}
+.ttl mark{background:#ffe14d;color:#111;padding:0 10px}
+.hand{font-family:'Comic Relief','Comic Sans MS',cursive;font-weight:700}
+.note{position:absolute;font:700 46px 'Comic Relief',cursive;color:#e63946;white-space:nowrap}
+.ink path,.ink line,.ink circle,.ink rect,.ink ellipse,.ink polyline{fill:none;stroke:#111;stroke-width:7;stroke-linecap:round;stroke-linejoin:round}
+.red path,.red ellipse,.red line,.red polyline{fill:none;stroke:#e63946;stroke-width:9;stroke-linecap:round;stroke-linejoin:round}
+.dr{stroke-dasharray:1;stroke-dashoffset:1}
+.paper{position:absolute;background:#fff;border:6px solid #111;border-radius:28px;box-shadow:10px 12px 0 #111}
+.row{display:flex;align-items:center;gap:24px;font:800 40px Inter;white-space:nowrap}
+.row .p{margin-left:auto;font:900 44px Inter}
+.ico{filter:drop-shadow(3px 0 0 #111) drop-shadow(-3px 0 0 #111) drop-shadow(0 3px 0 #111) drop-shadow(0 -3px 0 #111)}
+.field{height:100px;border:5px solid #111;border-radius:18px;background:#fff;display:flex;align-items:center;padding:0 24px;font:900 54px 'DejaVu Sans Mono',monospace;white-space:nowrap}
+.field .ph{color:#b9b4aa;font:700 38px Inter}
+.hl{background:#ffe14d;padding:0 8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:100px;padding:0 44px;border-radius:50px;background:#111;color:#fff;font:900 44px Inter;white-space:nowrap}
+.num{position:absolute;width:110px;height:110px;border:7px solid #e63946;border-radius:50%;color:#e63946;font:700 66px 'Comic Relief',cursive;display:flex;align-items:center;justify-content:center;background:#faf9f6}
+.endw{position:absolute;left:110px;top:220px;width:860px;padding:40px 30px 34px;border:7px solid #111;border-radius:40px;background:#fff;text-align:center;box-shadow:12px 14px 0 #111}
+.endw .k{font:900 50px Inter;letter-spacing:2px}
+.endw .c{display:inline-block;margin:10px 0;font:900 130px 'DejaVu Sans Mono',monospace;background:#ffe14d;padding:0 20px;line-height:1.15}
+.endw .d{font:800 42px Inter}
+.endw .b{margin-top:18px;display:inline-block;padding:12px 30px;border-radius:30px;background:#111;color:#fff;font:800 32px Inter}
+.endw .x{margin-top:18px;font:600 24px Inter;color:#555}
+svg *{transform-box:fill-box;transform-origin:center}
+
+
+#bgtex{background:linear-gradient(rgba(29,106,138,.10) 2px,transparent 2px) 0 0/100% 64px,linear-gradient(90deg,rgba(29,106,138,.06) 2px,transparent 2px) 0 0/64px 100%,#f8fafa !important}
+.ttl em{color:#1d6a8a}
+.ttl mark{background:#e9ff3b}
+#sub em{background:#e9ff3b}
+#sub i{color:#1d6a8a}
+#sub u{display:inline-block;text-decoration:none;background:#fff;border:6px solid #111;border-radius:14px;padding:0 16px 4px;font-family:'Archivo Black','Arial Black',sans-serif;font-weight:400;letter-spacing:4px;box-shadow:6px 6px 0 #1d6a8a}
+.cc{position:absolute;left:0;width:1080px;text-align:center;z-index:3}
+.cc .bx{display:inline-block;background:#fff;border:7px solid #111;border-radius:28px;padding:10px 40px 16px;box-shadow:10px 12px 0 #1d6a8a;white-space:nowrap}
+.cc .k{font:900 34px Inter;letter-spacing:3px}
+.cc .c{font:400 96px/1.1 'Archivo Black','Arial Black',sans-serif;letter-spacing:8px}
+.cc.big .c{font-size:118px}
+.quo{position:absolute;padding:18px 34px;border:6px solid #111;border-radius:34px;background:#fff;font:700 46px 'Comic Relief',cursive;white-space:nowrap;box-shadow:6px 8px 0 #1d6a8a}
+.quo:after{content:'';position:absolute;bottom:-34px;right:80px;border:18px solid transparent;border-top:20px solid #111}
+.blur{position:absolute;left:150px;width:780px;padding:30px 36px;background:#fff;border:6px solid #111;border-radius:30px;box-shadow:10px 12px 0 #1d6a8a}
+.blur .k{font:900 30px Inter;letter-spacing:3px;color:#1d6a8a;margin-bottom:12px}
+.blur .f{height:110px;border:5px solid #111;border-radius:18px;display:flex;align-items:center;gap:18px;padding:0 26px}
+.blur .f span{display:block;height:46px;border-radius:12px;background:#8a8f96;filter:blur(7px)}
+.err{position:absolute;left:0;width:1080px;text-align:center}
+.err span{display:inline-block;padding:10px 36px;border:7px solid #111;border-radius:24px;background:#ffe1e1;color:#b3122a;font:900 58px Inter;white-space:nowrap;box-shadow:8px 10px 0 #111}
+.oz{position:absolute;width:380px;height:440px;border:7px solid #111;border-radius:40px;background:#fff;text-align:center;box-shadow:10px 12px 0 #111}
+.oz .g{font:400 280px/1.25 'Archivo Black','Arial Black',sans-serif}
+.oz .z{font:700 280px/1.25 'DejaVu Sans Mono',monospace}
+.oz .l{font:900 44px Inter}
+.oz.ok{background:#f3ffd0}
+.oz .mk{position:absolute;top:-40px;right:-30px;width:110px;height:110px;border-radius:50%;border:7px solid #111;font:900 64px/96px Inter}
+.oz.ok .mk{background:#3bb54a;color:#fff}
+.oz.no .mk{background:#e63946;color:#fff}
+.dg{position:absolute;display:flex;gap:30px;left:0;width:1080px;justify-content:center}
+.dg b{display:flex;width:170px;height:170px;align-items:center;justify-content:center;border:7px solid #111;border-radius:30px;background:#e9ff3b;font:400 120px 'Archivo Black','Arial Black',sans-serif;box-shadow:8px 10px 0 #1d6a8a}
+.pap{position:absolute;left:150px;width:780px;padding:30px 40px;background:#fff;border:6px solid #111;border-radius:34px;box-shadow:10px 12px 0 #1d6a8a}
+.pap .t{font:900 40px Inter;margin-bottom:16px}
+.pap .r{height:56px;border-radius:14px;background:#e3ecef;margin-bottom:12px}
+.pap .k{margin-top:16px;font:900 30px Inter;letter-spacing:3px;color:#1d6a8a}
+.pap .fr{display:flex;gap:16px;margin-top:8px}
+.pap .fr .field{flex:1;height:100px;font:400 56px 'Archivo Black','Arial Black',sans-serif;letter-spacing:4px}
+.pap .ap{height:100px;padding:0 26px;border-radius:18px;background:#e9ff3b;color:#111;font:900 32px Inter;display:flex;align-items:center;border:5px solid #111}
+.pap .pay{margin-top:18px;height:84px;border-radius:42px;background:#111;color:#fff;font:900 36px Inter;display:flex;align-items:center;justify-content:center}
+.okl{position:absolute;left:0;width:1080px;text-align:center}
+.okl span{display:inline-block;padding:10px 40px;border:7px solid #111;border-radius:26px;background:#d9f7dd;color:#166534;font:900 70px Inter;white-space:nowrap;box-shadow:8px 10px 0 #111}
+.note.b{color:#1d6a8a}
+.endw{top:330px !important;box-shadow:12px 14px 0 #1d6a8a !important}
+.endw .c{font:400 120px/1.15 'Archivo Black','Arial Black',sans-serif !important;letter-spacing:6px;background:#e9ff3b !important}
+
+</style></head><body>
+<div id="stage">
+ <div id="cam">
+  <div id="bgtex" class="abs"></div>
+
+  <div class="scene" data-s="0"><div class="ttl" style="top:200px;font-size:68px">Ta pote veut ton code ?<br><mark>Dis-le comme ça</mark></div><div class="cc " style="top:440px"><div class="bx"><div class="k">CODE PROMO :</div><div class="c">HACOO846</div></div></div>
+   <svg class="abs ink" style="left:110px;top:790px;overflow:visible" width="240" height="470" viewBox="0 0 240 470"><g class="ink"><circle cx="120" cy="80" r="56"/><path d="M98 72 l0 6 M142 72 l0 6"/><path d="M100 108 Q120 120 140 108"/>
+ <path d="M120 136 L120 330"/><path d="M120 330 L70 460 M120 330 L170 460"/><path d="M120 190 L40 270"/><path d="M120 190 L230 170"/></g></svg>
+   <svg class="abs ink" style="left:730px;top:790px;overflow:visible" width="240" height="470" viewBox="0 0 240 470"><g class="ink"><circle cx="120" cy="80" r="56"/><path d="M66 70 Q70 14 120 22 Q172 16 176 74"/><path d="M172 54 Q222 70 206 150"/>
+ <path d="M98 74 l0 6 M142 74 l0 6"/><path d="M104 108 Q120 118 136 108"/>
+ <path d="M120 136 L120 330"/><path d="M120 330 L70 460 M120 330 L170 460"/><path d="M120 190 L200 270"/><path d="M120 190 L14 168"/></g></svg>
+   <div class="quo" style="left:470px;top:680px;transform:rotate(3deg)" data-g="0.1" data-fx="pop">c'est quoi le code ?</div>
+   <div class="note" style="left:330px;top:1130px;transform:rotate(-3deg);font-size:54px" data-g="0.3" data-fx="pop">dis-le bien ↓</div></div>
+  <div class="scene" data-s="1" data-in="pop"><div class="ttl" style="top:210px;font-size:80px">Juste le nom ?<br><em>Mauvaise idée</em></div>
+   <div class="blur" style="top:470px" data-g="1.0" data-fx="up"><div class="k">CODE PROMO</div><div class="f"><span style="width:150px"></span><span style="width:90px"></span><span style="width:200px"></span><span style="width:70px"></span></div></div>
+   <svg class="abs red" style="left:440px;top:500px;overflow:visible" width="200" height="200" viewBox="0 0 200 200"><path class="dr" pathLength="1" d="M20 20 L180 180" data-g="1.3" data-fx="draw"/><path class="dr" pathLength="1" d="M180 20 L20 180" data-g="1.3" data-fx="draw"/></svg>
+   <div class="err" style="top:880px" data-g="1.3" data-fx="stamp"><span>✗ code introuvable</span></div>
+   <div class="note" style="left:200px;top:1050px;transform:rotate(-3deg);font-size:58px" data-g="1.2" data-fx="pop">elle tape au hasard…</div></div>
+  <div class="scene" data-s="2" data-in="right"><div class="ttl" style="top:210px;font-size:82px">Deux lettres <em>O</em><br><mark>pas de zéro</mark></div>
+   <div class="oz ok" style="left:110px;top:520px;transform:rotate(-3deg)" data-g="2.2" data-fx="stamp"><div class="g">O</div><div class="l">la lettre O</div><div class="mk">✔</div></div>
+   <div class="oz no" style="left:590px;top:540px;transform:rotate(3deg)" data-g="2.3" data-fx="stamp"><div class="z">0</div><div class="l">le chiffre 0</div><div class="mk">✗</div></div>
+   <div class="note b" style="left:250px;top:1050px;transform:rotate(-2deg);font-size:60px" data-g="2.1" data-fx="pop">en MAJUSCULES ✔</div></div>
+  <div class="scene" data-s="3" data-in="left"><div class="ttl" style="top:220px;font-size:86px">Puis 8 · 4 · 6</div>
+   <div class="dg" style="top:380px" data-g="3.0" data-fx="up"><b>8</b><b>4</b><b>6</b></div>
+   <div class="cc big" style="top:680px" data-g="3.1" data-fx="stamp"><div class="bx"><div class="k">CODE PROMO :</div><div class="c">HACOO846</div></div></div>
+   <div class="note" style="left:150px;top:1010px;transform:rotate(-3deg);font-size:54px" data-g="3.2" data-fx="pop">✔ en majuscules, sans espace</div></div>
+  <div class="scene" data-s="4" data-in="pop"><div class="ttl" style="top:210px;font-size:82px"><em>Avant</em> de valider</div>
+   <div class="pap" style="top:350px" data-g="4.0" data-fx="up"><div class="t">Ma commande</div><div class="r"></div><div class="r" style="width:70%"></div>
+    <div class="k">CODE PROMO</div><div class="fr"><div class="field"><span data-g="4.1" data-fx="type">HACOO846</span></div><div class="ap">Appliquer</div></div>
+    <div class="pay">Valider</div></div>
+   <svg class="abs red" style="left:620px;top:590px;overflow:visible" width="280" height="170" viewBox="0 0 280 170"><path class="dr" pathLength="1" d="M22.400000000000002 93.50000000000001 C14.0 17.0,238.0 -8.5,271.59999999999997 76.5 C285.6 153.0,56.0 178.5,16.8 105.4 L33.6 68.0" data-g="4.4" data-fx="draw" style="transform:rotate(-4deg)"/></svg>
+   <svg class="abs" data-g="4.4" data-fx="up" style="left:790px;top:690px;overflow:visible" width="216" height="350" viewBox="0 0 216 350"><g class="ink"><path d="M40 260 L40 70 Q40 40 65 40 Q90 40 90 70 L90 150 Q90 130 112 130 Q134 130 134 152 L134 165 Q134 148 154 148 Q176 148 176 170 L176 240 Q176 300 120 310 L80 310 Q40 300 40 260 Z" style="fill:#fff"/></g></svg>
+   <div class="note" style="left:130px;top:1030px;transform:rotate(-3deg);font-size:56px" data-g="4.2" data-fx="pop">la case code promo ↑</div></div>
+  <div class="scene" data-s="5" data-in="pop">
+   <div class="okl" style="top:260px" data-g="5.0" data-fx="stamp" data-slow="5.0"><span>✔ Code promo : -14 %</span></div>
+   <svg class="abs ink" style="left:150px;top:520px;overflow:visible" width="240" height="400" viewBox="0 0 240 400"><g class="ink"><rect x="20" y="10" width="200" height="380" rx="34" style="fill:#fff"/><path d="M90 40 L150 40"/><rect x="45" y="80" width="150" height="40" rx="10" style="fill:#e3ecef;stroke-width:5"/>
+ <rect x="45" y="140" width="150" height="40" rx="10" style="fill:#e3ecef;stroke-width:5"/><rect x="45" y="300" width="150" height="56" rx="28" style="fill:#111"/></g></svg>
+   <svg class="abs ink" style="left:640px;top:560px;overflow:visible" width="240" height="470" viewBox="0 0 240 470"><g class="ink"><circle cx="120" cy="80" r="56"/><path d="M66 70 Q70 14 120 22 Q172 16 176 74"/><path d="M172 54 Q222 70 206 150"/>
+ <path d="M98 74 l0 6 M142 74 l0 6"/><path d="M96 102 Q120 132 144 102"/>
+ <path d="M120 136 L120 330"/><path d="M120 330 L70 460 M120 330 L170 460"/><path d="M120 190 L200 270"/><path d="M120 190 L40 80"/></g></svg>
+   <div class="note b" style="left:430px;top:470px;transform:rotate(4deg);font-size:60px" data-g="5.1" data-fx="pop">ça marche !</div>
+   <div class="note" style="left:120px;top:1080px;transform:rotate(-2deg);font-size:48px" data-g="5.2" data-fx="pop">selon les conditions de l'appli</div></div>
+  <div class="scene" data-s="6" data-in="pop">
+   <div class="endw" data-g="6.0" data-fx="up"><div class="k">CODE PROMO :</div><div class="c">HACOO846</div><div class="d">-14 % sur ta commande</div>
+    <div class="b" data-g="6.1" data-fx="pop">liens des articles tendance en bio</div><div class="x">Offre soumise aux conditions de l'appli</div></div>
+   <div class="note" style="left:250px;top:1040px;transform:rotate(-3deg);font-size:60px" data-g="6.0" data-fx="pop">envoie-lui la vidéo ↗</div>
+  </div>
+
+  <div id="sub" class="abs"></div>
+ </div>
+ <div id="flash"></div><div id="grain"></div><div id="vig"></div>
+</div>
+<script>
+// Timeline computed from the real voice-over (Speko, speed 1.08): scene starts S, subtitle groups G[scene] = [start, end, text]
+const S=[0.0, 5.547, 8.632, 12.306, 17.2, 21.938, 25.689], END=31.707;
+const G=[[[0.04, 1.794, "Ta pote te demande"], [1.794, 2.733, "le <i>code promo</i>"], [2.733, 4.031, "<u>HACOO846</u>&nbsp;?"], [4.031, 5.467, "<em>Dis-le comme&nbsp;ça.</em>"]], [[5.587, 6.087, "Si tu dis"], [6.087, 6.754, "<em>juste le nom,</em>"], [6.754, 7.502, "elle tape"], [7.502, 8.552, "<i>n'importe quoi.</i>"]], [[8.672, 9.308, "Dis plutôt :"], [9.308, 10.028, "en <em>MAJUSCULES,</em>"], [10.028, 11.022, "deux lettres <em>O,</em>"], [11.022, 12.226, "<i>pas de zéro.</i>"]], [[12.346, 13.997, "Puis <em>8, 4, 6.</em>"], [13.997, 15.197, "<i>Code promo</i>"], [15.197, 17.12, "<u>HACOO846</u>."]], [[17.24, 17.765, "Elle le met"], [17.765, 18.965, "dans la case <em>code&nbsp;promo,</em>"], [18.965, 19.945, "<em>avant</em> de valider,"], [19.945, 20.921, "puis elle appuie"], [20.921, 21.858, "sur <i>appliquer.</i>"]], [[21.978, 23.144, "Elle a <em>-14&nbsp;%</em>"], [23.144, 24.04, "sur sa commande,"], [24.04, 24.829, "selon les conditions"], [24.829, 25.609, "de l'appli."]], [[25.729, 27.088, "<em>Envoie-lui</em> cette vidéo."], [27.088, 28.667, "Les liens tendance"], [28.667, 29.607, "sont <i>en bio.</i>"]]];
+const CAM=0.6, PUSH=0.010;
+const $=id=>document.getElementById(id);
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const eo=x=>1-Math.pow(1-cl(x),3);
+const eb=x=>{x=cl(x);const c1=1.70158,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
+// G[i][j] = start time of subtitle group j of scene i (absolute, seconds, from the real voice-over)
+const GT=(i,j)=>G[i][Math.min(j,G[i].length-1)][0];
+(function(){const c=document.createElement('canvas');c.width=c.height=512;const x=c.getContext('2d');const d=x.createImageData(512,512);
+ let s=23;for(let i=0;i<d.data.length;i+=4){s=(s*16807)%2147483647;const v=(s%255);d.data[i]=d.data[i+1]=d.data[i+2]=v;d.data[i+3]=255}
+ x.putImageData(d,0,0);$('grain').style.backgroundImage=`url(${c.toDataURL()})`;})();
+function tr(el,o,tx=0,ty=0,sc=1,rot=0){el.style.opacity=o;el.style.transform=`translate(${tx}px,${ty}px) scale(${sc}) rotate(${rot}deg)`;el.style.visibility=o<=0.001?'hidden':'visible'}
+const scenes=[...document.querySelectorAll('.scene')].map(el=>{const [a,b]=el.dataset.s.split('-').map(Number);return {el,a,b:b===undefined?a:b,inn:el.dataset.in||'up'}});
+document.querySelectorAll('[data-fx=tw]').forEach(el=>{const t=el.textContent;el.innerHTML=[...t].map(c=>`<span class=ch>${c===' '?'&nbsp;':c}</span>`).join('');});
+const CAMA=(typeof CAM!=='undefined')?CAM:1;
+const items=[...document.querySelectorAll('[data-g]')].map(el=>{const [i,j]=el.dataset.g.split('.').map(Number);return {el,i,j,fx:el.dataset.fx||'pop',cnt:el.dataset.count?Number(el.dataset.count):null,suf:el.dataset.suf||' €'}});
+const SLOW=document.querySelector('[data-slow]');
+const slowT=SLOW?GT(...SLOW.dataset.slow.split('.').map(Number)):-9;
+function itemAt(it,t,final){
+ const d=final?9:t-GT(it.i,it.j); const el=it.el;
+ if(d<0){el.style.opacity=0;el.style.visibility='hidden';return}
+ if(it.fx==='tw'){el.style.visibility='visible';el.style.opacity=1;const cs=el.querySelectorAll('.ch');const n=cs.length;const k=d/0.032;cs.forEach((c,i)=>{const v=cl(k-i,0,4)/4;c.style.opacity=v;c.style.filter=v<1?`blur(${(1-v)*8}px)`:'none';});return}
+ if(it.fx==='draw'){el.style.visibility='visible';el.style.opacity=1;el.style.strokeDashoffset=1-eo(d/0.45);return}
+ if(it.fx==='growY'){el.style.visibility='visible';el.style.opacity=1;el.style.transform=`scaleY(${cl(d/1.6)})`;return}
+ if(it.fx==='sweep'){el.style.visibility='visible';el.style.opacity=1;el.style.transform=`rotate(${-90+360*eo(d/1.4)}deg)`;return}
+ if(it.fx==='fade'){el.style.visibility='visible';el.style.opacity=cl(d/0.35);el.style.transform='none';return}
+ if(it.fx==='strike'){el.style.visibility='visible';el.style.opacity=1;el.style.transform=`scaleX(${eo(d/0.25)})`;return}
+ el.style.visibility='visible';
+ let o=cl(d/0.12),tx=0,ty=0,sc=1,rot=0;
+ if(it.fx==='pop'){sc=0.6+0.4*eb(d/0.35)}
+ else if(it.fx==='up'){ty=(1-eb(d/0.4))*160}
+ else if(it.fx==='right'){tx=(1-eb(d/0.4))*420}
+ else if(it.fx==='left'){tx=-(1-eb(d/0.4))*420}
+ else if(it.fx==='stamp'){sc=1+0.7*(1-eo(d/0.28));rot=-6*(1-eo(d/0.28))}
+ else if(it.fx==='tick'){sc=1+0.35*(1-eo(d/0.3))}
+ if(el===SLOW){const md=d;sc*=1+0.12*Math.pow(1-cl(md/1.3),2.5)}
+ if(it.fx==='type'){el.style.opacity=1;el.style.transform='none';const n=el.textContent.length,k=Math.min(n,Math.floor(cl(d/0.7)*n+0.999));el.style.clipPath=`inset(0 ${100-100*k/n}% 0 0)`;}
+ else if(it.fx==='grow'){el.style.opacity=1;el.style.transform=`scaleX(${eb(d/0.5)})`;}
+ else {el.style.opacity=o;el.style.transform=`translate(${tx}px,${ty}px) scale(${sc}) rotate(${rot}deg)`;}
+ if(it.cnt!==null){const dur=el===SLOW?1.1:0.55;el.querySelector('.v').textContent=Math.round(it.cnt*eo(d/dur))+it.suf}
+}
+function sceneAt(sc,t){
+ const t0=S[sc.a], t1=S[sc.b+1]??END;
+ const d=t-t0, o2=t-(t1-0.08);
+ if(d<0||o2>0.18){sc.el.style.opacity=0;sc.el.style.visibility='hidden';return}
+ let o=cl(d/0.1),tx=0,ty=0,s=1;
+ if(sc.a>0){ if(sc.inn==='up')ty=(1-eb(d/0.42))*520; else if(sc.inn==='right')tx=(1-eb(d/0.42))*900; else if(sc.inn==='left')tx=-(1-eb(d/0.42))*900; else if(sc.inn==='pop')s=0.7+0.3*eb(d/0.4);}
+ else o=1;
+ if(o2>0){const k=eo(o2/0.18);o*=1-k;tx-=k*260;}
+ tr(sc.el,o,tx,ty,s);
+}
+function renderAt(t){
+ const hx=(Math.sin(t*1.05)*9+Math.sin(t*3.4+2)*3)*CAMA, hy=(Math.cos(t*0.85)*7+Math.sin(t*2.7)*3)*CAMA, hr=Math.sin(t*0.6+1)*0.6*CAMA;
+ let pz=0;for(const s of S.slice(1)){const d=t-s;if(d>=0&&d<0.35)pz=Math.max(pz,(1-eo(d/0.35))*0.07*CAMA)}
+ const md=t-slowT; let mz=0; if(md>0&&md<1.4) mz=0.05*Math.sin(cl(md/1.4)*Math.PI);
+ const push=(typeof PUSH!=='undefined')?PUSH*((t-(S.filter(x=>x<=t).pop()||0))):0;
+ $('cam').style.transform=`translate(${hx}px,${hy}px) rotate(${hr}deg) scale(${1+pz+mz+push})`;
+ if($('tm')){const r=Math.max(0,END-t);$('tm').textContent='00:'+String(Math.floor(r)).padStart(2,'0')+'.'+String(Math.floor((r%1)*100)).padStart(2,'0');}
+ if($('rec'))$('rec').style.opacity=(Math.floor(t*1.6)%2)?0.25:1;
+ $('flash').style.opacity=(md>=0&&md<0.12)?0.35*(1-md/0.12):0;
+ const lp=t-(END-0.45);
+ for(const sc of scenes){ if(lp>0&&sc.a===0){tr(sc.el,eo(lp/0.25),0,0,1.06-0.06*eo(lp/0.4));} else if(lp>0){sceneAt(sc,t);const o=parseFloat(sc.el.style.opacity||0)*(1-eo(lp/0.2));sc.el.style.opacity=o;} else sceneAt(sc,t);}
+ for(const it of items) itemAt(it,t,lp>0&&it.i===0);
+ if(typeof extra==='function')extra(t);
+ // subtitles
+ let txt='',st=-1;
+ for(let i=0;i<G.length;i++)for(const [ts,te,s] of G[i]){if(t>=ts&&t<te){txt=s;st=ts}}
+ const sub=$('sub');if(sub.dataset.cur!==txt){sub.innerHTML=txt;sub.dataset.cur=txt}
+ sub.style.transform=`scale(${txt?1+0.12*(1-eo((t-st)/0.12)):1})`;sub.style.opacity=txt?1:0;
+ $('grain').style.transform=`translate(${Math.floor((Math.sin(t*91.3)*.5+.5)*180)}px,${Math.floor((Math.cos(t*77.9)*.5+.5)*180)}px)`;
+}
+renderAt(0);
+window.READY=true;
+</script></body></html>
