@@ -33,3 +33,4 @@ Copier le dernier cfg/sami_j*.py (ou cfg/jojo_j*.py pour le 1er), garder base_du
 
 ## Journal
 - 12/12/2026 : épisode 1/7 « L'invitation » (J-7).
+- 13/12/2026 : épisode 2/7 « La bonne coupe » (J-6). Plans : éviter 'mid' et 'desk' sous une carte haute (la carte cache la tête) ; 'close' et 'wide' laissent le visage libre.
