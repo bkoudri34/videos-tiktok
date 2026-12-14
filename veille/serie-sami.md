@@ -34,3 +34,4 @@ Copier le dernier cfg/sami_j*.py (ou cfg/jojo_j*.py pour le 1er), garder base_du
 ## Journal
 - 12/12/2026 : épisode 1/7 « L'invitation » (J-7).
 - 13/12/2026 : épisode 2/7 « La bonne coupe » (J-6). Plans : éviter 'mid' et 'desk' sous une carte haute (la carte cache la tête) ; 'close' et 'wide' laissent le visage libre.
+- 14/12/2026 : épisode 3/7 « La chemise » (J-5). Sami en chemise bleu ciel (top 0xdfe8f5) ; plans close / wide uniquement, cartes en haut.
