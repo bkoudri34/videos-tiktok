@@ -39,3 +39,5 @@ Mise à jour 11/12/2026 : style D2 utilisé pour le F14 Fortuneo (cfg/qg_fortune
 Mise à jour 12/12/2026 : style D2 utilisé pour le S9 BoursoBank (cfg/qg_boursorama8.py, variante papier pêche, copie de qg_fortuneo6.py ; bonnet rouge + nœud doré / chignon + écharpe verte).
 
 Mise à jour 13/12/2026 : style D utilisé pour le S9 BoursoBank (cfg/qg_boursorama9.py, décor bleu-vert 0x10353d, copie de qg_boursorama3.py ; rendu ≈ 5 min).
+
+Mise à jour 14/12/2026 : style D2 utilisé pour le S9 BoursoBank (cfg/qg_boursorama10.py, décor café papier latte, copie de qg_boursorama8.py ; personnage sans chapeau + nœud bleu / lunettes + écharpe orange). D2 déjà 4 fois en 9 jours : changer de style. Veille styles du lundi toujours non faite.
