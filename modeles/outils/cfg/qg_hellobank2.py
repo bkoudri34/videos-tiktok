@@ -1,96 +1,83 @@
 import sys, os
 sys.path.insert(0, os.path.dirname(__file__))
-from duo2d import *
-# Vidéos QG, 23/11/2026, vidéo 1 : « BNP ou Hello bank : même groupe, pas les mêmes primes » (priorité du board, format F9 duel / comparatif).
-# Style D2 « Duo dessiné » (personnages blancs au trait, 1re utilisation en QG) : le connaisseur (M) et l'indécise (P, chignon).
-# Montants vérifiés le 23/11/2026 :
-#  - hellobank.fr/fr/parrainage/reglement-parrainage/ (conditions en vigueur au 09/11/2026) : filleul 80 € (Hello One ou Hello Prime)
-#    + 50 € avec Hello Prime si au moins 5 paiements ou retraits carte par mois pendant les 12 premiers mois ; demande avant le 30/11/2026
-#    à 15 h (sous réserve d'évolution), ouverture définitive au plus tard le 30/12/2026 ; filleul exclu s'il détient déjà un compte Hello bank.
-#  - hellobank.fr/faq/quel-est-le-delai-d-un-transfert-de-compte-bnp-paribas-vers-hello-bank : « vous pouvez ouvrir un compte bancaire
-#    Hello bank! en plus de votre compte BNP Paribas ».
-#  - mabanque.bnpparibas/fr/devenir-client-bnp-paribas : prime de bienvenue 80 € (1er compte, Esprit Libre Référence, au moins 10 opérations
-#    carte dans les 3 mois suivant la réception de la carte), demande en ligne au plus tard le 14/12/2026.
-# Voix : connaisseur = xAI « cosmo » speed 1.1 ; indécise = Cartesia Manon (Bright Belle) speed 1.15 ; une synthèse par réplique,
-# silences coupés (pauses internes ramenées à 0,18 s), niveaux égalisés à -19 dB, atempo 1.14, 0,2 s au début, 0,3 s entre répliques.
+from tuto import *
+from qg_figs import *
+# Vidéo QG du 15/12/2026 : Hello bank, S9 « Cadeau de Noël » (4e), style T (quai de gare, papier vert sauge), Hugo (A) / Jade (B).
+# Voix : Etienne (cartesia) = A, Manon (smallest) = B. Aucun montant écrit (les sous-titres de la réplique 2 n'affichent pas le chiffre dit).
 NAME = 'qg_hellobank2'
-TITLE = 'QG BNP ou Hello bank'
+TITLE = 'QG Hello bank S9 T quai'
+JS = 'const CAM=0.6, PUSH=0.011;' + FIGJS
+GAP = 0.22
+TAIL = 0.7
+MINLEN = 1.4
 LINES = [
- ("Parrainage BNP, Hello bank ! Même groupe, pas les mêmes primes.", [("<em>Parrainage</em>", None), ("BNP, Hello bank&nbsp;!", None), ("Même groupe,", None), ("pas les mêmes <i>primes</i>", None)]),
- ("Hello bank, c'est pas déjà BNP ?", [("Hello bank,", None), ("c'est pas déjà <em>BNP&nbsp;?</em>", None)]),
- ("Si. Mais chez BNP, sans lien de parrainage : 80 € de bienvenue.", [("Si. Mais chez <em>BNP</em>,", None), ("sans lien", None), ("de parrainage :", None), ("<i>80&nbsp;€</i>", None), ("de bienvenue.", None)]),
- ("Et chez Hello bank, avec ton lien ?", [("Et chez <em>Hello bank</em>,", None), ("avec ton lien&nbsp;?", None)]),
- ("80 € à l'ouverture. Plus 50 € au treizième mois, avec Hello Prime.", [("<i>80&nbsp;€</i>", None), ("à l'ouverture.", None), ("Plus <em>50&nbsp;€</em>", None), ("au 13e mois,", None), ("avec Hello Prime.", None)]),
- ("Mais je suis déjà client BNP. Ça compte ?", [("Mais je suis déjà", None), ("client <em>BNP</em>.", None), ("Ça <i>compte&nbsp;?</i>", None)]),
- ("Le règlement exclut ceux qui ont déjà un compte Hello bank. Vérifie tes conditions.", [("Le règlement exclut", None), ("ceux qui ont déjà", None), ("un compte <em>Hello bank</em>.", None), ("Vérifie tes", None), ("<i>conditions.</i>", None)]),
- ("Fin le trente novembre, quinze heures. Envoie-moi le mot Hello en privé.", [("Fin le <em>30/11</em>,", None), ("15&nbsp;h.", None), ("Envoie-moi", None), ("le mot <i>HELLO</i>", None), ("en privé.", None)]),
+ ("Parrainage Hello bank. Imagine : pas le budget pour le cadeau de ma sœur.",
+  [("<em>Parrainage Hello bank</em>.", None), ("Imagine :", None), ("pas le <em>budget</em>", None), ("pour le cadeau", None), ("de ma sœur.", None)]),
+ ("T'as vu l'offre Hello bank ?",
+  [("T'as vu l'offre", None), ("<em>Hello bank</em> ?", None)]),
+ ("Prime de bienvenue de quatre-vingts euros, si tu remplis les conditions.",
+  [("<em>Prime de bienvenue</em>", None), ("si tu remplis", "de quatre-vingts euros, si tu remplis"), ("les <i>conditions</i>.", None)]),
+ ("Compte gardé trois mois. Offre jusqu'au onze janvier, quinze heures.",
+  [("Compte gardé", None), ("<em>trois mois</em>.", None), ("Offre jusqu'au", None), ("<em>11 janvier</em>, 15 h.", None)]),
+ ("Une fois client, tu parraines tes amis : une prime par ami qui remplit les conditions.",
+  [("Une fois <em>client</em>,", None), ("tu <em>parraines</em> tes amis :", None), ("une prime par ami", None), ("qui remplit", None), ("les <i>conditions</i>.", None)]),
+ ("Tu veux ouvrir chez Hello bank ? Je peux te parrainer : écris-moi.",
+  [("Tu veux ouvrir", None), ("chez <em>Hello bank</em> ?", None), ("Je peux", None), ("te <em>parrainer</em> :", None), ("<i>écris-moi</i>.", None)]),
 ]
-SPLITS = [(0.2, 3.396), (3.696, 5.392), (5.692, 9.256), (9.556, 11.1), (11.4, 15.199), (15.499, 17.914), (18.214, 22.078), (22.378, 25.706)]
-TAIL = 2.2
-DUO_LINES = [
- {'who': 'M', 'M': 'talk', 'P': 'idle', 'shot': 'wide', 'lbl': False},
- {'who': 'P', 'M': 'idle', 'P': 'think', 'shot': 'P'},
- {'who': 'M', 'M': 'point', 'P': 'idle', 'shot': 'wide', 'lbl': False},
- {'who': 'P', 'M': 'hip', 'P': 'shrug', 'shot': 'P'},
- {'who': 'M', 'M': 'cool', 'P': 'shock', 'shot': 'wide', 'lbl': False},
- {'who': 'P', 'M': 'idle', 'P': 'head', 'shot': 'P'},
- {'who': 'M', 'M': 'talk', 'P': 'think', 'shot': 'wide', 'lbl': False},
- {'who': 'M', 'M': 'point', 'P': 'idle', 'shot': 'wide', 'lbl': False},
-]
-JS = duo2d_js(DUO_LINES, p_bun=True, cap='#2bb673')
 
-CSS = '''
-#sub i{text-transform:none}
-.disc{position:absolute;left:50px;top:205px;width:880px;padding:10px 18px;border:5px solid #111;border-radius:18px;background:#fff;box-shadow:6px 7px 0 #111;
- font:800 33px/1.25 'Inter',sans-serif;color:#111;text-align:center;z-index:8}
-.disc b{color:#e63946}
-.hook{top:370px;left:60px;width:860px;font-size:84px}
-.hook mark{display:inline-block;margin:6px 0}
-.hook small{display:block;font:700 46px 'Comic Relief','Comic Sans MS',cursive;color:#e63946;text-transform:none;margin-top:14px;transform:rotate(-2deg)}
-.cmp{position:absolute;top:350px;padding:20px 0 18px;border:6px solid #111;border-radius:30px;background:#fff;color:#111;text-align:center;box-shadow:9px 11px 0 #111;white-space:nowrap}
-.cmp .t{font:900 32px 'Inter',sans-serif;letter-spacing:2px}
-.cmp .t span{color:#e63946}
-.cmp .p{font:900 120px 'Inter','Arial Black',sans-serif;letter-spacing:-3px;line-height:1.05}
-.cmp .x{font:800 27px 'Inter',sans-serif;color:#444}
-.cmp .s{font:700 22px 'Inter',sans-serif;color:#666;margin-top:6px}
-.chips{display:flex;gap:10px;justify-content:center;margin-top:10px}
-.chips b{display:inline-block;padding:6px 14px;border:4px solid #111;border-radius:14px;background:#ffe14d;font:900 34px 'Inter',sans-serif}
-.faq{position:absolute;left:70px;top:350px;width:840px;padding:22px 26px;border:6px solid #111;border-radius:28px;background:#fff;box-shadow:9px 11px 0 #111;text-align:left}
-.faq .r{font:800 33px/1.25 'Inter',sans-serif;margin:6px 0;white-space:normal}
-.faq .r b{color:#2bb673}
-.faq .r i{font-style:normal;color:#e63946}
-.faq .w{margin-top:10px;display:inline-block;padding:6px 18px;background:#ffe14d;border:4px solid #111;border-radius:14px;font:900 36px 'Inter',sans-serif}
-.endc{left:70px;top:340px;width:840px;padding:28px 26px 24px}
-.endc .k{font-size:44px}
-.endc .c{font-size:110px}
-.endc .b{font-size:31px}
-.endc .x{font-size:20.5px;line-height:1.32}
+CSS = FIGCSS + '''
+#bgtex{background:linear-gradient(rgba(70,140,110,.16) 2px,transparent 2px) 0 0/54px 54px,linear-gradient(90deg,rgba(70,140,110,.16) 2px,transparent 2px) 0 0/54px 54px,#eaf5ee !important}
+#sub{left:80px;width:840px;font-size:66px}
+.kw{position:absolute;left:300px;top:128px;width:480px;text-align:center;font:800 30px Inter;color:#333;z-index:9}
+.ment{position:absolute;left:110px;top:176px;width:780px;padding:10px 16px 12px;border:5px solid #111;border-radius:18px;background:#fff;text-align:center;z-index:9;box-shadow:6px 7px 0 #111}
+.ment b{display:block;font:900 28px Inter;color:#111;white-space:nowrap}
+.ment span{display:block;font:800 28px Inter;color:#e63946;white-space:nowrap}
+.ttl{top:330px;left:80px;width:840px}
+.qm{position:absolute;font:700 140px/1 'Comic Relief',cursive;color:#e63946}
+.stp{position:absolute;left:110px;width:780px;height:150px;display:flex;align-items:center;gap:26px;padding:0 28px;font:900 44px/1.1 Inter;white-space:nowrap}
+.stp i{flex:none;width:84px;height:84px;border-radius:50%;border:6px solid #111;background:#ffe14d;font:900 48px/72px Inter;text-align:center;font-style:normal}
+.stp small{display:block;font:700 30px Inter;color:#444}
+.rail{position:absolute;left:0;width:1080px;height:14px;background:#111}
+.sign{position:absolute;padding:10px 30px;border:6px solid #111;border-radius:14px;background:#2a6fdb;color:#fff;font:900 46px Inter;white-space:nowrap}
+.bench{position:absolute;left:340px;top:1180px;width:400px;height:26px;background:#8a5a2b;border:5px solid #111}
+.card{position:absolute;left:150px;top:520px;width:700px;height:300px;padding:30px;text-align:center}
+.card .t{font:900 72px/1.1 Inter}
+.card .s{margin-top:20px;font:800 38px Inter;color:#e63946}
+.stampr{position:absolute;padding:12px 26px;border:8px solid #e63946;border-radius:22px;color:#e63946;font:900 44px/1.15 Inter;text-align:center;background:rgba(250,249,246,.92);white-space:nowrap}
+.endw{top:520px;left:110px;width:780px}
+.endw .k{font-size:44px}
+.cond{left:110px;width:780px;font-size:26px}
 '''
 
-BODY = duo2d_body("LE CONNAISSEUR", "L'INDÉCISE") + '''
-  <div class="disc">Je n'ai <b>pas de lien BNP</b> : mon lien est <b>Hello bank</b>, je touche une prime.</div>
-  <div class="scene" data-s="0"><div class="hook">Parrainage<br><mark>BNP</mark> <mark>Hello bank</mark><small>même groupe, pas les mêmes primes</small></div></div>
-  <div class="scene" data-s="1" data-in="pop"><div class="tag" style="left:250px;top:380px;font-size:60px" data-g="1.1" data-fx="stamp">MÊME GROUPE ✓</div></div>
-  <div class="scene" data-s="2" data-in="pop">
-   <div class="cmp" style="left:150px;width:680px" data-g="2.0" data-fx="up"><div class="t">BNP PARIBAS · <span>SANS PARRAIN</span></div><div class="p" data-g="2.3" data-fx="stamp">80 €</div><div class="x">prime de bienvenue</div>
-    <div class="s">si 10 paiements ou retraits carte en 3 mois</div><div class="s">demande avant le 14/12/2026</div></div>
-  </div>
-  <div class="scene" data-s="3" data-in="pop"><div class="tag red" style="left:200px;top:400px;font-size:66px" data-g="3.0" data-fx="stamp">ET HELLO BANK ?</div></div>
-  <div class="scene" data-s="4" data-in="pop">
-   <div class="cmp" style="left:150px;width:680px" data-g="4.0" data-fx="up"><div class="t">HELLO BANK · <span>AVEC MON LIEN</span></div><div class="p" style="color:#2bb673" data-g="4.0" data-fx="stamp" data-slow="4.0">80 €</div><div class="x">à l'ouverture du compte</div>
-    <div class="chips" data-g="4.2" data-fx="pop"><b>+50 € au 13e mois</b></div><div class="s">avec Hello Prime · 5 paiements ou retraits / mois</div></div>
-  </div>
-  <div class="scene" data-s="5" data-in="pop"><div class="tag" style="left:190px;top:400px;font-size:60px" data-g="5.0" data-fx="stamp">DÉJÀ CLIENT BNP ?</div></div>
-  <div class="scene" data-s="6" data-in="pop">
-   <div class="faq" data-g="6.0" data-fx="up">
-    <div class="r"><b>✓</b> FAQ Hello bank : on peut ouvrir un compte Hello bank <b>en plus</b> de son compte BNP</div>
-    <div class="r" data-g="6.1" data-fx="pop"><i>✗</i> Règlement : pas de prime si tu as <i>déjà un compte Hello bank</i></div>
-    <div class="w" data-g="6.4" data-fx="stamp">→ vérifie tes conditions</div>
-   </div>
-  </div>
-  <div class="scene" data-s="7" data-in="pop" style="z-index:7">
-   <div class="endc" data-g="7.0" data-fx="up"><div class="k">PARRAINAGE BNP HELLO BANK</div><div class="d" style="margin-top:6px">envoie-moi en privé</div><div class="c" data-g="7.0" data-fx="pop">HELLO</div>
-    <div class="b" data-g="7.1" data-fx="pop">⏳ Hello bank : demande avant le 30/11, 15 h</div>
-    <div class="x">Offre soumise aux conditions en vigueur. Hello bank (règlement au 09/11/2026) : 80 € pour le filleul (Hello One ou Hello Prime) + 50 € avec Hello Prime si 5 paiements ou retraits carte par mois pendant 12 mois ; demande avant le 30/11/2026 à 15 h, sous réserve d'évolution. BNP Paribas, offre de bienvenue sans parrain : 80 € si 10 opérations carte en 3 mois, demande avant le 14/12/2026. Lien de parrainage : je touche une prime.</div></div>
-  </div>
+def deco():
+    return '<div class="rail" style="top:1330px"></div><div class="rail" style="top:1362px;height:8px"></div>'
+
+BODY = '''
+  <div class="kw">parrainage Hello bank</div>
+  <div class="ment"><b>Lien de parrainage : je touche une prime</b><span>Offre soumise à conditions</span></div>
+  <div class="scene" data-s="0">''' + title('Imagine : un <mark>quai de gare</mark>', 330, size=70) + deco() + '''
+   <div class="sign" style="left:340px;top:480px;transform:rotate(-2deg)">QUAI 3</div>
+   <div class="note" style="left:200px;top:590px;font-size:44px;transform:rotate(-2deg)">histoire inventée, personnages dessinés</div>''' + \
+    guy(110, 760, 'cap', 'sad', 'shrug', 0.95) + \
+    bubble(430, 700, 500, "Pas le <em>budget</em> pour le cadeau de ma sœur…", '0.0', tail='left', size=44) + \
+    '''<div class="qm" style="left:790px;top:1010px" data-g="0.2" data-fx="pop">?</div></div>
+  <div class="scene" data-s="1" data-in="right">''' + title('Quai 3, un peu plus tard', 330, size=64) + deco() + \
+    guy(70, 820, 'cap', 'sad', 'hip', 0.62) + guy(640, 760, 'bun', 'open', 'point', 0.8, g='1.0', fx='up', mirror=True) + \
+    bubble(120, 560, 560, "T'as vu l'offre <em>Hello bank</em> ?", '1.0', tail='right', size=48) + '''</div>
+  <div class="scene" data-s="2" data-in="pop">''' + title('Bienvenue', 330, size=96) + deco() + '''
+   <div class="paper card" data-g="2.0" data-fx="up"><div class="t"><b>Bienvenue ✓</b></div><div class="s">sous conditions</div></div>''' + \
+    guy(90, 900, 'cap', 'smile', 'up', 0.62) + guy(690, 900, 'bun', 'smile', 'up', 0.62) + '''
+   <div class="stampr" style="left:280px;top:1010px;transform:rotate(-4deg)" data-g="2.2" data-fx="stamp">si tu remplis<br>les conditions</div></div>
+  <div class="scene" data-s="3" data-in="right">''' + title('Deux repères', 330, size=84) + deco() + '''
+   <div class="paper stp" style="top:560px" data-g="3.0" data-fx="left"><i>1</i><div>COMPTE GARDÉ<small>au moins <span class="hl">3 mois</span></small></div></div>
+   <div class="paper stp" style="top:800px" data-g="3.2" data-fx="left"><i>2</i><div>OFFRE JUSQU'AU<small><span class="hl">11/01/2027</span> · 15 h</small></div></div>''' + \
+    guy(80, 1040, 'bun', 'smile', 'point', 0.62) + '''</div>
+  <div class="scene" data-s="4" data-in="pop">''' + title('Une fois client', 330, size=84) + deco() + \
+    guy(390, 640, 'cap', 'open', 'up', 0.6, g='4.1', fx='up') + guy(90, 860, 'spiky', 'smile', 'up', 0.5, g='4.2', fx='up') + guy(700, 860, 'curly', 'smile', 'up', 0.5, g='4.3', fx='up') + \
+    arrow(330, 1130, 160, 100, 'M20 10 Q10 60 90 90', '4.3') + arrow(580, 1130, 160, 100, 'M130 10 Q150 60 70 90', '4.3') + '''
+   <div class="note" style="left:250px;top:1250px;font-size:56px;transform:rotate(-2deg)" data-g="4.2" data-fx="pop">tu parraines tes amis</div></div>
+  <div class="scene" data-s="5" data-in="pop">
+   <div class="endw" data-g="5.0" data-fx="up"><div class="k">SI TU VEUX OUVRIR CHEZ HELLO BANK</div><div class="c" style="font-size:80px">JE PEUX TE PARRAINER</div><div class="d">écris-moi</div></div>''' + \
+    guy(110, 880, 'bun', 'smile', 'up', 0.55) + '''
+   <div class="cond" style="top:1080px;left:380px;width:560px;font-size:27px;line-height:1.25;text-align:left;z-index:5">Prime de bienvenue soumise à conditions · offre jusqu'au 11/01/2027.<br>Lien de parrainage : je touche une prime.</div></div>
 '''

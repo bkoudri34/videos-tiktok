@@ -4,7 +4,7 @@ from scipy.signal import butter, sosfilt
 from scipy.io import wavfile
 
 SR = 48000
-DUR = 27.506
+DUR = 21.616
 END = DUR
 N = int(SR * DUR)
 mix = np.zeros((N, 2))
@@ -98,8 +98,8 @@ def pad_bed(dur):
     return np.stack([out, out], 1)
 
 # ---------- timeline (generated from the real voice-over of qg_hellobank2.html) ----------
-S = [0.0, 3.456, 5.412, 9.236, 11.04, 15.099, 17.774, 21.898]
-EV = [[3.992, "stamp"], [5.452, "up"], [7.985, "stamp"], [9.276, "stamp"], [11.08, "up"], [11.08, "slow"], [12.65, "pop"], [15.139, "stamp"], [17.814, "up"], [18.647, "pop"], [21.148, "stamp"], [21.938, "up"], [21.938, "pop"], [22.544, "pop"]]
+S = [0.0, 4.371, 6.118, 9.392, 13.344, 17.648]
+EV = [[4.411, "up"], [4.411, "pop"], [6.158, "up"], [8.466, "stamp"], [9.432, "left"], [11.111, "left"], [14.113, "up"], [15.333, "up"], [16.1, "up"], [16.1, "draw"], [16.1, "draw"], [15.333, "pop"], [17.688, "up"]]
 add(pad_bed(DUR), 0.0, 0.55)                                 # music bed
 add(boom(0.9, 110, 50), 0.0, 0.30)                          # hook lands on frame 1
 for c in S[1:]:                                              # cut whooshes
