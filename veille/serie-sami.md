@@ -36,3 +36,4 @@ Copier le dernier cfg/sami_j*.py (ou cfg/jojo_j*.py pour le 1er), garder base_du
 - 13/12/2026 : épisode 2/7 « La bonne coupe » (J-6). Plans : éviter 'mid' et 'desk' sous une carte haute (la carte cache la tête) ; 'close' et 'wide' laissent le visage libre.
 - 14/12/2026 : épisode 3/7 « La chemise » (J-5). Sami en chemise bleu ciel (top 0xdfe8f5) ; plans close / wide uniquement, cartes en haut.
 - 15/12/2026 : épisode 4/7 « Le code avant de payer » (J-4). Les 3 étapes en détail (téléphone dessiné « Appli shopping », champ code HACOO847 + APPLIQUER, ligne « -14 % » + tampon VALIDÉ), aucun prix. En plan 'wide', garder les cartes en haut sous ~620 px de hauteur (sinon elles touchent la tête).
+- 16/12/2026 : épisode 5/7 « Les chaussures » (J-3). Colis (autocollant carton), cartes « propres & sobres », baskets blanches cuir lisse / noires, chaussettes = couleur du pantalon, tampon « 1ER SOURIRE ». Pantalon foncé 0x1d1f26, sad:false.
