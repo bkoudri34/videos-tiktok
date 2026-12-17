@@ -43,3 +43,5 @@ Mise à jour 13/12/2026 : style D utilisé pour le S9 BoursoBank (cfg/qg_boursor
 Mise à jour 14/12/2026 : style D2 utilisé pour le S9 BoursoBank (cfg/qg_boursorama10.py, décor café papier latte, copie de qg_boursorama8.py ; personnage sans chapeau + nœud bleu / lunettes + écharpe orange). D2 déjà 4 fois en 9 jours : changer de style. Veille styles du lundi toujours non faite.
 
 Mise à jour 16/12/2026 : style X utilisé pour le S4 Monabanq (cfg/qg_monabanq11.py, variante vert sapin, Sou à lunettes, copie de qg_boursorama6.py). Sou déjà vu le 07/12 : changer de mascotte la prochaine fois.
+
+Note 17/12/2026 : D2 utilisé pour le S7 Fortuneo (salle d'attente lilas, cfg/qg_fortuneo7.py, casquette orange + nœud bleu / chignon + lunettes + écharpe jaune) ; 5e D2 en 14 jours : mettre une pause D2.
