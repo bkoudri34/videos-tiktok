@@ -51,3 +51,5 @@ Note 15/12/2026 : Etienne (cartesia, speed 1.2, A) + Manon (cartesia, speed 1.15
 Note 16/12/2026 : Manon (smallest, speed 0.78, sans atempo) pour le S4 Monabanq (X), voix seule : réalisme 7, fluidité 7 ; transcription conforme (« Monabanq », « 50 € »), ≈ 172 mots/min (speed 0.9 = 200 mots/min, trop rapide) ; crête 0 dB avant mix. Vue < 14 jours (06/12 → Gardien MOYEN).
 
 Note 17/12/2026 : Cosmo (xai, speed 1.05) + Isabelle (speechify, sans speed) pour le S7 Fortuneo (D2), une synthèse par réplique : transcription conforme (« Parrainage Fortunéo », « 150 euros » OK) ; réalisme 7, fluidité 7 ; 1er rendu Mathieu (inworld) + Eve (xai) conforme aussi mais paire du 11/12.
+
+Note 18/12/2026 : Eve (xai, speed 1.05, atempo 1.1) pour le S5 BoursoBank (C) : transcription conforme, ≈ 165 mots/min, crête -4,2 dB ; vue < 14 jours (11/12, 13/12) → Gardien MOYEN. Mathieu (inworld) testé au 1er rendu : « Bourso Bank » bien dit, mais vu le 11/12.

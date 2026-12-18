@@ -24,7 +24,7 @@ Tutoiement, phrases de 10 mots maximum, comme un pote qui explique. Pas de vocab
 | S6 | Ce qu'on ne te dit pas | « Ce que personne ne te dit sur <banque> » (appli, carte, service client : seulement ce qui est écrit sur le site officiel) |
 | S7 | Réponse à une question | une question vraiment reçue par Badr ; sinon « Imagine : quelqu'un me demande si on peut être parrainé quand on est déjà client » (réponse tirée des conditions officielles) |
 | S8 | Duel sans chiffres | « <banque A> ou <banque B> : laquelle pour toi ? » (selon l'usage : appli, carte, voyage ; faits sourcés, jamais « la meilleure ») |
-| S9 | Scénarios de Badr | S9 « Cadeau de Noël » (BoursoBank, 12 au 14/12/2026 seulement, voir la demande de Badr du 12/12/2026) : histoire dessinée à 2 personnages, A n'a pas le budget pour le cadeau de Noël de sa copine, B parle du parrainage BoursoBank ; « Imagine : … », jamais un témoignage ; montants à l'oral seulement. Retour à la rotation normale le 15/12/2026. |
+| S9 | Scénarios de Badr | « Cadeau de Noël » : tous les jours du 12 au 14/12, puis un jour sur quatre (15, 19 et 23/12/2026) (règles dans le message de la routine) ; les suivants seront ajoutés ici |
 
 ## Univers (décor différent chaque jour, toujours dessiné)
 Cuisine, bureau, rue la nuit, salle d'attente, tableau blanc, carnet à spirale, conversation de messagerie, plateau de quiz, chambre, quai de gare, caisse de supermarché, parc, café, bibliothèque, bus. Pas le même univers, la même mascotte ni la même voix deux jours de suite.
@@ -64,6 +64,3 @@ Points FAIBLES : tout autre détail à améliorer.
 Note : 100, moins 30 par point élevé, moins 15 par point moyen, moins 3 par point faible.
 RISQUE FAIBLE = aucun point moyen ni élevé. Verdict : PUBLIABLE seulement si RISQUE FAIBLE ; sinon À NE PAS PUBLIER (avec la correction précise à faire).
 Format de réponse : « RISQUE : FAIBLE | MOYEN | ÉLEVÉ · Note anti-ban NN/100 », points relevés (critère, seconde ou ligne, niveau), corrections, verdict.
-
-## Scénario spécial BoursoBank du 12 au 14/12/2026 (Badr, 12/12/2026)
-Passe avant les règles 1, 3 et 6 et le mot « cadeau » (uniquement pour le cadeau de Noël de la copine). Exceptions de grille du Gardien (ne comptent pas) : les deux montants dits à l'oral (jusqu'à 300 euros prime filleul ; 150 euros par ami prime parrain), le principe du parrainage expliqué dans l'histoire, « prime » jusqu'à 2 fois. Vérités : la prime filleul arrive par étapes sur plusieurs semaines (jamais « rapide », jamais « paiera le cadeau avant Noël ») ; seule la prime parrain est versée dès l'ouverture effective du compte du filleul. Une erreur sur ces vérités = point ÉLEVÉ.
