@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8">
+<title>Alerte retours prune menthe</title>
+
+<style>
+:root{--bg:#f3ece0}
+/* Style A « Alerte stickers » (repéré chez @hacooultra14 le 22/11) : papier crème à points, gribouillis roses en fond (%, €, étoiles, lunes),
+   étiquette de rubrique jaune en haut à gauche, compte à rebours en haut à droite, titres sur bandeaux noirs penchés (rouge = alerte),
+   dessins plats façon autocollants (contour noir épais + liseré blanc), sous-titres karaoké en pavés noirs, mot clé en pavé jaune. */
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#f3ece0}
+body{font-family:Inter,'Arial Black','Helvetica Neue',Arial,sans-serif;color:#141414;-webkit-font-smoothing:antialiased}
+#stage{position:absolute;inset:0;overflow:hidden;background:#f3ece0}
+#cam{position:absolute;inset:0;transform-origin:540px 900px}
+#bgtex{position:absolute;inset:0;background:radial-gradient(circle,rgba(120,100,80,.22) 2.6px,transparent 3px) 0 0/44px 44px,#f3ece0}
+.abs{position:absolute}
+.scene{position:absolute;left:0;top:0;width:1080px;height:1920px}
+#grain{position:absolute;inset:-200px;opacity:.04;mix-blend-mode:multiply;pointer-events:none}
+#vig{position:absolute;inset:0;background:radial-gradient(120% 90% at 50% 45%,rgba(0,0,0,0) 62%,rgba(90,60,30,.10) 100%)}
+#flash{position:absolute;inset:0;background:#fff;opacity:0}
+/* gribouillis de fond */
+.dood{position:absolute;inset:0;pointer-events:none}
+.dood span{position:absolute;font:900 120px Inter,'Arial Black',sans-serif;color:#e8a3a8;opacity:.42}
+/* étiquette de rubrique + compte à rebours */
+.tag{position:absolute;left:96px;top:205px;padding:8px 22px;border-radius:12px;background:#ffd84a;border:5px solid #141414;font:900 34px Inter,'Arial Black',sans-serif;letter-spacing:1px;text-transform:uppercase;white-space:nowrap;box-shadow:5px 6px 0 #141414;z-index:4}
+#cd{position:absolute;right:96px;top:198px;padding:10px 26px;border-radius:40px;background:#141414;color:#fff;font:900 42px 'DejaVu Sans Mono',Menlo,monospace;z-index:8}
+/* bandeaux de titre */
+.ban{position:absolute;left:0;width:1080px;text-align:center;z-index:3}
+.ban b{display:inline-block;padding:10px 34px 12px;background:#141414;color:#fff;font:900 76px/1.05 Inter,'Arial Black',sans-serif;text-transform:uppercase;letter-spacing:1px;border-radius:12px;box-shadow:8px 10px 0 rgba(0,0,0,.25);white-space:nowrap}
+.ban.red b{background:#ee3b3b;border:6px solid #141414;box-shadow:8px 10px 0 #141414}
+.ban.yel b{background:#ffd84a;color:#141414;border:6px solid #141414;box-shadow:8px 10px 0 #141414}
+.ban.grn b{background:#2fa35a;border:6px solid #141414;box-shadow:8px 10px 0 #141414}
+.ban.sm b{font-size:52px;padding:8px 28px}
+/* autocollants */
+.stk{position:absolute;filter:drop-shadow(0 0 0 #fff) drop-shadow(7px 0 0 #fff) drop-shadow(-7px 0 0 #fff) drop-shadow(0 7px 0 #fff) drop-shadow(0 -7px 0 #fff) drop-shadow(10px 14px 0 rgba(0,0,0,.18))}
+.stk svg{display:block;overflow:visible}
+.ol{stroke:#141414;stroke-width:8;stroke-linejoin:round;stroke-linecap:round}
+.card{position:absolute;background:#fff;border:7px solid #141414;border-radius:30px;box-shadow:10px 12px 0 #141414}
+.pill{display:inline-block;padding:8px 26px;border-radius:40px;border:5px solid #141414;font:900 40px Inter,'Arial Black',sans-serif;white-space:nowrap}
+.mono{font-family:'DejaVu Sans Mono',Menlo,monospace!important}
+/* sous-titres karaoké */
+#sub{position:absolute;left:50px;top:1180px;width:980px;text-align:center;font:900 82px/1.32 Inter,'Arial Black',sans-serif;text-transform:uppercase;transform-origin:50% 50%;z-index:6}
+#sub b,#sub em{display:inline-block;padding:2px 20px 6px;margin:0 4px;border-radius:12px;background:#141414;color:#fff;font-style:normal;box-shadow:6px 7px 0 rgba(0,0,0,.2)}
+#sub em{background:#ffd84a;color:#141414;border:5px solid #141414}
+#sub i{display:inline-block;padding:2px 20px 6px;margin:0 4px;border-radius:12px;background:#ee3b3b;color:#fff;font-style:normal;border:5px solid #141414}
+svg *{transform-box:fill-box;transform-origin:center}
+
+
+.dood span{color:#8e3b6e;opacity:.3}
+.ban.red b{background:#8e3b6e}
+.ban.grn b{background:#5fd3a5;color:#141414}
+#sub i{background:#8e3b6e}
+#sub u{display:inline-block;padding:2px 22px 6px;margin:0 4px;border-radius:12px;background:#5fd3a5;color:#141414;border:5px solid #141414;text-decoration:none;font-family:'Arial Black',Inter,sans-serif;font-weight:900;letter-spacing:3px}
+#cd{background:#8e3b6e;border:5px solid #141414;font-size:52px}
+.code{position:absolute;left:90px;width:900px;text-align:center;z-index:4}
+.code .bx{display:inline-block;background:#fff;border:7px solid #141414;border-radius:28px;box-shadow:10px 12px 0 #141414;padding:14px 40px 18px;white-space:nowrap}
+.code .lab{font:900 34px 'Arial Black',Inter,sans-serif;letter-spacing:3px}
+.code .c{font:900 84px 'Arial Black',Inter,sans-serif;letter-spacing:6px;color:#141414;line-height:1.1}
+.code .c em{font-style:normal;color:#8e3b6e}
+.note{position:absolute;left:120px;width:840px;text-align:center;font:700 italic 34px Inter,sans-serif;color:#4a4238}
+.cond{position:absolute;left:90px;width:900px;text-align:center;font:700 28px Inter,sans-serif;color:#4a4238}
+
+</style></head><body>
+<div id="stage">
+ <div id="cam">
+  <div id="bgtex" class="abs"></div>
+<div class="dood"><span style="left:60px;top:330px">✓</span><span style="left:900px;top:300px">?</span><span style="left:820px;top:640px">★</span><span style="left:70px;top:900px">↺</span><span style="left:930px;top:1000px">✓</span><span style="left:120px;top:1560px">?</span><span style="left:860px;top:1620px">★</span><span style="left:640px;top:1760px">↺</span><span style="left:300px;top:470px">✓</span></div><div id="cd">0:30</div>
+  <div class="scene" data-s="0"><div class="tag">RETOURS</div><div class="ban red" style="top:290px"><b style="transform:rotate(-3deg);font-size:92px">⚠ Un retour ?</b></div><div class="ban yel" style="top:430px"><b style="transform:rotate(1deg);font-size:54px">Vérifie d'abord ces 3 cases</b></div><div class="stk" style="left:150px;top:560px" data-wob="1"><svg width="300" height="300" viewBox="0 0 400 400"><path class="ol" d="M70 190 L200 150 L330 190 L330 345 L200 385 L70 345 Z" fill="#d79a5c"/>
+<path class="ol" d="M200 230 L200 385 M70 190 L200 230 L330 190" fill="none"/>
+<path class="ol" d="M70 190 L30 245 L160 285 L200 230 Z" fill="#e8b27a"/><path class="ol" d="M330 190 L370 245 L240 285 L200 230 Z" fill="#c4874a"/>
+<path d="M120 300 L170 315" stroke="#fff" stroke-width="10" stroke-linecap="round" opacity=".55"/></svg></div><div class="stk" style="left:560px;top:540px" data-wob="1"><svg width="300" height="320" viewBox="0 0 400 420"><rect class="ol" x="40" y="20" width="320" height="380" rx="26" fill="#fff"/>
+<rect x="40" y="20" width="320" height="70" rx="26" fill="#5fd3a5" stroke="#141414" stroke-width="8"/>
+<text x="200" y="68" text-anchor="middle" font-family="Inter,Arial Black,sans-serif" font-weight="900" font-size="30" fill="#141414">Conditions</text>
+<rect x="72" y="120" width="46" height="46" rx="10" fill="#fff" stroke="#141414" stroke-width="6"/>
+<path d="M80 143 L94 157 L114 127" fill="none" stroke="#8e3b6e" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="140" y="132" width="180" height="22" rx="11" fill="#e6e1d8"/><rect x="72" y="210" width="46" height="46" rx="10" fill="#fff" stroke="#141414" stroke-width="6"/>
+<path d="M80 233 L94 247 L114 217" fill="none" stroke="#8e3b6e" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="140" y="222" width="150" height="22" rx="11" fill="#e6e1d8"/><rect x="72" y="300" width="46" height="46" rx="10" fill="#fff" stroke="#141414" stroke-width="6"/>
+<path d="M80 323 L94 337 L114 307" fill="none" stroke="#8e3b6e" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="140" y="312" width="120" height="22" rx="11" fill="#e6e1d8"/></svg></div><div class="code" style="top:910px"><div class="bx"><div class="lab">CODE PROMO :</div><div class="c" style="font-size:80px">HACOO846</div></div></div></div>
+  <div class="scene" data-s="1" data-in="right"><div class="tag">CASE ①</div><div class="ban yel" style="top:300px" data-g="1.0" data-fx="pop"><b style="transform:rotate(-2deg);font-size:54px">① Les conditions de retour</b></div><div class="stk" style="left:330px;top:430px" data-g="1.0" data-fx="pop" data-wob="1"><svg width="420" height="440" viewBox="0 0 400 420"><rect class="ol" x="40" y="20" width="320" height="380" rx="26" fill="#fff"/>
+<rect x="40" y="20" width="320" height="70" rx="26" fill="#5fd3a5" stroke="#141414" stroke-width="8"/>
+<text x="200" y="68" text-anchor="middle" font-family="Inter,Arial Black,sans-serif" font-weight="900" font-size="30" fill="#141414">Conditions</text>
+<rect x="72" y="120" width="46" height="46" rx="10" fill="#fff" stroke="#141414" stroke-width="6"/>
+<path d="M80 143 L94 157 L114 127" fill="none" stroke="#8e3b6e" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="140" y="132" width="180" height="22" rx="11" fill="#e6e1d8"/><rect x="72" y="210" width="46" height="46" rx="10" fill="#fff" stroke="#141414" stroke-width="6"/>
+<path d="M80 233 L94 247 L114 217" fill="none" stroke="#8e3b6e" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="140" y="222" width="150" height="22" rx="11" fill="#e6e1d8"/><rect x="72" y="300" width="46" height="46" rx="10" fill="#fff" stroke="#141414" stroke-width="6"/>
+<path d="M80 323 L94 337 L114 307" fill="none" stroke="#8e3b6e" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="140" y="312" width="120" height="22" rx="11" fill="#e6e1d8"/></svg></div><div class="ban grn" style="top:900px" data-g="1.2" data-fx="pop"><b style="transform:rotate(2deg);font-size:56px">dans l'appli</b></div></div>
+  <div class="scene" data-s="2" data-in="pop"><div class="tag">CASE ②</div><div class="ban red" style="top:300px" data-g="2.0" data-fx="pop"><b style="transform:rotate(2deg);font-size:64px">② État d'origine</b></div><div class="stk" style="left:130px;top:470px" data-g="2.0" data-fx="pop" data-wob="1"><svg width="360" height="360" viewBox="0 0 400 400"><path class="ol" d="M120 70 L170 48 Q200 80 230 48 L280 70 L335 130 L292 165 L280 152 L280 330 L120 330 L120 152 L108 165 L65 130 Z" fill="#5fd3a5"/><path d="M170 48 Q200 92 230 48" fill="none" class="ol"/></svg></div><div class="stk" style="left:520px;top:470px" data-g="2.2" data-fx="up" data-wob="1"><svg width="380" height="360" viewBox="0 0 400 360"><path class="ol" d="M80 60 L260 60 L330 130 L330 330 L80 330 Z" fill="#fff6d6"/>
+<circle cx="290" cy="120" r="18" fill="#f3ece0" stroke="#141414" stroke-width="7"/>
+<path d="M308 112 Q360 70 380 20" fill="none" stroke="#141414" stroke-width="7" stroke-linecap="round"/>
+<rect x="115" y="190" width="170" height="20" rx="10" fill="#e6e1d8"/><rect x="115" y="232" width="130" height="20" rx="10" fill="#e6e1d8"/>
+<path d="M120 285 L150 312 L205 262" fill="none" stroke="#2fa35a" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="ban grn" style="top:880px" data-g="2.2" data-fx="pop"><b style="transform:rotate(-1deg);font-size:54px">avec son étiquette</b></div></div>
+  <div class="scene" data-s="3" data-in="right"><div class="tag">CASE ③</div><div class="ban yel" style="top:300px" data-g="3.0" data-fx="pop"><b style="transform:rotate(-2deg);font-size:62px">③ La bonne raison</b></div><div class="stk" style="left:240px;top:450px" data-g="3.0" data-fx="pop" data-wob="1"><svg width="600" height="370" viewBox="0 0 600 370"><rect class="ol" x="20" y="20" width="560" height="330" rx="26" fill="#fff"/>
+<text x="300" y="80" text-anchor="middle" font-family="Inter,Arial Black,sans-serif" font-weight="900" font-size="34" fill="#141414">Raison du retour</text>
+<circle cx="80" cy="140" r="22" fill="#fff" stroke="#141414" stroke-width="6"/>
+
+<rect x="120" y="128" width="360" height="24" rx="12" fill="#e6e1d8"/><circle cx="80" cy="210" r="22" fill="#fff" stroke="#141414" stroke-width="6"/>
+<circle cx="80" cy="210" r="11" fill="#8e3b6e"/>
+<rect x="120" y="198" width="320" height="24" rx="12" fill="#d8c2d0"/><circle cx="80" cy="280" r="22" fill="#fff" stroke="#141414" stroke-width="6"/>
+
+<rect x="120" y="268" width="280" height="24" rx="12" fill="#e6e1d8"/></svg></div><svg class="abs" style="left:250px;top:590px;overflow:visible;z-index:5" width="580" height="100" viewBox="0 0 580 100"><path pathLength="1" d="M40.6 55.00000000000001 C23.2 8.0,498.8 -4.0,562.6 45.0 C591.6 92.0,116.0 106.0,29.0 62.0 L63.8 38.0" fill="none" stroke="#ee3b3b" stroke-width="11" stroke-linecap="round" style="stroke-dasharray:1;stroke-dashoffset:1;transform:rotate(-3deg)" data-g="3.1" data-fx="draw"/></svg><div class="ban red" style="top:880px" data-g="3.2" data-fx="pop"><b style="transform:rotate(1deg);font-size:58px">sans inventer</b></div></div>
+  <div class="scene" data-s="4" data-in="pop"><div class="tag">BON RÉFLEXE</div><div class="ban grn" style="top:290px" data-g="4.0" data-fx="pop"><b style="transform:rotate(-2deg);font-size:64px">✔ Bon réflexe :</b></div><div class="ban yel" style="top:420px" data-g="4.1" data-fx="pop"><b style="transform:rotate(1deg);font-size:56px">lire avant d'acheter</b></div><div class="stk" style="left:110px;top:560px" data-g="4.3" data-fx="pop" data-wob="1"><svg width="400" height="340" viewBox="0 0 400 340"><rect class="ol" x="20" y="20" width="360" height="300" rx="26" fill="#fff"/>
+<text x="200" y="88" text-anchor="middle" font-size="56" fill="#ffb400">★★★★★</text>
+<rect x="50" y="120" width="130" height="120" rx="14" fill="#cfe9ff" stroke="#141414" stroke-width="5"/>
+<path d="M60 230 L105 175 L135 205 L155 185 L175 230 Z" fill="#5fd3a5"/><circle cx="150" cy="152" r="14" fill="#ffd84a"/>
+<rect x="200" y="130" width="150" height="20" rx="10" fill="#e6e1d8"/><rect x="200" y="170" width="120" height="20" rx="10" fill="#e6e1d8"/><rect x="200" y="210" width="140" height="20" rx="10" fill="#e6e1d8"/>
+<text x="200" y="295" text-anchor="middle" font-family="Inter,Arial Black,sans-serif" font-weight="900" font-size="30" fill="#141414">Avis + photos</text></svg></div><div class="stk" style="left:540px;top:560px" data-g="4.4" data-fx="pop" data-wob="1"><svg width="400" height="340" viewBox="0 0 400 340"><rect class="ol" x="20" y="20" width="360" height="300" rx="26" fill="#fff"/>
+<text x="200" y="78" text-anchor="middle" font-family="Inter,Arial Black,sans-serif" font-weight="900" font-size="30" fill="#141414">Guide des tailles</text>
+<rect x="50" y="110" width="66" height="66" rx="12" fill="#fff" stroke="#141414" stroke-width="5"/>
+<text x="83" y="156" text-anchor="middle" font-family="Inter,Arial Black,sans-serif" font-weight="900" font-size="30" fill="#141414">S</text><rect x="128" y="110" width="66" height="66" rx="12" fill="#fff" stroke="#141414" stroke-width="5"/>
+<text x="161" y="156" text-anchor="middle" font-family="Inter,Arial Black,sans-serif" font-weight="900" font-size="30" fill="#141414">M</text><rect x="206" y="110" width="66" height="66" rx="12" fill="#5fd3a5" stroke="#141414" stroke-width="5"/>
+<text x="239" y="156" text-anchor="middle" font-family="Inter,Arial Black,sans-serif" font-weight="900" font-size="30" fill="#141414">L</text><rect x="284" y="110" width="66" height="66" rx="12" fill="#fff" stroke="#141414" stroke-width="5"/>
+<text x="317" y="156" text-anchor="middle" font-family="Inter,Arial Black,sans-serif" font-weight="900" font-size="30" fill="#141414">XL</text>
+<path d="M50 230 H350" stroke="#141414" stroke-width="10"/><path d="M60 230 V266" stroke="#141414" stroke-width="5"/><path d="M89 230 V250" stroke="#141414" stroke-width="5"/><path d="M118 230 V266" stroke="#141414" stroke-width="5"/><path d="M147 230 V250" stroke="#141414" stroke-width="5"/><path d="M176 230 V266" stroke="#141414" stroke-width="5"/><path d="M205 230 V250" stroke="#141414" stroke-width="5"/><path d="M234 230 V266" stroke="#141414" stroke-width="5"/><path d="M263 230 V250" stroke="#141414" stroke-width="5"/><path d="M292 230 V266" stroke="#141414" stroke-width="5"/><path d="M321 230 V250" stroke="#141414" stroke-width="5"/><path d="M350 230 V266" stroke="#141414" stroke-width="5"/></svg></div></div>
+  <div class="scene" data-s="5" data-in="pop"><div class="tag">CODE PROMO</div><div class="ban yel" style="top:290px" data-g="5.0" data-fx="pop"><b style="transform:rotate(-2deg);font-size:56px">Ta prochaine commande</b></div><div class="code" style="top:410px" data-g="5.1" data-fx="stamp"><div class="bx"><div class="lab">CODE PROMO :</div><div class="c" style="font-size:96px">HAC<em>OO</em>846</div></div></div><div class="stk" style="left:380px;top:640px" data-g="5.3" data-fx="pop" data-wob="1"><svg width="320" height="400" viewBox="0 0 440 520"><rect class="ol" x="70" y="10" width="300" height="500" rx="44" fill="#141414"/><rect x="90" y="54" width="260" height="420" rx="22" fill="#fff"/>
+<text x="220" y="100" text-anchor="middle" font-family="Inter,Arial Black,sans-serif" font-weight="900" font-size="26" fill="#141414">Ma commande</text>
+<rect x="110" y="126" width="220" height="40" rx="10" fill="#e6e1d8"/><rect x="110" y="178" width="220" height="40" rx="10" fill="#e6e1d8"/>
+<rect x="104" y="240" width="232" height="72" rx="14" fill="#2fa35a" stroke="#141414" stroke-width="6"/><text x="220" y="285" text-anchor="middle" font-family="Inter,Arial Black,sans-serif" font-weight="900" font-size="23" fill="#fff">✔ Code promo -14 %</text>
+<rect x="120" y="396" width="200" height="58" rx="29" fill="#141414"/><text x="220" y="434" text-anchor="middle" font-family="Inter,Arial Black,sans-serif" font-weight="900" font-size="26" fill="#fff">Valider</text></svg></div><div data-g="5.3" data-fx="stamp" data-slow="5.3"><svg class="abs" style="left:440px;top:800px;overflow:visible;z-index:5" width="220" height="90" viewBox="0 0 220 90"><path pathLength="1" d="M15.400000000000002 49.50000000000001 C8.8 7.2,189.2 -3.6,213.4 40.5 C224.4 82.8,44.0 95.4,11.0 55.8 L24.2 34.2" fill="none" stroke="#ee3b3b" stroke-width="11" stroke-linecap="round" style="stroke-dasharray:1;stroke-dashoffset:1;transform:rotate(-3deg)" data-g="5.3" data-fx="draw"/></svg></div><div class="note" style="top:1060px" data-g="5.4" data-fx="fade">-14 % sur la commande, selon les conditions de l'appli</div></div>
+  <div class="scene" data-s="6" data-in="pop"><div class="tag">À GARDER</div><div class="stk" style="left:440px;top:300px" data-g="6.2" data-fx="pop" data-wob="1"><svg width="200" height="260" viewBox="0 0 260 320"><path class="ol" d="M60 20 H200 Q220 20 220 40 V300 L130 240 L40 300 V40 Q40 20 60 20 Z" fill="#ff8a2a"/><path d="M80 50 V200" stroke="#ffc08a" stroke-width="12" stroke-linecap="round"/></svg></div><div class="ban " style="top:600px" data-g="6.2" data-fx="pop"><b style="transform:rotate(-2deg);font-size:52px">Enregistre cette vidéo</b></div><div class="ban red" style="top:710px" data-g="6.3" data-fx="pop"><b style="transform:rotate(2deg);font-size:48px">avant ton prochain retour ↗</b></div><div class="code" style="top:840px"><div class="bx"><div class="lab">CODE PROMO :</div><div class="c" style="font-size:78px">HACOO846</div></div></div>
+   <div class="ban" style="top:1440px" data-g="6.0" data-fx="up"><span class="pill" style="background:#fff;font-size:34px">-14 % · liens des articles tendance en bio</span></div>
+   <div class="cond" style="top:1525px">Offre soumise aux conditions de l'appli</div></div>
+
+  <div id="sub" class="abs"></div>
+ </div>
+ <div id="flash"></div><div id="grain"></div><div id="vig"></div>
+</div>
+<script>
+// Timeline computed from the real voice-over (Speko, speed 1.08): scene starts S, subtitle groups G[scene] = [start, end, text]
+const S=[0.0, 5.65, 8.779, 12.217, 14.612, 19.546, 25.792], END=31.827;
+const G=[[[0.04, 0.845, "<b>Sur</b> <b>l'appli,</b>"], [0.845, 1.754, "<em>code promo</em>"], [1.754, 2.88, "<u>HACOO846</u>"], [2.88, 3.912, "<b>Mais</b> <b>avant</b> <i>un retour,</i>"], [3.912, 4.602, "<b>vérifie</b> <b>d'abord</b>"], [4.602, 5.63, "<b>ces</b> <em>3 cases.</em>"]], [[5.69, 6.858, "<em>Un :</em> <b>lis</b> <b>les</b> <b>conditions</b>"], [6.858, 7.365, "<b>de</b> <b>retour,</b>"], [7.365, 8.759, "<b>directement</b> <em>dans l'appli.</em>"]], [[8.819, 9.909, "<em>Deux :</em> <b>garde</b> <b>l'article</b>"], [9.909, 10.921, "<b>dans</b> <b>son</b> <em>état d'origine,</em>"], [10.921, 12.197, "<b>avec</b> <b>son</b> <b>étiquette.</b>"]], [[12.257, 13.047, "<em>Trois :</em> <b>choisis</b>"], [13.047, 13.704, "<b>la</b> <em>bonne raison,</em>"], [13.704, 14.592, "<i>sans inventer.</i>"]], [[14.652, 15.303, "<b>Le</b> <em>bon réflexe,</em>"], [15.303, 16.289, "<b>c'est</b> <b>de</b> <b>lire</b> <b>tout</b> <b>ça</b>"], [16.289, 17.228, "<em>avant d'acheter :</em>"], [17.228, 18.096, "<b>les</b> <b>avis</b> <b>avec</b> <b>photos,</b>"], [18.096, 19.526, "<b>et</b> <b>le</b> <em>guide des tailles.</em>"]], [[19.586, 20.992, "<b>Et</b> <b>pour</b> <b>ta</b> <em>prochaine commande :</em>"], [20.992, 21.818, "<em>code promo</em>"], [21.818, 22.927, "<u>HACOO846</u>"], [22.927, 24.097, "<em>-14&nbsp;%,</em>"], [24.097, 24.952, "<b>selon</b> <b>les</b> <b>conditions</b>"], [24.952, 25.772, "<b>de</b> <b>l'appli.</b>"]], [[25.832, 26.696, "<b>Liens</b> <b>des</b> <b>articles</b>"], [26.696, 27.628, "<b>tendance</b> <em>en bio.</em>"], [27.628, 28.533, "<em>Enregistre</em> <b>la</b> <b>vidéo</b>"], [28.533, 30.027, "<b>avant</b> <b>ton</b> <b>prochain</b> <b>retour.</b>"]]];
+const CAM=0.45, PUSH=0.008;
+function extra(t){const cd=document.getElementById('cd');if(cd){const r=Math.max(0,Math.ceil(END-t));cd.textContent=Math.floor(r/60)+':'+String(r%60).padStart(2,'0');}
+ document.querySelectorAll('.dood span').forEach((s,k)=>{s.style.transform=`translate(${Math.sin(t*0.7+k)*10}px,${Math.cos(t*0.55+k*1.7)*12}px) rotate(${(k%2?1:-1)*(12+Math.sin(t*0.4+k)*6)}deg)`});
+ document.querySelectorAll('[data-wob]').forEach((s,k)=>{s.style.rotate=(Math.sin(t*2.2+k)*2.2)+'deg'});}
+const $=id=>document.getElementById(id);
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const eo=x=>1-Math.pow(1-cl(x),3);
+const eb=x=>{x=cl(x);const c1=1.70158,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
+// G[i][j] = start time of subtitle group j of scene i (absolute, seconds, from the real voice-over)
+const GT=(i,j)=>G[i][Math.min(j,G[i].length-1)][0];
+(function(){const c=document.createElement('canvas');c.width=c.height=512;const x=c.getContext('2d');const d=x.createImageData(512,512);
+ let s=23;for(let i=0;i<d.data.length;i+=4){s=(s*16807)%2147483647;const v=(s%255);d.data[i]=d.data[i+1]=d.data[i+2]=v;d.data[i+3]=255}
+ x.putImageData(d,0,0);$('grain').style.backgroundImage=`url(${c.toDataURL()})`;})();
+function tr(el,o,tx=0,ty=0,sc=1,rot=0){el.style.opacity=o;el.style.transform=`translate(${tx}px,${ty}px) scale(${sc}) rotate(${rot}deg)`;el.style.visibility=o<=0.001?'hidden':'visible'}
+const scenes=[...document.querySelectorAll('.scene')].map(el=>{const [a,b]=el.dataset.s.split('-').map(Number);return {el,a,b:b===undefined?a:b,inn:el.dataset.in||'up'}});
+document.querySelectorAll('[data-fx=tw]').forEach(el=>{const t=el.textContent;el.innerHTML=[...t].map(c=>`<span class=ch>${c===' '?'&nbsp;':c}</span>`).join('');});
+const CAMA=(typeof CAM!=='undefined')?CAM:1;
+const items=[...document.querySelectorAll('[data-g]')].map(el=>{const [i,j]=el.dataset.g.split('.').map(Number);return {el,i,j,fx:el.dataset.fx||'pop',cnt:el.dataset.count?Number(el.dataset.count):null,suf:el.dataset.suf||' €'}});
+const SLOW=document.querySelector('[data-slow]');
+const slowT=SLOW?GT(...SLOW.dataset.slow.split('.').map(Number)):-9;
+function itemAt(it,t,final){
+ const d=final?9:t-GT(it.i,it.j); const el=it.el;
+ if(d<0){el.style.opacity=0;el.style.visibility='hidden';return}
+ if(it.fx==='tw'){el.style.visibility='visible';el.style.opacity=1;const cs=el.querySelectorAll('.ch');const n=cs.length;const k=d/0.032;cs.forEach((c,i)=>{const v=cl(k-i,0,4)/4;c.style.opacity=v;c.style.filter=v<1?`blur(${(1-v)*8}px)`:'none';});return}
+ if(it.fx==='draw'){el.style.visibility='visible';el.style.opacity=1;el.style.strokeDashoffset=1-eo(d/0.45);return}
+ if(it.fx==='growY'){el.style.visibility='visible';el.style.opacity=1;el.style.transform=`scaleY(${cl(d/1.6)})`;return}
+ if(it.fx==='sweep'){el.style.visibility='visible';el.style.opacity=1;el.style.transform=`rotate(${-90+360*eo(d/1.4)}deg)`;return}
+ if(it.fx==='fade'){el.style.visibility='visible';el.style.opacity=cl(d/0.35);el.style.transform='none';return}
+ if(it.fx==='strike'){el.style.visibility='visible';el.style.opacity=1;el.style.transform=`scaleX(${eo(d/0.25)})`;return}
+ el.style.visibility='visible';
+ let o=cl(d/0.12),tx=0,ty=0,sc=1,rot=0;
+ if(it.fx==='pop'){sc=0.6+0.4*eb(d/0.35)}
+ else if(it.fx==='up'){ty=(1-eb(d/0.4))*160}
+ else if(it.fx==='right'){tx=(1-eb(d/0.4))*420}
+ else if(it.fx==='left'){tx=-(1-eb(d/0.4))*420}
+ else if(it.fx==='stamp'){sc=1+0.7*(1-eo(d/0.28));rot=-6*(1-eo(d/0.28))}
+ else if(it.fx==='tick'){sc=1+0.35*(1-eo(d/0.3))}
+ if(el===SLOW){const md=d;sc*=1+0.12*Math.pow(1-cl(md/1.3),2.5)}
+ if(it.fx==='type'){el.style.opacity=1;el.style.transform='none';const n=el.textContent.length,k=Math.min(n,Math.floor(cl(d/0.7)*n+0.999));el.style.clipPath=`inset(0 ${100-100*k/n}% 0 0)`;}
+ else if(it.fx==='grow'){el.style.opacity=1;el.style.transform=`scaleX(${eb(d/0.5)})`;}
+ else {el.style.opacity=o;el.style.transform=`translate(${tx}px,${ty}px) scale(${sc}) rotate(${rot}deg)`;}
+ if(it.cnt!==null){const dur=el===SLOW?1.1:0.55;el.querySelector('.v').textContent=Math.round(it.cnt*eo(d/dur))+it.suf}
+}
+function sceneAt(sc,t){
+ const t0=S[sc.a], t1=S[sc.b+1]??END;
+ const d=t-t0, o2=t-(t1-0.08);
+ if(d<0||o2>0.18){sc.el.style.opacity=0;sc.el.style.visibility='hidden';return}
+ let o=cl(d/0.1),tx=0,ty=0,s=1;
+ if(sc.a>0){ if(sc.inn==='up')ty=(1-eb(d/0.42))*520; else if(sc.inn==='right')tx=(1-eb(d/0.42))*900; else if(sc.inn==='left')tx=-(1-eb(d/0.42))*900; else if(sc.inn==='pop')s=0.7+0.3*eb(d/0.4);}
+ else o=1;
+ if(o2>0){const k=eo(o2/0.18);o*=1-k;tx-=k*260;}
+ tr(sc.el,o,tx,ty,s);
+}
+function renderAt(t){
+ const hx=(Math.sin(t*1.05)*9+Math.sin(t*3.4+2)*3)*CAMA, hy=(Math.cos(t*0.85)*7+Math.sin(t*2.7)*3)*CAMA, hr=Math.sin(t*0.6+1)*0.6*CAMA;
+ let pz=0;for(const s of S.slice(1)){const d=t-s;if(d>=0&&d<0.35)pz=Math.max(pz,(1-eo(d/0.35))*0.07*CAMA)}
+ const md=t-slowT; let mz=0; if(md>0&&md<1.4) mz=0.05*Math.sin(cl(md/1.4)*Math.PI);
+ const push=(typeof PUSH!=='undefined')?PUSH*((t-(S.filter(x=>x<=t).pop()||0))):0;
+ $('cam').style.transform=`translate(${hx}px,${hy}px) rotate(${hr}deg) scale(${1+pz+mz+push})`;
+ if($('tm')){const r=Math.max(0,END-t);$('tm').textContent='00:'+String(Math.floor(r)).padStart(2,'0')+'.'+String(Math.floor((r%1)*100)).padStart(2,'0');}
+ if($('rec'))$('rec').style.opacity=(Math.floor(t*1.6)%2)?0.25:1;
+ $('flash').style.opacity=(md>=0&&md<0.12)?0.35*(1-md/0.12):0;
+ const lp=t-(END-0.45);
+ for(const sc of scenes){ if(lp>0&&sc.a===0){tr(sc.el,eo(lp/0.25),0,0,1.06-0.06*eo(lp/0.4));} else if(lp>0){sceneAt(sc,t);const o=parseFloat(sc.el.style.opacity||0)*(1-eo(lp/0.2));sc.el.style.opacity=o;} else sceneAt(sc,t);}
+ for(const it of items) itemAt(it,t,lp>0&&it.i===0);
+ if(typeof extra==='function')extra(t);
+ // subtitles
+ let txt='',st=-1;
+ for(let i=0;i<G.length;i++)for(const [ts,te,s] of G[i]){if(t>=ts&&t<te){txt=s;st=ts}}
+ const sub=$('sub');if(sub.dataset.cur!==txt){sub.innerHTML=txt;sub.dataset.cur=txt}
+ sub.style.transform=`scale(${txt?1+0.12*(1-eo((t-st)/0.12)):1})`;sub.style.opacity=txt?1:0;
+ $('grain').style.transform=`translate(${Math.floor((Math.sin(t*91.3)*.5+.5)*180)}px,${Math.floor((Math.cos(t*77.9)*.5+.5)*180)}px)`;
+}
+renderAt(0);
+window.READY=true;
+</script></body></html>
