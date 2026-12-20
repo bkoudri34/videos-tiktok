@@ -55,3 +55,5 @@ Note 17/12/2026 : Cosmo (xai, speed 1.05) + Isabelle (speechify, sans speed) pou
 Note 18/12/2026 : Eve (xai, speed 1.05, atempo 1.1) pour le S5 BoursoBank (C) : transcription conforme, ≈ 165 mots/min, crête -4,2 dB ; vue < 14 jours (11/12, 13/12) → Gardien MOYEN. Mathieu (inworld) testé au 1er rendu : « Bourso Bank » bien dit, mais vu le 11/12.
 
 Note 19/12/2026 : Leo (xai, speed 1.05, +1 dB) = Yanis : réalisme 7, fluidité 7, ≈ 188 mots/min sur sa réplique, transcription conforme (« Hello Bank » OK). Manon (cartesia, speed 1.15, un bloc de 4 répliques) : réalisme 8, fluidité 8, 80 €/20 €/11 janvier bien dits. Louis (smallest, atempo 0.9) essayé au 1er rendu : conforme. Aucune voix n'est restée libre depuis plus de 14 jours : prévoir un test de voix inédite lundi 21/12.
+
+Note 20/12/2026 : Louis (smallest, speed 0.85, un bloc de 7 répliques, pause interne de 1 s coupée) pour le S1 Monabanq (E) : réalisme 7, fluidité 7 ; ≈ 164 mots/min ; transcription conforme (« Monabanq » bien dit, « 50 euros » OK) ; crête -1 dB. Toutes les voix en rotation vues < 14 jours : tester une voix inédite lundi 21/12.
