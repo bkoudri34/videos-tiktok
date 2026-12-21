@@ -51,3 +51,5 @@ Mise à jour 18/12/2026 : style C utilisé pour le S5 BoursoBank (cfg/qg_boursor
 Note 19/12/2026 : style D utilisé pour S9 Hello bank (cfg/qg_hellobank3.py, fond brun chaud `duo_js(..., bg=0x4a3418)`, cartes `.tl` / `.cmp` / `.chat`, rendu ≈ 5 min) ; le décor « cuisine » n'est pas rendu en D (studio 3D).
 
 Mise à jour 20/12/2026 : style E utilisé pour le S1 Monabanq (cfg/qg_monabanq12.py, variante bibliothèque verte, copie de qg_monabanq10.py). Déjà vu le 10/12 : changer de style la prochaine fois.
+
+Note 21/12/2026 : T utilisé pour le S2 Fortuneo (papier crème quadrillé orange, quiz VRAI/FAUX, curly/cap/bun, cfg/qg_fortuneo8.py). Gardien : T vu < 14 j → pause T jusqu'au 04/01.
