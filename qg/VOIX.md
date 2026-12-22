@@ -59,3 +59,5 @@ Note 19/12/2026 : Leo (xai, speed 1.05, +1 dB) = Yanis : réalisme 7, fluidité 
 Note 20/12/2026 : Louis (smallest, speed 0.85, un bloc de 7 répliques, pause interne de 1 s coupée) pour le S1 Monabanq (E) : réalisme 7, fluidité 7 ; ≈ 164 mots/min ; transcription conforme (« Monabanq » bien dit, « 50 euros » OK) ; crête -1 dB. Toutes les voix en rotation vues < 14 jours : tester une voix inédite lundi 21/12.
 
 Note 21/12/2026 : Luna (xai, speed 1.15, un bloc de 6 répliques) pour le S2 Fortuneo (T) : voix inédite, réalisme 7, fluidité 8 ; ≈ 180 mots/min (22 s), transcription conforme (« 150 euros », « FGDR » OK), crête -3 dB. Aurelie (rime) essayée : « moins sûre » compris « monture », 34 s → écartée. Luna, Carina, Orion, Atlas (xai) existent : Luna à garder en rotation.
+
+Note 22/12/2026 : Cosmo (xai, speed 1.0, atempo 1.0) pour le S3 BoursoBank (C) : réalisme 7, fluidité 7 ; ≈ 176 mots/min ; transcription conforme (« Bourso Bank » compris « Bourse banque » / « Boursobank »). Essai Mathieu (inworld) écarté après le contrôle (déjà entendu le 11/12).
