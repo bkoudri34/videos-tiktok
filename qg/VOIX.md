@@ -61,3 +61,5 @@ Note 20/12/2026 : Louis (smallest, speed 0.85, un bloc de 7 répliques, pause in
 Note 21/12/2026 : Luna (xai, speed 1.15, un bloc de 6 répliques) pour le S2 Fortuneo (T) : voix inédite, réalisme 7, fluidité 8 ; ≈ 180 mots/min (22 s), transcription conforme (« 150 euros », « FGDR » OK), crête -3 dB. Aurelie (rime) essayée : « moins sûre » compris « monture », 34 s → écartée. Luna, Carina, Orion, Atlas (xai) existent : Luna à garder en rotation.
 
 Note 22/12/2026 : Cosmo (xai, speed 1.0, atempo 1.0) pour le S3 BoursoBank (C) : réalisme 7, fluidité 7 ; ≈ 176 mots/min ; transcription conforme (« Bourso Bank » compris « Bourse banque » / « Boursobank »). Essai Mathieu (inworld) écarté après le contrôle (déjà entendu le 11/12).
+
+Note 23/12/2026 : Clémence (gradium, m8gFF1h4OyN25fRO, choisie par Badr, 22/12/2026), sans speed, 4 répliques en un bloc : transcription conforme (« 80 € », « 20 € », « 11 janvier 15 h »), ≈ 170 mots/min. Etienne (cartesia, speed 1.2) pour Malik : conforme, ≈ 168 mots/min.

@@ -1,10 +1,10 @@
-"""Style E (vidéos QG) : sound design layer (whooshes, impacts, ticks, pops) synthesised from scratch, timed to qg_hellobank4.html."""
+"""Sound design layer (whooshes, impacts, ticks, pops) synthesised from scratch, timed to qg_hellobank4.html."""
 import numpy as np
 from scipy.signal import butter, sosfilt
 from scipy.io import wavfile
 
 SR = 48000
-DUR = 27.945
+DUR = 20.49
 END = DUR
 N = int(SR * DUR)
 mix = np.zeros((N, 2))
@@ -80,7 +80,7 @@ def riser(dur=1.0):
 def pad_bed(dur):
     """Soft cinematic bed: sustained minor chords + slow pulse, very low level."""
     n = int(dur * SR); t = np.arange(n) / SR
-    chords = [[261.63, 329.63, 392.0], [220.0, 261.63, 329.63], [174.61, 220.0, 261.63], [196.0, 246.94, 293.66]]  # majeur, plus léger (style E)
+    chords = [[220.0, 261.63, 329.63], [174.61, 220.0, 261.63], [196.0, 246.94, 293.66], [164.81, 207.65, 246.94]]
     out = np.zeros(n)
     seg = 2.4
     for k in range(int(dur / seg) + 1):
@@ -90,7 +90,7 @@ def pad_bed(dur):
         env = np.minimum(1, tt / 0.5) * np.minimum(1, (tt[-1] - tt + 1e-3) / 0.6)
         for f in c:
             out[i0:i1] += (np.sin(2 * np.pi * f * tt) + 0.3 * np.sin(2 * np.pi * f * 2 * tt + 1)) * env * 0.12
-    beat = 60 / 100
+    beat = 60 / 84
     for k in range(int(dur / beat)):
         i0 = int(k * beat * SR); m = min(n - i0, int(0.35 * SR)); tt = np.arange(m) / SR
         out[i0:i0 + m] += np.sin(2 * np.pi * (55 + 40 * np.exp(-tt * 30)) * tt) * np.exp(-tt * 9) * (0.5 if k % 2 == 0 else 0.25)
@@ -98,8 +98,8 @@ def pad_bed(dur):
     return np.stack([out, out], 1)
 
 # ---------- timeline (generated from the real voice-over of qg_hellobank4.html) ----------
-S = [0.0, 5.271, 9.612, 13.76, 18.529, 23.261]
-EV = [[5.311, "pop"], [6.287, "left"], [6.287, "stamp"], [6.287, "pop"], [7.058, "up"], [9.652, "fade"], [9.652, "stamp"], [9.652, "left"], [9.652, "right"], [11.077, "up"], [12.274, "up"], [13.8, "pop"], [15.216, "pop"], [16.133, "up"], [18.569, "left"], [18.569, "left"], [18.569, "left"], [21.632, "slow"], [20.129, "fade"], [20.129, "pop"], [21.632, "pop"], [24.458, "pop"], [24.458, "pop"], [25.621, "pop"], [25.621, "up"], [23.301, "pop"]]
+S = [0.0, 5.39, 7.45, 13.43, 17.03]
+EV = [[5.43, "pop"], [6.161, "pop"], [6.574, "pop"], [7.49, "pop"], [8.717, "pop"], [9.6, "pop"], [11.959, "stamp"], [13.47, "pop"], [14.792, "pop"], [16.334, "pop"], [17.07, "up"], [18.715, "pop"], [17.586, "fade"]]
 add(pad_bed(DUR), 0.0, 0.55)                                 # music bed
 add(boom(0.9, 110, 50), 0.0, 0.30)                          # hook lands on frame 1
 for c in S[1:]:                                              # cut whooshes
@@ -109,8 +109,6 @@ for k, (t, fx) in enumerate(EV):                             # elements appearin
     if fx == 'slow':
         add(riser(1.0), t - 1.0, 0.10)
         add(boom(1.6, 80, 34), t, 0.65); add(bell(1318, 1.6), t + 0.05, 0.14); add(bell(1976, 1.6, 0.6), t + 0.17, 0.12)
-    elif fx == 'tap':
-        add(click(0.018, 2000, 8000), t, 0.45, pan); add(pop(700, 1400, 0.06), t, 0.10, pan)
     elif fx in ('stamp', 'tick'):
         add(click(0.03, 1500, 7000), t, 0.32, pan); add(bell(1568 + 120 * (k % 4), 0.6, 0.5), t, 0.08, pan)
     else:

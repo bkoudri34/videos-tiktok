@@ -1,4 +1,4 @@
-# Vidéos « QG » : consignes (version du 12/12/2026)
+# Vidéos « QG » : consignes (version du 23/12/2026)
 
 Fabriquées par la routine « Vidéos QG » (1 vidéo par jour). Jamais programmées ni publiées : livrées à Badr.
 
@@ -25,6 +25,7 @@ Tutoiement, phrases de 10 mots maximum, comme un pote qui explique. Pas de vocab
 | S7 | Réponse à une question | une question vraiment reçue par Badr ; sinon « Imagine : quelqu'un me demande si on peut être parrainé quand on est déjà client » (réponse tirée des conditions officielles) |
 | S8 | Duel sans chiffres | « <banque A> ou <banque B> : laquelle pour toi ? » (selon l'usage : appli, carte, voyage ; faits sourcés, jamais « la meilleure ») |
 | S9 | Scénarios de Badr | « Cadeau de Noël » : tous les jours du 12 au 14/12, puis un jour sur quatre (15, 19 et 23/12/2026) (règles dans le message de la routine) ; les suivants seront ajoutés ici |
+| S10 | Un jour, un bon plan | « Un jour, un bon plan ! » : banderole, offre, carte gratuite, « c'est pas fini », blague (règles et exceptions du Gardien dans le message de la routine) |
 
 ## Univers (décor différent chaque jour, toujours dessiné)
 Cuisine, bureau, rue la nuit, salle d'attente, tableau blanc, carnet à spirale, conversation de messagerie, plateau de quiz, chambre, quai de gare, caisse de supermarché, parc, café, bibliothèque, bus. Pas le même univers, la même mascotte ni la même voix deux jours de suite.

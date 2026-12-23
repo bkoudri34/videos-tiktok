@@ -55,3 +55,5 @@ Mise à jour 20/12/2026 : style E utilisé pour le S1 Monabanq (cfg/qg_monabanq1
 Note 21/12/2026 : T utilisé pour le S2 Fortuneo (papier crème quadrillé orange, quiz VRAI/FAUX, curly/cap/bun, cfg/qg_fortuneo8.py). Gardien : T vu < 14 j → pause T jusqu'au 04/01.
 
 Note 22/12/2026 : style C utilisé pour le S3 BoursoBank (cfg/qg_boursorama12.py, fond corail, copie de qg_boursorama11.py ; bulles `.bub` en largeur max-content). Vu 18/12 : pause C.
+
+Note 23/12/2026 : D2 utilisé pour le S9 Hello bank (cfg/qg_hellobank4.py, papier bleu canard, bus, copie de qg_boursorama10.py ; `data-g="ligne.mot"` = numéro de réplique + numéro de groupe de sous-titre). D2 vu 12/12, 14/12, 17/12 : pause D2, Inès (chignon) à redessiner.
