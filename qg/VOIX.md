@@ -65,3 +65,5 @@ Note 22/12/2026 : Cosmo (xai, speed 1.0, atempo 1.0) pour le S3 BoursoBank (C) :
 Note 23/12/2026 : Clémence (gradium, m8gFF1h4OyN25fRO, choisie par Badr, 22/12/2026), sans speed, 4 répliques en un bloc : transcription conforme (« 80 € », « 20 € », « 11 janvier 15 h »), ≈ 170 mots/min. Etienne (cartesia, speed 1.2) pour Malik : conforme, ≈ 168 mots/min.
 
 Note 24/12/2026 : Clémence (gradium, m8gFF1h4OyN25fRO, choisie par Badr, 22/12/2026), voix seule, sans speed, un bloc de 7 répliques : transcription conforme (« 50 € », « Monabanq » ; « tchat » transcrit « chat »), ≈ 171 mots/min, crête -2,5 dB avant mix.
+
+Note 25/12/2026 : Clémence (gradium, m8gFF1h4OyN25fRO, choisie par Badr, 22/12/2026), voix seule, 6 répliques en un bloc : transcription conforme (« Fortuneo », « 150 euros »), ≈ 173 mots/min ; 1er mot « Parrainage » mal transcrit au 1er essai → reformulé.
