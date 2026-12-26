@@ -62,3 +62,5 @@ Note 23/12/2026 : D2 utilisé pour le S9 Hello bank (cfg/qg_hellobank4.py, papie
 Note 24/12/2026 : style X utilisé pour le S6 Monabanq (cfg/qg_monabanq13.py, fond bleu nuit, nouvelle mascotte « Allo » = `allo()` dérivée de `mascot()`, copie de qg_monabanq11.py). Gardien : X vu 16/12 → MOYEN ; prochaine fois un autre style (V3 ou D).
 
 Note 25/12/2026 : style D utilisé pour le S4 Fortuneo (cfg/qg_fortuneo9.py, fond vert sapin 0x14392a, copie de qg_hellobank3.py ; rendu ≈ 5,5 min). Gardien : D vu 13/12 et 19/12 → MOYEN ; prochaine fois E, C ou X avec un autre visuel.
+
+Note 26/12/2026 : E utilisé pour le S8 Hello bank / BoursoBank (cfg/qg_hellobank7.py, variante beurre, copie de qg_monabanq12.py). Vu 20/12 : pause E.

@@ -1,0 +1,28 @@
+## 1_hello-bank-boursorama_S8.mp4
+- **Banques** : Hello bank + BoursoBank (les moins récentes : 23/12 et 22/12 ; fin de phrase sur Hello bank, car BoursoBank n'affiche aucune prime parrain sur son site officiel) · **Scénario** : S8 « Duel sans chiffres » (1er) · **Univers** : cuisine (fond beurre) · **Style** : E (écran d'appli, cfg qg_hellobank7.py) · **Voix** : Clémence (gradium), choisie par Badr le 22/12/2026, seule
+- **À publier quand Badr le décidera (rien n'est programmé), 1 vidéo par jour au maximum. Activer l'option contenu commercial et l'étiquette contenu généré par IA.**
+
+**Titre TikTok** : Parrainage Hello bank ou BoursoBank : laquelle pour toi ?
+
+**Description (à copier)** :
+```
+Parrainage Hello bank ou BoursoBank : laquelle pour toi ?
+Ça dépend de ton usage : budget à suivre ou carte virtuelle dès l'ouverture.
+Si tu veux que je te parraine, écris-moi.
+Offre soumise à conditions
+Lien de parrainage : je touche une prime · Offre soumise à conditions
+#parrainage #hellobank #boursobank #banqueenligne
+```
+
+**Texte dit à l'oral** : « Hello bank ou BoursoBank : laquelle pour toi ? / Budget à suivre ? BoursoBank a un outil dédié. / Payer dès l'ouverture ? Hello bank propose une carte virtuelle. / Ça dépend de ton usage, pas d'un classement. / Si tu veux ouvrir chez Hello bank, je peux te parrainer : écris-moi. / Une fois client, toi aussi tu parraines : Hello bank verse vingt euros par ami qui remplit les conditions. »
+(Montant dit une fois, à l'oral seulement, jamais écrit : 20 € par parrainage validé.)
+
+**Voix** : Clémence, 1re synthèse, ≈ 180 mots/min, 20,4 s ; transcription conforme (« BoursoBank » transcrit « Boursorama Bank », phonétiquement correct ; « 20 € » OK), crête -2,8 dB avant compression.
+
+**Sources** (lues le 26/12/2026) : https://www.hellobank.fr/fr/votre-offre-parrainage/ (parrain 20 € par parrainage validé) ; https://www.hellobank.fr/ (carte virtuelle dès l'ouverture, offres Hello One / Hello Prime) ; https://www.boursobank.com/banque-en-ligne/ (service de budgétisation Wicount) ; https://www.boursobank.com/bon-plan/parrainage-boursobank (aucun montant parrain affiché).
+
+**Contrôle qualité** : 78/100 (aucun bloquant)
+- ✅ bandeau légal sur toute la vidéo, aucun montant écrit, 20 € dit une seule fois, faits sourcés, « prime » absent de la voix
+- ⚠️ 0-3 s presque statique, mention légale petite
+- Corrections après contrôle (non re-contrôlé) : écran de départ concret (Hello bank / BoursoBank au lieu d'« Option A/B »), chip de fin « sous conditions » (au lieu de « à ton tour »), mention légale agrandie.
+- **Gardien anti-ban : RISQUE MOYEN · 67/100 · ⚠️ À NE PAS PUBLIER en l'état** : style E déjà utilisé le 20/12 (< 14 jours ; tous les autres styles étaient aussi en pause) ; point « 3 phrases d'offre » écarté (ce sont les 2 phrases de fin autorisées : appel à l'action + « toi aussi »). Pour publier : refaire dans un autre style (X, D2 ou C après leur pause).
