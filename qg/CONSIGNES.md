@@ -1,4 +1,4 @@
-# Vidéos « QG » : consignes (version du 23/12/2026)
+# Vidéos « QG » : consignes (version du 12/12/2026, mise à jour 27/12/2026)
 
 Fabriquées par la routine « Vidéos QG » (1 vidéo par jour). Jamais programmées ni publiées : livrées à Badr.
 
@@ -11,7 +11,7 @@ Une vidéo utile et naturelle d'abord, l'offre en deux phrases à la fin. Les ge
 3. La fin, deux phrases au maximum : « Si tu veux ouvrir chez <banque>, je peux te parrainer : écris-moi. » puis, subtilement : « Et une fois client, toi aussi tu pourras parrainer tes amis : <banque> verse jusqu'à <X> euros par ami qui remplit les conditions. » (prime parrain officielle vérifiée le jour même, à l'oral seulement ; sinon sans chiffre). Reformule ces deux phrases chaque jour.
 
 ## Ton
-Tutoiement, phrases de 10 mots maximum, comme un pote qui explique. Pas de vocabulaire de pub. Une voix au débit naturel.
+Tutoiement, phrases de 10 mots maximum, comme un pote qui explique. Pas de vocabulaire de pub. Écris comme dans un vocal à un ami : « y a », « t'as », « franchement », « bon », une petite hésitation (« … ») une ou deux fois au maximum, jamais juste avant ou après le nom de la banque ou un chiffre. Voix : Clémence, au débit naturel.
 
 ## Scénarios
 | Code | Scénario | Exemple d'accroche (à reformuler) |
@@ -28,7 +28,7 @@ Tutoiement, phrases de 10 mots maximum, comme un pote qui explique. Pas de vocab
 | S10 | Un jour, un bon plan | « Un jour, un bon plan ! » : banderole, offre, carte gratuite, « c'est pas fini », blague (règles et exceptions du Gardien dans le message de la routine) |
 
 ## Univers (décor différent chaque jour, toujours dessiné)
-Cuisine, bureau, rue la nuit, salle d'attente, tableau blanc, carnet à spirale, conversation de messagerie, plateau de quiz, chambre, quai de gare, caisse de supermarché, parc, café, bibliothèque, bus. Pas le même univers, la même mascotte ni la même voix deux jours de suite.
+Cuisine, bureau, rue la nuit, salle d'attente, tableau blanc, carnet à spirale, conversation de messagerie, plateau de quiz, chambre, quai de gare, caisse de supermarché, parc, café, bibliothèque, bus. Pas le même univers ni la même mascotte deux jours de suite. La voix reste Clémence.
 
 ## Mot-clé de recherche
 « parrainage <banque> » : petit à l'écran avant 1 s, dit avant 3 s, dans le titre, la 1re ligne de la description et en hashtags (#parrainage + #<banque>).
@@ -58,7 +58,7 @@ Points MOYENS :
 - l'offre évoquée avant la fin (sauf S4 et S7, qui peuvent expliquer le principe sans montant, sans « prime » et sans appel à l'action), ou en plus de deux phrases ;
 - « prime » plus d'une fois, ou « lien », « code », « bio », « DM » hors bandeau et mention légale ;
 - plus de 5 hashtags ;
-- accroche, univers, mascotte, voix ou structure déjà vus dans les 14 derniers jours ;
+- accroche, univers, mascotte ou structure déjà vus dans les 14 derniers jours (la voix de Clémence, choisie par Badr, et la voix d'homme qui lui répond ne comptent pas) ;
 - rappel « contenu commercial » ou « contenu généré par IA » absent de LEGENDES.md ;
 - une accroche qui sonne comme une promesse d'argent (ex. « la banque te paie » sans le ton explicatif de S4).
 Points FAIBLES : tout autre détail à améliorer.

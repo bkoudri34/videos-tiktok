@@ -69,3 +69,5 @@ Note 24/12/2026 : Clémence (gradium, m8gFF1h4OyN25fRO, choisie par Badr, 22/12/
 Note 25/12/2026 : Clémence (gradium, m8gFF1h4OyN25fRO, choisie par Badr, 22/12/2026), voix seule, 6 répliques en un bloc : transcription conforme (« Fortuneo », « 150 euros »), ≈ 173 mots/min ; 1er mot « Parrainage » mal transcrit au 1er essai → reformulé.
 
 Note 26/12/2026 : Clémence (gradium, m8gFF1h4OyN25fRO, choisie par Badr, 22/12/2026), 6 répliques en un bloc, sans speed : transcription conforme (« 20 € » OK, « BoursoBank » transcrit « Boursorama Bank »), ≈ 180 mots/min, crête -2,8 dB.
+
+Note 27/12/2026 : Clémence (gradium, m8gFF1h4OyN25fRO, choisie par Badr, 22/12/2026), 6 répliques en un bloc, sans speed : transcription conforme (« 50 € » OK), ≈ 171 mots/min, crête -1,4 dB après mix.
