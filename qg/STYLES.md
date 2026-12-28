@@ -66,3 +66,5 @@ Note 25/12/2026 : style D utilisé pour le S4 Fortuneo (cfg/qg_fortuneo9.py, fon
 Note 26/12/2026 : E utilisé pour le S8 Hello bank / BoursoBank (cfg/qg_hellobank7.py, variante beurre, copie de qg_monabanq12.py). Vu 20/12 : pause E.
 
 Note 27/12/2026 : V3 utilisé pour le S7 Monabanq (cfg/qg_monabanq14.py, nuit améthyste sans habillage caméra, copie de qg_duel4.py ; rendu ≈ 4 min). 1er V3 depuis le 28/11 : pause V3 jusqu'au 10/01.
+
+Note 28/12/2026 : T utilisé pour le S1 BoursoBank (cfg/qg_boursorama14.py, papier menthe quadrillé, copie de qg_fortuneo8.py). Tous les styles ont servi < 14 j : T vu 21/12 → MOYEN inévitable.
