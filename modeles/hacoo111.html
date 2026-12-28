@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8">
+<title>Tuto resolution 2027 bleu roi dore</title>
+
+<style>
+:root{--bg:#faf9f6}
+/* Style T « Tuto illustré » : papier blanc cassé, dessins au trait noir, annotations au feutre rouge, surligneur jaune.
+   Sous-titres façon TikTok mot par mot (noir, pastille jaune pour le mot clé), au centre-bas hors des 380 px du bas. */
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#faf9f6}
+body{font-family:'Inter',sans-serif;color:#111;-webkit-font-smoothing:antialiased}
+#stage{position:absolute;inset:0;overflow:hidden;background:#faf9f6}
+#cam{position:absolute;inset:0;transform-origin:540px 900px}
+#bgtex{position:absolute;inset:0;background:linear-gradient(rgba(60,90,160,.07) 2px,transparent 2px) 0 0/100% 64px,#faf9f6}
+.abs{position:absolute}
+.scene{position:absolute;left:0;top:0;width:1080px;height:1920px}
+#grain{position:absolute;inset:-200px;opacity:.05;mix-blend-mode:multiply;pointer-events:none}
+#vig{position:absolute;inset:0;background:radial-gradient(120% 90% at 50% 45%,rgba(0,0,0,0) 60%,rgba(60,40,10,.12) 100%)}
+#flash{position:absolute;inset:0;background:#fff3a0;opacity:0;mix-blend-mode:multiply}
+#sub{position:absolute;left:60px;top:1375px;width:960px;text-align:center;font:900 70px/1.12 'Inter',sans-serif;color:#111;transform-origin:50% 50%;z-index:6}
+#sub em{font-style:normal;background:#ffe14d;padding:0 12px;border-radius:10px}
+#sub i{font-style:normal;color:#e63946}
+.ttl{position:absolute;left:60px;top:220px;width:960px;text-align:center;font:900 76px/1.08 'Inter',sans-serif;text-transform:uppercase;color:#111}
+.ttl em{font-style:normal;color:#e63946}
+.ttl mark{background:#ffe14d;color:#111;padding:0 10px}
+.hand{font-family:'Comic Relief','Comic Sans MS',cursive;font-weight:700}
+.note{position:absolute;font:700 46px 'Comic Relief',cursive;color:#e63946;white-space:nowrap}
+.ink path,.ink line,.ink circle,.ink rect,.ink ellipse,.ink polyline{fill:none;stroke:#111;stroke-width:7;stroke-linecap:round;stroke-linejoin:round}
+.red path,.red ellipse,.red line,.red polyline{fill:none;stroke:#e63946;stroke-width:9;stroke-linecap:round;stroke-linejoin:round}
+.dr{stroke-dasharray:1;stroke-dashoffset:1}
+.paper{position:absolute;background:#fff;border:6px solid #111;border-radius:28px;box-shadow:10px 12px 0 #111}
+.row{display:flex;align-items:center;gap:24px;font:800 40px Inter;white-space:nowrap}
+.row .p{margin-left:auto;font:900 44px Inter}
+.ico{filter:drop-shadow(3px 0 0 #111) drop-shadow(-3px 0 0 #111) drop-shadow(0 3px 0 #111) drop-shadow(0 -3px 0 #111)}
+.field{height:100px;border:5px solid #111;border-radius:18px;background:#fff;display:flex;align-items:center;padding:0 24px;font:900 54px 'DejaVu Sans Mono',monospace;white-space:nowrap}
+.field .ph{color:#b9b4aa;font:700 38px Inter}
+.hl{background:#ffe14d;padding:0 8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:100px;padding:0 44px;border-radius:50px;background:#111;color:#fff;font:900 44px Inter;white-space:nowrap}
+.num{position:absolute;width:110px;height:110px;border:7px solid #e63946;border-radius:50%;color:#e63946;font:700 66px 'Comic Relief',cursive;display:flex;align-items:center;justify-content:center;background:#faf9f6}
+.endw{position:absolute;left:110px;top:220px;width:860px;padding:40px 30px 34px;border:7px solid #111;border-radius:40px;background:#fff;text-align:center;box-shadow:12px 14px 0 #111}
+.endw .k{font:900 50px Inter;letter-spacing:2px}
+.endw .c{display:inline-block;margin:10px 0;font:900 130px 'DejaVu Sans Mono',monospace;background:#ffe14d;padding:0 20px;line-height:1.15}
+.endw .d{font:800 42px Inter}
+.endw .b{margin-top:18px;display:inline-block;padding:12px 30px;border-radius:30px;background:#111;color:#fff;font:800 32px Inter}
+.endw .x{margin-top:18px;font:600 24px Inter;color:#555}
+svg *{transform-box:fill-box;transform-origin:center}
+
+
+#bgtex{background:linear-gradient(rgba(31,63,191,.09) 2px,transparent 2px) 0 0/100% 64px,linear-gradient(90deg,rgba(31,63,191,.05) 2px,transparent 2px) 0 0/64px 100%,#fbfbf8 !important}
+.ttl{color:#111}
+.ttl em{color:#1f3fbf}
+.ttl b{color:#d4a017;font-family:'Comic Relief','Comic Sans MS',cursive;font-size:1.25em;-webkit-text-stroke:3px #111;display:inline-block;transform:rotate(-5deg)}
+.ttl mark{background:#ffe7a3}
+#sub em{background:#ffe08a}
+#sub i{color:#1f3fbf}
+#sub u{display:inline-block;text-decoration:none;background:#fff;border:6px solid #111;border-radius:14px;padding:0 16px 4px;font-family:'Archivo Black','Arial Black',sans-serif;font-weight:400;letter-spacing:4px;box-shadow:6px 6px 0 #1f3fbf}
+.note{color:#1f3fbf}
+.note.g{color:#b8860b}
+.cc{position:absolute;left:0;width:1080px;text-align:center;z-index:3}
+.cc .bx{display:inline-block;background:#fff;border:7px solid #111;border-radius:28px;padding:10px 40px 16px;box-shadow:10px 12px 0 #d4a017;white-space:nowrap}
+.cc .k{font:900 34px Inter;letter-spacing:3px}
+.cc .c{font:400 96px/1.1 'Archivo Black','Arial Black',sans-serif;letter-spacing:8px}
+.pap{position:absolute;left:150px;width:780px;padding:30px 40px;background:#fff;border:6px solid #111;border-radius:34px;box-shadow:10px 12px 0 #1f3fbf}
+.pap .t{font:900 40px Inter;margin-bottom:16px}
+.pap .r{height:46px;border-radius:14px;background:#e4e8f6;margin-bottom:12px}
+.pap .k{margin-top:16px;font:900 30px Inter;letter-spacing:3px;color:#1f3fbf}
+.pap .fr{display:flex;gap:16px;margin-top:8px}
+.pap .fr .field{flex:1;height:100px;font:400 54px 'Archivo Black','Arial Black',sans-serif;letter-spacing:4px}
+.pap .ap{height:100px;padding:0 26px;border-radius:18px;background:#dfe5fb;color:#111;font:900 32px Inter;display:flex;align-items:center;border:5px solid #111}
+.pap .ap.dn{background:#1f3fbf;color:#fff;transform:translateY(6px);box-shadow:inset 0 6px 0 rgba(0,0,0,.25)}
+.pap .pay{margin-top:18px;height:84px;border-radius:42px;background:#111;color:#fff;font:900 36px Inter;display:flex;align-items:center;justify-content:center}
+.pap .ln2{margin-top:16px;height:84px;border-radius:18px;border:5px dashed #a9b4d8;display:flex;align-items:center;padding-left:24px;font:900 40px Inter;color:#b33}
+.ck{position:absolute;left:170px;width:740px;background:#fff;border:6px solid #111;border-radius:30px;padding:26px 36px 20px;box-shadow:10px 12px 0 #d4a017}
+.ck .h{font:700 52px 'Comic Relief','Comic Sans MS',cursive;color:#1f3fbf;margin-bottom:10px}
+.ck .h b{color:#d4a017;-webkit-text-stroke:2px #111}
+.ck .it{display:flex;align-items:center;gap:22px;margin:12px 0;font:800 40px Inter;white-space:nowrap}
+.ck s{text-decoration:none;display:flex;flex:none;width:68px;height:68px;border:6px solid #111;border-radius:12px;align-items:center;justify-content:center;font:900 50px Inter;color:#fff;background:#fff}
+.ck s.on{background:#1f3fbf}
+.ck.sm{left:500px;width:440px;padding:16px 22px 10px;box-shadow:7px 8px 0 #d4a017}
+.ck.sm .it{font-size:30px;gap:14px;margin:8px 0}
+.ck.sm s{width:50px;height:50px;font-size:36px;border-width:5px}
+.okl{position:absolute;left:0;width:1080px;text-align:center}
+.okl span{display:inline-block;padding:10px 40px;border:7px solid #111;border-radius:26px;background:#dff5e1;color:#166534;font:900 70px Inter;white-space:nowrap;box-shadow:8px 10px 0 #111}
+.nb{position:absolute;left:480px;top:66px;width:120px;height:120px;border-radius:50%;border:7px solid #111;background:#1f3fbf;color:#fff;font:900 76px/106px Inter;text-align:center;box-shadow:6px 8px 0 #d4a017;z-index:4}
+.pit{position:absolute;left:150px;width:780px;padding:40px 30px 46px;background:#ffe27a;border:6px solid #111;transform:rotate(-3deg);box-shadow:10px 12px 0 rgba(0,0,0,.25);text-align:center}
+.pit .k{font:900 40px Inter;letter-spacing:3px}
+.pit .c{font:400 100px/1.1 'Archivo Black','Arial Black',sans-serif;letter-spacing:6px}
+.pit:before{content:'';position:absolute;left:280px;top:-30px;width:160px;height:56px;background:rgba(200,215,255,.8);border:3px solid rgba(0,0,0,.2);transform:rotate(4deg)}
+.cf{position:absolute;width:22px;height:22px;border:4px solid #111}
+.endw{top:600px !important;box-shadow:12px 14px 0 #1f3fbf !important}
+.endw .c{font:400 120px/1.15 'Archivo Black','Arial Black',sans-serif !important;letter-spacing:6px;background:#ffe08a !important}
+
+</style></head><body>
+<div id="stage">
+ <div id="cam">
+  <div id="bgtex" class="abs"></div>
+
+  <div class="scene" data-s="0"><div class="cf" style="left:120px;top:140px;background:#d4a017;transform:rotate(20deg)" data-g="0.1" data-fx="pop"></div><div class="cf" style="left:900px;top:170px;background:#1f3fbf;transform:rotate(-15deg)" data-g="0.2" data-fx="pop"></div><div class="cf" style="left:960px;top:520px;background:#d4a017;transform:rotate(35deg)" data-g="0.3" data-fx="pop"></div><div class="cf" style="left:80px;top:600px;background:#1f3fbf;transform:rotate(10deg)" data-g="0.2" data-fx="pop"></div><div class="cf" style="left:520px;top:120px;background:#d4a017;transform:rotate(-30deg)" data-g="0.4" data-fx="pop"></div><div class="ttl" style="top:200px;font-size:74px">Ma résolution <b>2027</b><br><mark>qui ne coûte rien</mark></div><div class="cc" style="top:460px"><div class="bx"><div class="k">CODE PROMO :</div><div class="c">HACOO846</div></div></div>
+   <div class="ck " style="top:740px;left:290px;width:640px" data-g="0.1" data-fx="up"><div class="h">Résolutions <b>2027</b></div><div class="it"><s></s><span>Le code AVANT Payer</span></div><div class="it"><s></s><span>Je vérifie la ligne -14 %</span></div><div class="it"><s></s><span>Le code sous la main</span></div></div>
+   <svg class="abs ink" style="left:10px;top:840px;overflow:visible" width="240" height="470" viewBox="0 0 240 470"><g class="ink"><circle cx="120" cy="80" r="56"/><path d="M98 72 l0 6 M142 72 l0 6"/><path d="M94 102 Q120 134 146 102"/>
+ <path d="M120 136 L120 330"/><path d="M120 330 L70 460 M120 330 L170 460"/><path d="M120 190 L40 270"/><path d="M120 190 L210 80"/></g></svg></div>
+  <div class="scene" data-s="1" data-in="pop"><div class="nb">1</div><div class="ttl" style="top:220px;font-size:82px">Le code <em>avant</em> Payer</div>
+   <div class="pap" style="top:400px" data-g="1.0" data-fx="up"><div class="k" style="margin-top:0">CODE PROMO</div>
+    <div class="fr"><div class="field">HACOO846</div><div class="ap">Appliquer</div></div><div class="r" style="margin-top:16px;width:70%"></div><div class="pay">Payer</div></div>
+   <svg class="abs red" style="left:150px;top:470px;overflow:visible" width="560" height="170" viewBox="0 0 560 170"><path class="dr" pathLength="1" d="M44.800000000000004 93.50000000000001 C28.0 17.0,476.0 -8.5,543.1999999999999 76.5 C571.2 153.0,112.0 178.5,33.6 105.4 L67.2 68.0" data-g="1.3" data-fx="draw" style="transform:rotate(-4deg)"/></svg>
+   <div class="note" style="left:200px;top:810px;transform:rotate(-3deg);font-size:58px" data-g="1.3" data-fx="pop">d'abord ici ↑</div>
+   <div class="ck sm" style="top:960px"><div class="it"><s class="on" data-g="1.4" data-fx="stamp">✔</s><span>Code avant Payer</span></div><div class="it"><s></s><span>Ligne -14 %</span></div><div class="it"><s></s><span>Code sous la main</span></div></div>
+   <div class="note g" style="left:90px;top:1020px;transform:rotate(-4deg);font-size:60px" data-g="1.4" data-fx="pop">pas après !</div></div>
+  <div class="scene" data-s="2" data-in="right"><div class="nb">2</div><div class="ttl" style="top:200px;font-size:80px">Appliquer,<br>puis <em>la ligne</em></div>
+   <div class="pap" style="top:440px" data-g="2.0" data-fx="up"><div class="k" style="margin-top:0">CODE PROMO</div>
+    <div class="fr"><div class="field">HACOO846</div><div class="ap dn" data-g="2.1" data-fx="tick">Appliquer</div></div><div class="ln2"></div><div class="pay">Payer</div></div>
+   <svg class="abs red" style="left:30px;top:600px;overflow:visible" width="200" height="280" viewBox="0 0 200 280"><path class="dr" pathLength="1" d="M60 10 C 20 120, 40 200, 150 260 M150 260 L100 255 M150 260 L130 215" data-g="2.2" data-fx="draw"/></svg>
+   <div class="okl" style="top:900px;left:30px" data-g="2.3" data-fx="stamp" data-slow="2.3"><span style="font-size:56px">✔ Code promo : -14 %</span></div>
+   <div class="ck sm" style="top:1080px"><div class="it"><s class="on">✔</s><span>Code avant Payer</span></div><div class="it"><s class="on" data-g="2.3" data-fx="stamp">✔</s><span>Ligne -14 %</span></div><div class="it"><s></s><span>Code sous la main</span></div></div></div>
+  <div class="scene" data-s="3" data-in="left"><div class="ttl" style="top:200px;font-size:76px">Pas de ligne ?<br><em>Je ne paie pas</em> encore</div>
+   <div class="pap" style="top:500px" data-g="3.0" data-fx="up"><div class="k" style="margin-top:0">CODE PROMO</div>
+    <div class="fr"><div class="field" style="color:#9aa"> </div><div class="ap">Appliquer</div></div><div class="ln2">pas de ligne…</div><div class="pay">Payer</div></div>
+   <svg class="abs red" style="left:410px;top:810px;overflow:visible" width="260" height="120" viewBox="0 0 260 120"><path class="dr" pathLength="1" d="M10 10 L250 110" data-g="3.1" data-fx="draw"/><path class="dr" pathLength="1" d="M250 10 L10 110" data-g="3.1" data-fx="draw"/></svg>
+   <svg class="abs ink" style="left:760px;top:990px;overflow:visible" width="240" height="300" viewBox="0 0 260 300"><g class="ink"><path d="M60 250 L60 120 Q60 100 78 100 Q96 100 96 120 L96 60 Q96 40 114 40 Q132 40 132 60 L132 50 Q132 30 150 30 Q168 30 168 50 L168 64 Q168 46 186 46 Q204 46 204 66 L204 190 Q204 260 140 270 L100 270 Q60 268 60 250 Z" style="fill:#fff"/>
+ <path d="M96 120 L96 170 M132 60 L132 160 M168 64 L168 160"/></g></svg>
+   <div class="note" style="left:150px;top:1080px;transform:rotate(-3deg);font-size:58px" data-g="3.2" data-fx="pop">pas encore !</div></div>
+  <div class="scene" data-s="4" data-in="pop"><div class="nb">3</div><div class="ttl" style="top:220px;font-size:80px">Le code <em>sous la main</em></div>
+   <div class="pit" style="top:410px" data-g="4.0" data-fx="up"><div class="k">CODE PROMO :</div><div class="c">HACOO846</div></div>
+   <svg class="abs red" style="left:480px;top:640px;overflow:visible" width="165" height="40" viewBox="0 0 165 40"><path class="dr" pathLength="1" d="M0 8 Q82.5 0 165 10" data-g="4.2" data-fx="draw"/><path class="dr" pathLength="1" d="M10 30 Q82.5 22 159 32" data-g="4.2" data-fx="draw"/></svg>
+   <div class="note" style="left:470px;top:760px;transform:rotate(-3deg);font-size:58px" data-g="4.2" data-fx="pop">deux lettres O</div>
+   <div class="note g" style="left:520px;top:850px;transform:rotate(-2deg);font-size:58px" data-g="4.3" data-fx="pop">puis 8-4-6</div>
+   <div class="ck sm" style="top:1000px"><div class="it"><s class="on">✔</s><span>Code avant Payer</span></div><div class="it"><s class="on">✔</s><span>Ligne -14 %</span></div><div class="it"><s class="on" data-g="4.4" data-fx="stamp">✔</s><span>Code sous la main</span></div></div>
+   <svg class="abs ink" style="left:80px;top:850px;overflow:visible" width="240" height="470" viewBox="0 0 240 470"><g class="ink"><circle cx="120" cy="80" r="56"/><path d="M98 72 l0 6 M142 72 l0 6"/><path d="M104 112 L136 106"/>
+ <path d="M120 136 L120 330"/><path d="M120 330 L70 460 M120 330 L170 460"/><path d="M120 190 L40 270"/><path d="M120 190 L190 150 L150 112"/></g></svg></div>
+  <div class="scene" data-s="5" data-in="pop">
+   <div class="okl" style="top:260px" data-g="5.0" data-fx="stamp"><span>✔ Code promo : -14 %</span></div>
+   <svg class="abs ink" style="left:420px;top:480px;overflow:visible" width="240" height="470" viewBox="0 0 240 470"><g class="ink"><circle cx="120" cy="80" r="56"/><path d="M98 72 l0 6 M142 72 l0 6"/><path d="M94 102 Q120 134 146 102"/>
+ <path d="M120 136 L120 330"/><path d="M120 330 L70 460 M120 330 L170 460"/><path d="M120 190 L40 270"/><path d="M120 190 L210 80"/></g></svg>
+   <div class="note" style="left:300px;top:980px;transform:rotate(-2deg);font-size:58px" data-g="5.1" data-fx="pop">sur la commande</div>
+   <div class="note g" style="left:120px;top:1080px;transform:rotate(-2deg);font-size:48px" data-g="5.2" data-fx="pop">selon les conditions de l'appli</div>
+   <div class="note" style="left:180px;top:1170px;transform:rotate(-2deg);font-size:48px" data-g="5.4" data-fx="pop">liens tendance en bio ↗</div></div>
+  <div class="scene" data-s="6" data-in="pop">
+   <div class="ck " style="top:170px" data-g="6.0" data-fx="up"><div class="h">Résolutions <b>2027</b></div><div class="it"><s class="on">✔</s><span>Le code AVANT Payer</span></div><div class="it"><s class="on">✔</s><span>Je vérifie la ligne -14 %</span></div><div class="it"><s class="on">✔</s><span>Le code sous la main</span></div></div>
+   <div class="endw" data-g="6.0" data-fx="up"><div class="k">CODE PROMO :</div><div class="c">HACOO846</div><div class="d">-14 % sur ta commande</div>
+    <div class="b" data-g="6.1" data-fx="pop">liens des articles tendance en bio</div><div class="x">Offre soumise aux conditions de l'appli</div></div>
+   <div class="note" style="left:200px;top:1180px;transform:rotate(-3deg);font-size:58px" data-g="6.2" data-fx="pop">enregistre-la pour 2027 ↗</div>
+  </div>
+
+  <div id="sub" class="abs"></div>
+ </div>
+ <div id="flash"></div><div id="grain"></div><div id="vig"></div>
+</div>
+<script>
+// Timeline computed from the real voice-over (Speko, speed 1.08): scene starts S, subtitle groups G[scene] = [start, end, text]
+const S=[0.0, 4.283, 8.247, 11.77, 13.9, 20.445, 25.472], END=30.404;
+const G=[[[0.04, 0.705, "<i>Code promo</i>"], [0.705, 1.802, "<u>HACOO846</u> :"], [1.802, 2.362, "ma <em>résolution</em>"], [2.362, 3.203, "2027"], [3.203, 4.203, "sur l'appli."]], [[4.323, 5.035, "Un : ne plus jamais"], [5.035, 5.644, "<em>payer sans.</em>"], [5.644, 6.473, "Le code, je le mets"], [6.473, 7.315, "<i>avant</i> de toucher Payer."], [7.315, 8.167, "Pas après."]], [[8.287, 8.89, "Deux : j'appuie"], [8.89, 9.561, "sur <i>appliquer,</i>"], [9.561, 10.185, "et je vérifie"], [10.185, 11.69, "la ligne <em>-14&nbsp;%</em>"]], [[11.81, 12.412, "Pas de ligne ?"], [12.412, 12.852, "<em>Je ne paie pas</em>"], [12.852, 13.41, "encore."]], [[13.94, 14.641, "Trois : le code"], [14.641, 15.77, "<i>sous la main.</i>"], [15.77, 16.629, "<em>Deux lettres O,</em>"], [16.629, 18.156, "puis 8-4-6."], [18.156, 18.896, "Code promo"], [18.896, 20.365, "<u>HACOO846</u>."]], [[20.485, 21.367, "<em>-14&nbsp;%</em>"], [21.367, 21.988, "sur la commande,"], [21.988, 22.904, "selon les conditions"], [22.904, 23.491, "de l'appli."], [23.491, 24.602, "Les liens tendance"], [24.602, 25.392, "sont <i>en bio.</i>"]], [[25.512, 26.185, "<em>Enregistre-la :</em>"], [26.185, 27.231, "la seule résolution"], [27.231, 28.204, "<i>facile à tenir.</i>"]]];
+const CAM=0.6, PUSH=0.010;
+const $=id=>document.getElementById(id);
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const eo=x=>1-Math.pow(1-cl(x),3);
+const eb=x=>{x=cl(x);const c1=1.70158,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
+// G[i][j] = start time of subtitle group j of scene i (absolute, seconds, from the real voice-over)
+const GT=(i,j)=>G[i][Math.min(j,G[i].length-1)][0];
+(function(){const c=document.createElement('canvas');c.width=c.height=512;const x=c.getContext('2d');const d=x.createImageData(512,512);
+ let s=23;for(let i=0;i<d.data.length;i+=4){s=(s*16807)%2147483647;const v=(s%255);d.data[i]=d.data[i+1]=d.data[i+2]=v;d.data[i+3]=255}
+ x.putImageData(d,0,0);$('grain').style.backgroundImage=`url(${c.toDataURL()})`;})();
+function tr(el,o,tx=0,ty=0,sc=1,rot=0){el.style.opacity=o;el.style.transform=`translate(${tx}px,${ty}px) scale(${sc}) rotate(${rot}deg)`;el.style.visibility=o<=0.001?'hidden':'visible'}
+const scenes=[...document.querySelectorAll('.scene')].map(el=>{const [a,b]=el.dataset.s.split('-').map(Number);return {el,a,b:b===undefined?a:b,inn:el.dataset.in||'up'}});
+document.querySelectorAll('[data-fx=tw]').forEach(el=>{const t=el.textContent;el.innerHTML=[...t].map(c=>`<span class=ch>${c===' '?'&nbsp;':c}</span>`).join('');});
+const CAMA=(typeof CAM!=='undefined')?CAM:1;
+const items=[...document.querySelectorAll('[data-g]')].map(el=>{const [i,j]=el.dataset.g.split('.').map(Number);return {el,i,j,fx:el.dataset.fx||'pop',cnt:el.dataset.count?Number(el.dataset.count):null,suf:el.dataset.suf||' €'}});
+const SLOW=document.querySelector('[data-slow]');
+const slowT=SLOW?GT(...SLOW.dataset.slow.split('.').map(Number)):-9;
+function itemAt(it,t,final){
+ const d=final?9:t-GT(it.i,it.j); const el=it.el;
+ if(d<0){el.style.opacity=0;el.style.visibility='hidden';return}
+ if(it.fx==='tw'){el.style.visibility='visible';el.style.opacity=1;const cs=el.querySelectorAll('.ch');const n=cs.length;const k=d/0.032;cs.forEach((c,i)=>{const v=cl(k-i,0,4)/4;c.style.opacity=v;c.style.filter=v<1?`blur(${(1-v)*8}px)`:'none';});return}
+ if(it.fx==='draw'){el.style.visibility='visible';el.style.opacity=1;el.style.strokeDashoffset=1-eo(d/0.45);return}
+ if(it.fx==='growY'){el.style.visibility='visible';el.style.opacity=1;el.style.transform=`scaleY(${cl(d/1.6)})`;return}
+ if(it.fx==='sweep'){el.style.visibility='visible';el.style.opacity=1;el.style.transform=`rotate(${-90+360*eo(d/1.4)}deg)`;return}
+ if(it.fx==='fade'){el.style.visibility='visible';el.style.opacity=cl(d/0.35);el.style.transform='none';return}
+ if(it.fx==='strike'){el.style.visibility='visible';el.style.opacity=1;el.style.transform=`scaleX(${eo(d/0.25)})`;return}
+ el.style.visibility='visible';
+ let o=cl(d/0.12),tx=0,ty=0,sc=1,rot=0;
+ if(it.fx==='pop'){sc=0.6+0.4*eb(d/0.35)}
+ else if(it.fx==='up'){ty=(1-eb(d/0.4))*160}
+ else if(it.fx==='right'){tx=(1-eb(d/0.4))*420}
+ else if(it.fx==='left'){tx=-(1-eb(d/0.4))*420}
+ else if(it.fx==='stamp'){sc=1+0.7*(1-eo(d/0.28));rot=-6*(1-eo(d/0.28))}
+ else if(it.fx==='tick'){sc=1+0.35*(1-eo(d/0.3))}
+ if(el===SLOW){const md=d;sc*=1+0.12*Math.pow(1-cl(md/1.3),2.5)}
+ if(it.fx==='type'){el.style.opacity=1;el.style.transform='none';const n=el.textContent.length,k=Math.min(n,Math.floor(cl(d/0.7)*n+0.999));el.style.clipPath=`inset(0 ${100-100*k/n}% 0 0)`;}
+ else if(it.fx==='grow'){el.style.opacity=1;el.style.transform=`scaleX(${eb(d/0.5)})`;}
+ else {el.style.opacity=o;el.style.transform=`translate(${tx}px,${ty}px) scale(${sc}) rotate(${rot}deg)`;}
+ if(it.cnt!==null){const dur=el===SLOW?1.1:0.55;el.querySelector('.v').textContent=Math.round(it.cnt*eo(d/dur))+it.suf}
+}
+function sceneAt(sc,t){
+ const t0=S[sc.a], t1=S[sc.b+1]??END;
+ const d=t-t0, o2=t-(t1-0.08);
+ if(d<0||o2>0.18){sc.el.style.opacity=0;sc.el.style.visibility='hidden';return}
+ let o=cl(d/0.1),tx=0,ty=0,s=1;
+ if(sc.a>0){ if(sc.inn==='up')ty=(1-eb(d/0.42))*520; else if(sc.inn==='right')tx=(1-eb(d/0.42))*900; else if(sc.inn==='left')tx=-(1-eb(d/0.42))*900; else if(sc.inn==='pop')s=0.7+0.3*eb(d/0.4);}
+ else o=1;
+ if(o2>0){const k=eo(o2/0.18);o*=1-k;tx-=k*260;}
+ tr(sc.el,o,tx,ty,s);
+}
+function renderAt(t){
+ const hx=(Math.sin(t*1.05)*9+Math.sin(t*3.4+2)*3)*CAMA, hy=(Math.cos(t*0.85)*7+Math.sin(t*2.7)*3)*CAMA, hr=Math.sin(t*0.6+1)*0.6*CAMA;
+ let pz=0;for(const s of S.slice(1)){const d=t-s;if(d>=0&&d<0.35)pz=Math.max(pz,(1-eo(d/0.35))*0.07*CAMA)}
+ const md=t-slowT; let mz=0; if(md>0&&md<1.4) mz=0.05*Math.sin(cl(md/1.4)*Math.PI);
+ const push=(typeof PUSH!=='undefined')?PUSH*((t-(S.filter(x=>x<=t).pop()||0))):0;
+ $('cam').style.transform=`translate(${hx}px,${hy}px) rotate(${hr}deg) scale(${1+pz+mz+push})`;
+ if($('tm')){const r=Math.max(0,END-t);$('tm').textContent='00:'+String(Math.floor(r)).padStart(2,'0')+'.'+String(Math.floor((r%1)*100)).padStart(2,'0');}
+ if($('rec'))$('rec').style.opacity=(Math.floor(t*1.6)%2)?0.25:1;
+ $('flash').style.opacity=(md>=0&&md<0.12)?0.35*(1-md/0.12):0;
+ const lp=t-(END-0.45);
+ for(const sc of scenes){ if(lp>0&&sc.a===0){tr(sc.el,eo(lp/0.25),0,0,1.06-0.06*eo(lp/0.4));} else if(lp>0){sceneAt(sc,t);const o=parseFloat(sc.el.style.opacity||0)*(1-eo(lp/0.2));sc.el.style.opacity=o;} else sceneAt(sc,t);}
+ for(const it of items) itemAt(it,t,lp>0&&it.i===0);
+ if(typeof extra==='function')extra(t);
+ // subtitles
+ let txt='',st=-1;
+ for(let i=0;i<G.length;i++)for(const [ts,te,s] of G[i]){if(t>=ts&&t<te){txt=s;st=ts}}
+ const sub=$('sub');if(sub.dataset.cur!==txt){sub.innerHTML=txt;sub.dataset.cur=txt}
+ sub.style.transform=`scale(${txt?1+0.12*(1-eo((t-st)/0.12)):1})`;sub.style.opacity=txt?1:0;
+ $('grain').style.transform=`translate(${Math.floor((Math.sin(t*91.3)*.5+.5)*180)}px,${Math.floor((Math.cos(t*77.9)*.5+.5)*180)}px)`;
+}
+renderAt(0);
+window.READY=true;
+</script></body></html>
