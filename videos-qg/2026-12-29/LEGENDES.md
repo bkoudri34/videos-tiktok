@@ -31,3 +31,34 @@ Lien de parrainage : je touche une prime · Offre soumise à conditions
 - https://www.fortuneo.fr/compte-bancaire/carte-fosfo-mastercard : carte gratuite à partir d'un paiement par mois
 - https://www.fortuneo.fr/compte-bancaire/conditions-octroi-carte-bancaire : Fosfo sans conditions de revenus ou d'encours
 - Garantie des dépôts : conseil général, aucun chiffre ni fait propre à Fortuneo affirmé
+
+
+## 2_hello-bank_S10.mp4
+
+- **Banque** : Hello bank (fortuneo = vidéo habituelle du jour ; monabanq = S10 d'hier ; boursorama écartée : seul « jusqu'à 180 € » filleul publié, aucune prime parrain). Hello bank = S10 le plus ancien (27/12) ; héros, animal, fond et blague changés.
+- **Scénario** : S10 « Un jour, un bon plan » (7e S10)
+- **Style** : J (dessin à la main, réservé au S10), fond rose poudré, qg_bonplan_hello-bank3.html
+- **Voix** : Clémence (gradium), 1re prise ; transcription conforme sauf « Hello bank » compris « chez la banque » (comme les 24/12 et 27/12 ; à écouter avant de publier) ; « Yanis » compris « Yannis »
+- **Héros et blague** : Yanis, 36 ans (pull violet à rayures, cheveux blonds, barbe) + hamster ; « Yanis, lui, a voulu payer sa baguette avec son hamster. Refusé : le boulanger veut la carte. » (fait vrai : la condition de la carte porte sur un paiement ou retrait par carte)
+- **À publier quand Badr le décidera (rien n'est programmé), 1 vidéo par jour au maximum, activer l'option contenu commercial et l'étiquette contenu généré par IA.**
+- **Fin de l'offre** : parrainage avant le 11/01/2027 à 15 h (sous réserve d'évolution de la date).
+
+**Titre TikTok** : Parrainage Hello bank : Yanis veut payer sa baguette avec son hamster
+
+**Description** :
+```
+Parrainage Hello bank : Yanis veut payer sa baguette avec son hamster.
+Offre jusqu'au 11/01/2027 à 15 h. Carte Hello One gratuite avec 1 paiement ou retrait par carte dans le mois (sinon la carte est payante).
+Si tu veux que je te parraine, écris-moi.
+Lien de parrainage : je touche une prime · Offre soumise à conditions
+#parrainage #hellobank #banqueenligne #conseils
+```
+
+**Texte dit** : Un jour, un bon plan ! Aujourd'hui : le parrainage Hello bank. Tu ouvres un compte avec un parrain, et la banque t'offre quatre-vingts euros. Et la carte ? Elle est gratuite ! Un paiement ou retrait par mois. Mais attends… c'est pas fini ! Une fois client, c'est toi qui parraines. Et pour chaque ami, t'as vingt euros. Yanis, lui, a voulu payer sa baguette avec son hamster. Refusé : le boulanger veut la carte. Si ça te dit, écris-moi, je te parraine. Un jour, un bon plan !
+
+**Contrôle qualité** : 84/100, aucun point bloquant. Points faibles : condition de la carte affichée dans la scène suivante « gratuite » (pas dessous), condition orale abrégée (« par mois »), pancarte « 1 JOUR | 1 BON PLAN » un peu serrée à 0 s et 28 s, bandeau petit, ≈ 1 s de silence final. 83 mots, 29,2 s, MP4 7,5 Mo.
+**Gardien anti-ban** : avec les exceptions de Badr : RISQUE FAIBLE · 94/100 · PUBLIABLE. Sans ces exceptions : ÉLEVÉ (montants dits, « bon plan » dit et écrit, « t'offre », « c'est toi qui parraines », offre en plus de deux phrases).
+
+**À dire en privé** : prime filleul 80 € (Hello One, sans condition de revenus, ouverture d'un premier compte ; versement : voir le règlement) ; carte Hello One à 0 €/mois seulement avec 1 paiement ou retrait par carte dans le mois calendaire, sinon 6 €/mois (Hello Prime : 0 € seulement avec 1 500 € versés par mois) ; parrain : 20 € par parrainage validé, 20 parrainages par an maximum.
+
+**Sources** (lues le 29/12/2026) : https://www.hellobank.fr/fr/votre-offre-parrainage/ (filleul 80 €, parrain 20 €, avant le 11/01/2027 à 15 h, Hello One 0 €/mois dès 1 usage carte) ; https://www.boursobank.com/bon-plan/parrainage-boursobank (écartée : filleul « jusqu'à 180 € », aucun montant parrain).
