@@ -70,3 +70,5 @@ Note 27/12/2026 : V3 utilisé pour le S7 Monabanq (cfg/qg_monabanq14.py, nuit am
 Note 28/12/2026 : T utilisé pour le S1 BoursoBank (cfg/qg_boursorama14.py, papier menthe quadrillé, copie de qg_fortuneo8.py). Tous les styles ont servi < 14 j : T vu 21/12 → MOYEN inévitable.
 
 Mise à jour 29/12/2026 : style C utilisé pour le S5 Fortuneo (cfg/qg_fortuneo10.py, bleu ciel, copie de qg_boursorama11.py). Déjà vu le 18/12 et le 22/12 : changer de style la prochaine fois (D, E ou X).
+
+Note 30/12/2026 : D2 utilisé pour le S2 Hello bank (plateau de quiz, papier abricot, cfg/qg_hellobank8.py, copie de qg_hellobank4.py ; Léa écharpe bleue + Sam casquette rouille/nœud violet). D2 vu 23/12 et quiz vu 21/12 : gardien MOYEN, pause D2 jusqu'au 06/01.
