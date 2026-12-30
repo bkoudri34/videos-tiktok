@@ -28,3 +28,29 @@ Lien de parrainage : je touche une prime · Offre soumise à conditions
 - **Gardien anti-ban : RISQUE ÉLEVÉ · 49/100 (1er rendu) · ⚠️ À NE PAS PUBLIER en l'état**
 
 **Sources** (lues le 30/12/2026) : https://www.hellobank.fr/fr/votre-offre-parrainage/ (parrain 20 € par parrainage validé, avant le 11/01/2027 à 15 h, « sous réserve d'évolution ») ; https://hellobank.fr/fr/conditions-reglementations/FGDR et la notice FGDR hellobank.fr (protection des dépôts BNP Paribas, dont Hello bank, par le FGDR) ; « Hello bank! est une marque de BNP Paribas » (conditions générales hellobank.fr).
+
+## 2_monabanq_S10.mp4
+
+- **Banque** : Monabanq (hello-bank = vidéo habituelle du jour et S10 d'hier ; fortuneo : offre finie le 31/12, donc demain ; boursorama : prime parrain non affichée sur le site officiel, seulement « jusqu'à 180 € » filleul, fin 05/01/2027 14 h ; monabanq = S10 du 28/12).
+- **Scénario** : S10 « Un jour, un bon plan » (8e S10) · **Style** : J (dessin à la main), fond bleu ciel clair, qg_bonplan_monabanq3.html · **Voix** : Clémence (gradium), 1 seule prise conforme (« Monabanq » bien compris, « 280 € » et « 50 € » bien dits)
+- **Héros et blague** : Sacha, 33 ans (cheveux noirs frisés, pull vert sapin, sans lunettes ni barbe) + poisson rouge dans son bocal ; « Sacha voulait son poisson comme parrain. Refusé : il faut être client, et le poisson n'a qu'un bocal. » (fait vrai : le parrain doit être client majeur)
+- **À publier quand Badr le décidera (rien n'est programmé), 1 vidéo par jour au maximum, activer l'option contenu commercial et l'étiquette contenu généré par IA.**
+- **Fin de l'offre** : aucune date de fin affichée sur le site (parrainage valable depuis le 16/11/2026, offre de bienvenue depuis le 01/07/2026 ; Monabanq peut la modifier à tout moment).
+
+**Titre TikTok** : Parrainage Monabanq : Sacha veut son poisson comme parrain
+
+**Description** :
+Parrainage Monabanq : Sacha veut son poisson comme parrain.
+Offre de parrainage en cours, sans date de fin affichée sur le site. Carte Visa proposée avec un compte à forfait mensuel.
+Si tu veux que je te parraine, écris-moi.
+Lien de parrainage : je touche une prime · Offre soumise à conditions
+#parrainage #monabanq #banqueenligne
+
+**Texte dit** : Un jour, un bon plan ! Aujourd'hui : le parrainage Monabanque. Tu ouvres un compte avec un parrain, et la banque t'offre jusqu'à deux cent quatre-vingts euros. Et la carte ? Une Visa, et tout se fait en ligne ! Mais attends… c'est pas fini ! Une fois client, c'est toi qui parraines. Et pour chaque ami, t'as jusqu'à cinquante euros. Sacha voulait son poisson comme parrain. Refusé : il faut être client, et le poisson n'a qu'un bocal. Si ça te dit, écris-moi, je te parraine. Un jour, un bon plan ! (≈ 86 mots, 28,4 s ; jamais « gratuite » : compte à forfait mensuel, écrit sous la carte)
+
+**Contrôle** : 1er rendu qualité 72/100 (titre « IL FAUT ÊTRE CLIENT » coupé, condition apparue trop tard, crête -0,6 dB) → corrigé (titre retiré, condition dès l'arrivée de la carte, crête -3 dB). Re-contrôle : qualité 88/100, aucun point bloquant. Reste : étiquette « VISA » dessinée sur la carte (texte, pas le logo), pastilles « 1 JOUR / 1 BON PLAN » un peu serrées, textes du téléphone petits, texte 86 mots (1 de trop).
+**Gardien anti-ban** : RISQUE FAIBLE · 91/100 avec les exceptions de Badr ; sans ces exceptions : ÉLEVÉ (montant 280 € dit à l'oral, « bon plan », « t'offre », « c'est toi qui parraines », offre en plus de deux phrases). MP4 6,3 Mo.
+
+**À dire en privé** : le compte n'est PAS gratuit : forfait mensuel (Pratiq+ 3,90 €/mois, Uniq 6 €/mois, Uniq+ 12 €/mois relevés le 25/12, non revérifiés aujourd'hui). « Jusqu'à 280 € » pour le filleul = 20 € à l'ouverture + 60 € si 300 € versés dans le mois + 60 € (carte Visa, 30 paiements en 2 mois) + 80 € (mobilité bancaire, domiciliation gardée 12 mois) + 60 € (fidélité au 13e mois, 2 autres produits dont un d'épargne) ; reprise possible des primes si clôture dans les 12 mois. Parrain : 50 € si le filleul ouvre un Uniq+, 30 € pour Uniq ou Pratiq+, versés sous 60 jours si le compte du filleul est toujours ouvert ; parrain client majeur résidant en France ; 5 parrainages par année glissante ; filleul majeur, résident en France, jamais client Monabanq.
+
+**Sources** (lues le 30/12/2026) : https://www.monabanq.com/fr/parrainage.html (parrain jusqu'à 50 €, filleul jusqu'à 280 €, mentions légales, pas de date de fin) ; https://www.boursobank.com/bon-plan/parrainage-boursobank et https://www.fortuneo.fr/parrainage (écartées : prime parrain BoursoBank non affichée ; Fortuneo fin 31/12/2026).
