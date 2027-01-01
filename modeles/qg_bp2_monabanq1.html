@@ -1,0 +1,136 @@
+<!doctype html><meta charset=utf-8><style>html,body{margin:0;background:#fdf1e3}svg{display:block}@font-face{font-family:'Patrick Hand';src:url(qg_polices/patrick-hand.woff2)}@font-face{font-family:'Permanent Marker';src:url(qg_polices/permanent-marker.woff2)}@font-face{font-family:'Caveat';src:url(qg_polices/caveat.woff2)}</style><div id=r></div><script>
+const Q={"q1": 0.3, "q1_": 1.203, "q2": 1.403, "q2_": 2.052, "q3": 2.272, "q3_": 2.847, "q4": 3.097, "q4_": 3.552, "q5": 3.832, "q5_": 4.244, "logo": 4.664, "logo_": 6.105, "titre": 6.605, "titre_": 8.02, "a1": 8.47, "a1_": 8.843, "a1b": 8.993, "a1b_": 11.145, "a2": 11.365, "a2_": 12.543, "b1": 12.793, "b1_": 14.37, "b2": 14.49, "b2_": 15.481, "b3": 15.581, "b3_": 16.912, "b4": 17.032, "b4_": 17.998, "ea": 18.218, "ea_": 18.769, "d1": 18.949, "d1_": 19.763, "d1b": 19.863, "d1b_": 20.99, "d2": 21.19, "d2_": 22.749, "f1": 22.989, "f1_": 23.871, "f2": 23.971, "f2_": 24.987, "f3": 25.127, "f3_": 26.687, "eb": 26.927, "eb_": 27.666, "g1": 27.866, "g1_": 29.807, "g2": 29.947, "g2_": 30.913, "h1": 31.173, "h1_": 31.834, "h2": 31.934, "h2_": 32.442, "h3": 32.562, "h3_": 33.207, "z": 33.547, "z_": 34.877, "DUR": 36.13};
+const INK='#23211f',SK='#f0bf95',HF="'Patrick Hand',cursive",TF="'Permanent Marker',cursive",NF="'Caveat',cursive";
+const TEAL='#1f7a8c',CORAL='#f2704f',MUST='#f0b429',CREAM='#fdf1e3',VIO='#6b4fa0',GRN='#2f9e5b',ROSE='#e0608a';
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),lerp=(a,b,p)=>a+(b-a)*p;
+const eo=p=>1-Math.pow(1-cl(p),3),back=p=>{p=cl(p);const c=1.9;return 1+(c+1)*Math.pow(p-1,3)+c*Math.pow(p-1,2)};
+const pr=(t,a,d=.3)=>cl((t-a)/d);
+const G=(x,y,s,c,r=0,o=1)=>`<g transform="translate(${x} ${y}) rotate(${r}) scale(${s})" opacity="${o}">${c}</g>`;
+const pop=(t,a,x,y,c,r=0,s=1)=>t<a?'':G(x,y,s*back(pr(t,a,.28)),c,r);
+const P=(d,f='none',w=7,st=INK,x='')=>`<path d="${d}" fill="${f}" stroke="${st}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round" ${x}/>`;
+const C=(x,y,r,f,w=7,ry)=>`<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${ry||r}" fill="${f}" stroke="${INK}" stroke-width="${w}"/>`;
+const R=(x,y,w,h,r,f,sw=7)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}" stroke="${INK}" stroke-width="${sw}"/>`;
+const T=(x,y,s,txt,f=INK,ff=TF,a='middle',x2='')=>`<text x="${x}" y="${y}" font-size="${Math.round(s*(f==HF?1.15:f==NF?1.2:.88))}" fill="${f}" font-family="${ff}" text-anchor="${a}" ${x2}>${txt}</text>`;
+const sh=(x,y,w)=>`<ellipse cx="${x}" cy="${y}" rx="${w}" ry="13" fill="#23211f" opacity=".12"/>`;
+function arm(sx,sy,hx,hy,b,col,hand=SK){const mx=(sx+hx)/2,my=(sy+hy)/2,dx=hx-sx,dy=hy-sy,l=Math.hypot(dx,dy)||1,ex=mx-dy/l*b,ey=my+dx/l*b,d=`M${sx} ${sy}Q${ex} ${ey} ${hx} ${hy}`;return P(d,'none',46)+P(d,'none',32,col)+C(hx,hy,20,hand,6)}
+const blink=(t,o=0)=>((t+o)%2.7)<.12;
+function mouth(m,y,w=1){if(m=='o')return C(0,y,13,'#7c2f2a',5,16);if(m=='h')return P(`M-26 ${y-6}Q0 ${y+30} 26 ${y-6}Z`,'#7c2f2a',5);if(m=='s')return P(`M-18 ${y+6}Q0 ${y-8} 18 ${y+6}`,'none',6);if(m=='t'){return C(0,y,16,'#7c2f2a',5,4+9*w)}return P(`M-20 ${y-2}Q0 ${y+14} 20 ${y-2}`,'none',6)}
+// personnage adulte : o={h1:[x,y],h2:[x,y],b1,b2,m,brow,look,kind,col,walk}
+function man(t,o={}){const k=o.kind||'karim',col=o.col||MUST,w=o.walk?Math.sin(t*14)*22:0,bob=Math.sin(t*5+(o.ph||0))*3,lk=(o.look||0)*9,br=o.brow||0;
+ const pant=o.pant||'#34495e',h1=o.h1||[-88,-205],h2=o.h2||[88,-205];
+ let s=sh(0,2,95);
+ s+=P(`M-52 -215L${-46-w} -18L${-8-w} -18L-2 -190L2 -190L${8+w} -18L${46+w} -18L52 -215Z`,pant);
+ for(const q of[-30-w,30+w])s+=P(`M${q-26} -20Q${q-26} 0 ${q-20} 0L${q+34} 0Q${q+36} -22 ${q+10} -24Z`,'#fff',6);
+ let u='';
+ if(!o.front1)u+=arm(-56,-372,h1[0],h1[1],o.b1??18,col);
+ u+=P('M-60 -396Q0 -424 60 -396Q74 -300 66 -196L-66 -196Q-74 -300 -60 -396Z',col);
+ u+=P('M-66 -222L66 -222','none',5)+(k=='karim'?P('M-68 -318Q0 -304 68 -318M-69 -290Q0 -276 69 -290','none',9,'#fff'):'');
+ u+=P('M-22 -404L-20 -430L20 -430L22 -404Q0 -392 -22 -404Z',SK,6);
+ u+=C(-74,-488,14,SK,6)+C(74,-488,14,SK,6);
+ let hd=C(0,-494,74,SK,7,80);
+ if(k=='karim'){hd+=P('M-74 -480Q-78 -410 -36 -396Q0 -384 36 -396Q78 -410 74 -480Q58 -452 34 -458Q0 -468 -34 -458Q-58 -452 -74 -480Z','#3a2a22',6);
+  hd+=P('M-78 -500Q-92 -590 -30 -596Q-10 -616 26 -600Q90 -596 78 -500Q62 -548 20 -546Q-30 -536 -52 -552Q-70 -536 -78 -500Z','#3a2a22',6)}
+ if(k=='lea'){hd=P('M-84 -400Q-112 -600 0 -604Q112 -600 84 -400Q60 -388 0 -392Q-60 -388 -84 -400Z',(o.hair||'#b5532b'))+hd+P('M-74 -500Q-60 -586 6 -580Q70 -580 76 -500Q40 -520 10 -556Q-20 -516 -74 -500Z',(o.hair||'#b5532b'),6)}
+ if(k=='tom'){hd+=P('M-80 -512Q-80 -606 0 -604Q80 -606 80 -512Q0 -536 -80 -512Z',TEAL,7)+C(0,-612,17,'#fff',6)}
+ if(k=='sam'){hd+=P('M-78 -505Q-86 -592 0 -598Q86 -592 78 -505Q60 -556 0 -556Q-60 -556 -78 -505Z','#8f8a86',6)+P('M-34 -444Q-18 -462 0 -450Q18 -462 34 -444Q16 -438 0 -444Q-16 -438 -34 -444Z','#8f8a86',5)}
+ if(k=='mia'){hd+=C(0,-600,34,'#2b2b3a',6)+P('M-78 -494Q-84 -584 0 -582Q84 -584 78 -494Q50 -546 0 -546Q-50 -546 -78 -494Z','#2b2b3a',6)}
+ const ey=-496;
+ if(blink(t,o.ph||0))hd+=P(`M-40 ${ey}L-20 ${ey}M20 ${ey}L40 ${ey}`,'none',6);
+ else hd+=`<circle cx="${-29+lk}" cy="${ey}" r="8" fill="${INK}"/><circle cx="${29+lk}" cy="${ey}" r="8" fill="${INK}"/>`;
+ if(k=='karim')hd+=`<g fill="none" stroke="${CORAL}" stroke-width="6"><circle cx="-29" cy="${ey}" r="24"/><circle cx="29" cy="${ey}" r="24"/><path d="M-5 ${ey}L5 ${ey}"/></g>`;
+ hd+=br>0?P('M-46 -536Q-31 -552 -16 -542M16 -542Q31 -552 46 -536','none',7):P(`M-46 ${-532-br*12}L-16 ${-530-br*4}M16 ${-530-br*12}L46 ${-532-br*16}`,'none',7);
+ hd+=P(`M${lk} -484Q${14+lk} -468 ${lk-2} -464`,'none',5);
+ hd+=`<g transform="translate(0 -433)">${mouth(o.m||'n',k=='karim'?0:-4,Math.abs(Math.sin(t*17)))}</g>`;
+ u+=`<g transform="rotate(${(o.tilt||0)+Math.sin(t*3)*1.5} 0 -410)">${hd}</g>`;
+ if(o.front1)u+=arm(-56,-372,h1[0],h1[1],o.b1??18,col);
+ u+=arm(56,-372,h2[0],h2[1],o.b2??-18,col);
+ return s+`<g transform="translate(0 ${bob})">${u}</g>`}
+const env=(c='#fff')=>R(-62,-42,124,84,8,c,6)+P('M-60 -38L0 12L60 -38','none',6)+C(0,8,17,CORAL,5);
+const tick=(c='#2f9e5b')=>P('M-26 0L-6 22L30 -26','none',15,c);
+function phone(c,w=300,h=540){return R(-w/2,-h/2,w,h,40,'#2b2b33')+R(-w/2+16,-h/2+22,w-32,h-44,24,'#fff',5)+c}
+function stamp(txt,col,s=74,w){w=w||txt.length*s*.6+50;return `<rect x="${-w/2}" y="${-s*.8}" width="${w}" height="${s*1.5}" rx="12" fill="${CREAM}" stroke="${col}" stroke-width="9"/>`+T(0,s*.3,s,txt,col)}
+
+// === A CHANGER CHAQUE JOUR : BANK, les 5 questions (QT) et leurs objets (scene 0), le titre (scene 2), les scenes 3 a 12, ST (debut de chaque dessin), SUB (sous-titres) ===
+// boite a outils : man (kind lea, karim, mia, sam), hero, pote, coco (perroquet), bank, carte, phone, invit, envl, qm, stamp, pop, D (dessin qui se trace), G (place/echelle/rotation), R, P, C, T
+const DUR=Q.DUR,BANK='Monabanq';
+// etape 8 : le trait se dessine, puis la couleur arrive
+const dr=(c,p)=>{if(p>=1)return c;const a=eo(cl(p*1.5)),f=cl((p-.45)/.55);const ln=c.replace(/<(path|rect|ellipse|circle) /g,'<$1 pathLength="1" ').replace(/stroke="#[0-9a-fA-F]+" stroke-width="32"/g,`stroke="${CREAM}" stroke-width="32"`).replace(/stroke="(#[0-9a-fA-F]+)"/g,(m,q)=>q==INK||q==CREAM?m:'stroke="none"');return (f<1?`<g style="--o:${(1-a).toFixed(3)}" class="d">${ln}</g>`:'')+(f>0?`<g opacity="${f.toFixed(3)}">${c}</g>`:'')};
+const D=(t,a,x,y,s,c,r=0,d=.55)=>t<a?'':G(x,y,s,dr(c,pr(t,a,d)),r);
+const say=(t,...w)=>w.some(([a,b])=>t>=a-.03&&t<=b+.03);
+const spk=(t,a,b)=>say(t,[a,b])?'t':'n';
+// Coco, le perroquet (personnage a nous)
+function coco(t,o={}){const c='#43a868',dk='#2c7f4c',tk=o.talk?Math.abs(Math.sin(t*19)):0,w=o.wing??(8+Math.sin(t*5)*5),bob=o.talk?Math.abs(Math.sin(t*9))*-9:Math.sin(t*3)*2;
+ let s=sh(0,2,70)+P('M-24 -16L-24 2L-40 6M-24 2L-12 6M24 -16L24 2L12 6M24 2L40 6','none',7,'#c77f1e');
+ let u=P('M-34 -96Q-84 -48 -126 -44L-102 -18L-96 8Q-38 -8 -4 -50Z',dk);
+ u+=P('M-66 -140Q-84 -26 0 -14Q84 -26 66 -140Q64 -278 0 -282Q-64 -278 -66 -140Z',c)+P('M-40 -96Q-38 -34 0 -30Q38 -34 40 -96Q20 -118 0 -106Q-20 -118 -40 -96Z','#ffe08a',5);
+ u+=P('M-8 -278Q-30 -330 -46 -326Q-44 -296 -18 -272ZM0 -280Q-2 -344 16 -350Q26 -310 14 -276ZM12 -274Q36 -318 52 -308Q48 -284 26 -264Z',CORAL,6);
+ u+=C(-30,-204,29,'#fff',5)+C(30,-204,29,'#fff',5);const lx=(o.look||0)*8,ly=(o.ly||0)*8;
+ u+=blink(t,.7)?P('M-50 -204L-12 -204M12 -204L50 -204','none',6):`<circle cx="${-26+lx}" cy="${-203+ly}" r="${o.big?15:12}" fill="${INK}"/><circle cx="${26+lx}" cy="${-203+ly}" r="${o.big?15:12}" fill="${INK}"/><circle cx="${-22+lx}" cy="${-208+ly}" r="4" fill="#fff"/><circle cx="${30+lx}" cy="${-208+ly}" r="4" fill="#fff"/>`;
+ if(o.sad)u+=P('M-52 -240L-14 -250M52 -240L14 -250','none',6);
+ u+=P(`M-15 -168Q0 ${-150+tk*30} 15 -168Z`,'#7c2f2a',5)+P('M-24 -190Q0 -212 24 -190Q24 -168 0 -152Q-24 -168 -24 -190Z',MUST,6);
+ const wg=(k,r)=>`<g transform="translate(${k*62} -158) scale(${k} 1) rotate(${-r})">`+P('M-4 -8Q44 14 40 78Q38 96 20 86Q-12 62 -10 6Z',dk,6)+P('M14 40L24 70M4 30L10 58','none',4,'#8fd0a6')+'</g>';
+ return s+`<g transform="translate(0 ${bob}) rotate(${(o.tilt||0)+Math.sin(t*4)*1.5})">${u}${wg(-1,o.wl??w)}${wg(1,o.wr??w)}</g>`}
+const hero=(t,o)=>man(t,{kind:'lea',hair:'#2f2622',col:VIO,pant:'#34495e',...o});
+const pote=(t,o)=>man(t,{kind:'sam',col:MUST,pant:'#5a4636',ph:1.3,...o});
+const invit=R(-78,-54,156,108,10,'#fff',6)+R(-62,-38,124,76,6,'#fff3d6',3)+T(0,-4,20,'INVITATION',INK,HF)+P('M-34 20L34 20','none',5,CORAL);
+const envl=P('M-66 -44L66 -44L66 44L-66 44Z','#fff',6)+P('M-64 -40L0 14L64 -40','none',6)+C(0,10,17,ROSE,5);
+const bank=(nm,sm=1)=>P('M-190 -330L0 -450L190 -330Z',VIO)+R(-172,-330,344,300,6,'#fff')+R(-196,-34,392,34,6,VIO)+[-126,126].map(x=>R(x-16,-310,32,270,4,'#e4dcf3',5)).join('')+T(0,-352,nm.length>7?40:46,nm,'#fff',HF)+C(-42,-196,9,INK,0)+C(42,-196,9,INK,0)+(sm?P('M-36 -156Q0 -112 36 -156Z','#7c2f2a',5):P('M-20 -146L20 -146','none',6));
+const carte=R(-260,-160,520,320,34,ROSE)+P('M-256 60Q-90 -50 60 66T256 0','none',12,'#f2a1ba')+R(-208,-60,84,66,12,MUST,5)+P('M-208 -28L-124 -28M-166 -60L-166 6','none',4)+T(196,-96,58,'Visa','#fff',NF,'end','font-weight="bold" font-style="italic"');
+const qm=(col,s=1)=>P('M-86 -170Q-92 -268 4 -270Q104 -268 100 -178Q96 -116 36 -84Q18 -72 18 -28L-34 -28Q-36 -96 14 -126Q48 -146 46 -176Q42 -216 4 -216Q-34 -214 -34 -170Z',col,9);
+const banner=(t,a)=>{const p=back(pr(t,a,.4)),y=462+Math.sin(t*6)*4,c=pr(t,a+.15,.6);
+ const bx=lerp(-60,1180,cl((t-a)/1.9)),by=q=>325+Math.sin(q/95)*22;let tr='';for(let q=-40;q<bx-60;q+=34)tr+=`M${q} ${by(q)}L${q+15} ${by(q+15)}`;
+ const bee=G(bx,by(bx)+20,.9,P('M-58 22Q-30 -34 62 -34Q40 26 -34 28Z',CORAL,6)+P('M-84 40Q-30 8 40 -22M-14 8L-16 -10M10 -4L10 -20','none',5),Math.sin(t*7)*16);
+ return bee
+ +G(215,1080,.9,dr(hero(t,{h1:[-84,-215],h2:[92,-440+Math.sin(t*12)*18],b2:-22,m:'h',brow:1,look:1}),c))+G(850,1080,.9,dr(pote(t,{h2:[84,-215],h1:[-92,-440+Math.sin(t*12+1)*18],b1:22,m:'h',brow:1,look:-1}),c))+G(532,1085,1.4,dr(coco(t,{big:1,wl:70+Math.sin(t*16)*22,wr:70+Math.sin(t*16)*22}),c))
+ +`<g transform="translate(525 ${y}) rotate(${Math.sin(t*5)*1.1}) scale(${lerp(.3,1,p)})">`+R(-400,-78,330,156,30,GRN)+R(-70,-78,470,156,30,VIO)+T(-235,28,80,'1 jour','#fff')+T(165,28,78,'1 bon plan','#fff')+'</g>'};
+// les 13 dessins
+const ST=[0,Q.logo-.22,Q.titre-.3,Q.a1-.12,Q.a2-.1,Q.b1-.12,Q.b2-.06,Q.ea-.1,Q.d1-.06,Q.d2-.08,Q.f1-.12,Q.eb-.1,Q.h1-.14,Q.z-.16,99];
+const QS=[Q.q1,Q.q2,Q.q3,Q.q4,Q.q5],QC=[VIO,CORAL,GRN,ROSE,MUST];
+const QT=['Faut-il fermer son ancien compte ?','Je change de banque ?','Et mes prélèvements ?','Ça se complique ?',"Qui s'en occupe ?"];
+const letters=(t,a,d,x,y,s,txt,col)=>{const n=Math.floor(cl((t-a)/d)*txt.length+.001);return T(x,y,s,txt.slice(0,n),col||INK,NF,'start','font-weight="bold" xml:space="preserve"')};
+function scene(t){let i=0;while(t>=ST[i+1])i++;const a=ST[i],u=t-a;
+ if(i==0){let k=0;while(k<4&&t>=QS[k+1]-.12)k++;const q0=k?QS[k]-.12:0,ob=[()=>G(0,0,1.5,invit,-5),()=>G(0,0,1.6,envl,5),()=>G(0,170,.72,bank('BANQUE',0)),()=>G(0,20,.62,carte,-6),()=>G(0,175,.62,pote(t,{h1:[-150,-440],m:'h'}))+G(-150,-110,.5,qm(CORAL))][k]();
+  const pp=pr(t,q0,.22);return G(640,745,1.62*lerp(k?.9:.8,1,back(pp)),qm(QC[k]),Math.sin(t*7)*3)+G(640,875,back(pr(t,q0+.05,.25)),ob)
+   +G(255,1100,1.42,coco(t,{talk:say(t,[Q.q1,Q.q1_],[Q.q2,Q.q2_],[Q.q3,Q.q3_],[Q.q4,Q.q4_],[Q.q5,Q.q5_]),big:1,look:1,ly:-.6,tilt:k%2?-6:5,wr:k%2?95:30,wl:k%2?20:80}))}
+ if(i==1)return banner(t,a);
+ if(i==2){const w=.52;return letters(t,a+.12,w,170,560,104,'Faut-il fermer')+letters(t,a+.12+w,w*1.1,105,700,104,'son ancien compte ?',VIO)+(t<a+1.25?G(lerp(250,900,cl(((t-a-.12)%w)/w)),t<a+.12+w?500:650,.9,P('M0 40L16 -6L86 -96L116 -72L46 18Z',MUST,6)+P('M0 40L16 -6L46 18Z','#fff',5)):'')+(t>a+1.22?P(`M175 742Q500 ${770} ${lerp(230,880,eo(pr(t,a+1.2,.3)))} 738`,'none',9,CORAL):'')+G(525,1100,.92,coco(t,{big:1,ly:-1,look:-.3}))}
+
+ if(i==3){const sp=say(t,[Q.a1,Q.a1_],[Q.a1b,Q.a1b_]);
+  const oldc=R(-130,-80,260,160,18,'#e9e2d5')+R(-100,-36,80,60,10,MUST,4)+P('M-100 50L100 50M-100 78L40 78','none',6,'#b7ad98')+T(0,-104,46,'ancien compte',INK,HF);
+  return D(t,a,235,1095,1,hero(t,{h2:[130,-330],b2:-14,h1:[-130,-330],b1:14,m:sp?'t':'h',look:1,brow:1}))+D(t,a+.08,730,700,1.3,oldc,-4)
+   +pop(t,Q.a1b+.25,600,980,R(-170,-62,340,124,24,'#d6efdc')+T(0,26,84,'garder',GRN,NF,'middle','font-weight="bold"')+tick(),-3)
+   +pop(t,Q.a1b+1.25,830,1130,R(-170,-62,340,124,24,'#fbd9cf')+T(0,26,84,'fermer',CORAL,NF,'middle','font-weight="bold"'),4)}
+ if(i==4){const sheet=R(-40,-52,80,104,6,'#fff',5)+P('M-24 -24L24 -24M-24 0L24 0M-24 24L8 24','none',5,'#b7ad98');let sh2='';
+  for(let k=0;k<3;k++){const p=((u*.9+k*.33)%1);sh2+=G(lerp(300,600,p),820-Math.sin(p*3.14)*150+k*30,.9,sheet,lerp(-14,14,p),Math.sin(p*3.14)*1.2)}
+  return D(t,a,690,1090,1.45,bank(BANK),0,.5)+D(t,a+.12,200,1095,.95,pote(t,{h2:[110,-330],b2:-12,m:say(t,[Q.a2,Q.a2_])?'t':'h',look:1,brow:1}))+sh2+(t>a+1.0?pop(t,a+1.0,690,420,tick(),0,1.6):'')}
+ if(i==5){const ok=t>Q.b1+.72,c=T(0,-165,30,'Nouveau compte',INK,HF)+R(-112,-125,224,58,12,'#eef4f5',4)+R(-112,-48,224,58,12,'#eef4f5',4)+P('M-92 -96L20 -96M-92 -19L-10 -19','none',7,'#b9add6')+R(-112,40,54,54,10,'#fff',5)+T(-48,77,21,'avec un parrain',INK,HF,'start')+(t>Q.b1+.45?G(-86,64,.75*back(pr(t,Q.b1+.45,.2)),tick()):'')+R(-90,130,180,66,33,ok?GRN:VIO,5)+T(0,176,38,'Ouvrir','#fff',HF);
+  return D(t,a,665,745,1.12,phone(c),3)+D(t,a+.08,260,1095,.95,hero(t,{h2:[lerp(100,205,eo(pr(t,a+.35,.4))),-310],b2:-10,m:'h',look:1}))}
+ if(i==6){const s3=Q.b4+.05,n=[s3,s3+.3,s3+.6],lb=[['à','l\'ouverture'],['1er','versement'],['avec','la carte']];const up=eo(pr(t,s3,.35)),show=t<s3;
+  let st='';for(let k=0;k<3;k++)st+=t<n[k]?'':G(0,(1-back(pr(t,n[k],.22)))*60,1,R(368+k*196,1095-(k+1)*108,196,(k+1)*108,8,['#cfe8d8','#f8dfa0','#f4c0d0'][k])+T(466+k*196,1095-(k+1)*108+44,33,lb[k][0],INK,HF)+T(466+k*196,1095-(k+1)*108+84,33,lb[k][1],INK,HF));
+  return D(t,a,225,1095,1,hero(t,{h2:show?[120,-440]:[100,-330],b2:-20,h1:show?[-120,-440]:[-88,-205],b1:show?20:18,m:say(t,[Q.b2,Q.b2_],[Q.b3,Q.b3_],[Q.b4,Q.b4_])?'t':'h',brow:1.3,look:1}))+(t>Q.b2+.1?G(660,lerp(700,560,up),lerp(2.5,1.7,up)*back(pr(t,Q.b2+.1,.3)),envl,Math.sin(t*6)*5):'')+(t>Q.b2+.3?pop(t,Q.b2+.3,show?660:752,show?480:400,T(0,0,86,'la prime',ROSE),-3):'')+st}
+ if(i==7)return G(525,1100,lerp(1.2,1.95,back(pr(t,a,.28))),coco(t,{talk:say(t,[Q.ea,Q.ea_]),big:1,wl:90,wr:90,tilt:-4}))+pop(t,a+.12,850,560,T(0,0,170,'?',ROSE),14)+pop(t,a+.2,190,560,G(0,0,.34,carte),-14);
+ if(i==8){const g=t>=Q.d1b+.5;return D(t,a,540,600,1.32,carte,-6+Math.sin(u*2.2)*3)+D(t,a+.2,180,1100,.95,hero(t,{h2:[120,-340],b2:-16,m:say(t,[Q.d1,Q.d1_],[Q.d1b,Q.d1b_])?'t':'h',look:1,brow:1}))+(g?pop(t,Q.d1b+.5,590,900,stamp('SANS CONDITION',GRN,88),-6):'')+(g?pop(t,Q.d1b+.65,610,1040,T(0,0,58,'de revenus',INK,HF,'middle','font-weight="bold"')):'')+(g?pop(t,Q.d1b+.6,930,430,T(0,0,120,'✦',MUST)):'')}
+ if(i==9){const cal=R(-100,-110,200,220,16,'#fff')+R(-100,-110,200,58,16,CORAL)+T(0,-68,40,'chaque mois','#fff',HF)+[0,1,2,3].map(k=>C(-54+k*36,-10,9,'#e5dccb',0)+C(-54+k*36,30,9,'#e5dccb',0)).join('')+C(-18,30,13,CORAL,5);
+  return D(t,a,540,600,1.05,carte,4)+D(t,a+.15,880,430,1.1,cal,6)+D(t,a+.25,225,1095,.95,pote(t,{h2:[120,-340],b2:-14,m:say(t,[Q.d2,Q.d2_])?'t':'h',look:1,brow:1}))+pop(t,a+.3,560,860,stamp('FORFAIT MENSUEL',CORAL,76),-5)+pop(t,a+.5,590,1010,T(0,0,50,'compte avec forfait mensuel',INK,HF,'middle','font-weight="bold"'))}
+ if(i==10){const tw=t>Q.f2-.05,e=t>Q.f3,F=[[640,'karim','#d98a5b',0],[865,'mia','#7fb7c9',.35]];let s=D(t,a,225,1095,1.05,hero(t,{h2:tw?[150,-380]:[88,-205],b2:-16,h1:e?[-110,-520]:[-88,-205],b1:-14,m:t<Q.f3_?'t':'h',brow:1,look:1}));s+=pop(t,Q.f2+.02,225,395,T(0,0,112,'TOI',VIO),-4);
+  F.forEach(([x,k,c,d],n)=>{const b=Q.f3-.15+d;if(t<b)return;const p=eo(pr(t,b,.35));s+=G(lerp(1250,x,p),1095,.92,man(t,{kind:k,col:c,ph:n+2,walk:p<1,m:'h',look:-1,h1:p==1?[-96,-430]:[-88,-205],b1:16}));if(t>b+.4)s+=G(x-8,484+Math.sin(t*6+n)*6,.95*back(pr(t,b+.4,.25)),envl,n?6:-6)});
+  if(t<Q.f3-.1&&tw)s+=G(690,760,back(pr(t,Q.f2+.25,.3))*1.5,invit,Math.sin(t*5)*6);if(t>Q.f3+.1)s+=pop(t,Q.f3+.1,752,400,T(0,0,76,'par ami',CORAL),2);return s}
+ if(i==11){const r=t>=Q.g2-.02,m=t>=Q.g1-.02,cup=P('M-44 -90L44 -90L30 20Q0 40 -30 20Z','#dff0ff',7)+P('M0 30L0 90M-36 92L36 92','none',8);
+  const hat=G(0,0,1,P('M-30 -278L0 -372L30 -278Z',ROSE,7)+C(0,-376,9,MUST,4));
+  return D(t,a,300,1100,1.55,coco(t,{talk:say(t,[Q.eb,Q.eb_]),big:!r,sad:r,look:1,wl:r?6:85,wr:r?6:85,tilt:r?-8:0}))+G(300,1100,1.55,hat)+D(t,a,780,1095,1.05,hero(t,{h1:m?[-150,-330]:[-88,-205],b1:14,m:say(t,[Q.g1,Q.g1_],[Q.g2,Q.g2_])?'t':'h',look:-1,brow:r?1:0}))
+   +(t<Q.g1?pop(t,a+.1,640,560,G(0,0,1,cup),8):'')+(m?pop(t,Q.g1+.2,640,430,stamp('CLÔTURE GRATUITE',GRN,66),-4):'')
+   +(r?pop(t,Q.g2,650,760,G(0,0,1.5,cup)+P('M-70 -110L70 70M70 -110L-70 70','none',18,'#d6362f'),3):'')}
+ if(i==12)return D(t,a,255,1095,1.05,hero(t,{h2:[128,-560+Math.sin(t*13)*18],b2:-30,m:'t',brow:1,look:1,h1:[-88,-205]}))+pop(t,Q.h2-.04,680,560,P('M-250 -130Q-250 -170 -210 -170L210 -170Q250 -170 250 -130L250 70Q250 110 210 110L-130 110L-215 185L-195 110Q-250 110 -250 70Z','#fff')+T(0,-25,100,'Écris-moi',VIO)+(t>Q.h3?T(0,62,54,'je te parraine',INK,HF):''),2)+D(t,a+.15,800,1100,1.05,coco(t,{look:-1,wl:70+Math.sin(t*15)*25,wr:20,big:1}));
+ 
+ return banner(t,a);
+}
+// sous-titres : aucun montant ecrit
+const SUB=[...QS.map((q,k)=>[k?q-.05:0,k<4?QS[k+1]-.05:Q.logo-.25,QT[k]]),[Q.a1-.05,Q.a1b-.05,'Non.'],[Q.a1b-.05,Q.a2-.08,'Tu choisis : garder ou fermer'],[Q.a2-.05,Q.b1-.1,"Ta nouvelle banque s'en charge"],[Q.b1-.05,Q.b2-.05,'Chez '+BANK+', avec un parrain'],[Q.b2-.05,Q.b3-.03,'tu peux recevoir…'],[Q.b3-.03,Q.b4-.03,"jusqu'à…"],[Q.b4-.03,Q.ea-.1,'en plusieurs étapes'],[Q.ea-.05,Q.d1-.08,'Et la carte, alors ?'],[Q.d1-.05,Q.d1b-.03,'Une carte Visa'],[Q.d1b-.03,Q.d2-.03,'sans condition de revenus'],[Q.d2-.03,Q.f1-.08,'Le compte a un forfait mensuel'],[Q.f1-.05,Q.f2-.03,'Et une fois client,'],[Q.f2-.03,Q.f3-.03,"c'est toi qui parraines"],[Q.f3-.03,Q.eb-.12,'et pour chaque ami…'],[Q.eb-.05,Q.g1-.05,'Et un pot de départ, alors ?'],[Q.g1-.05,Q.g2-.05,'Fermer un compte est gratuit'],[Q.g2-.05,Q.h1-.1,'Pas de pot de départ !'],[Q.h1-.05,Q.h2-.03,'Si ça te dit,'],[Q.h2-.03,Q.h3-.03,'écris-moi,'],[Q.h3-.03,Q.z-.18,'je te parraine']];
+window.draw=t=>{const q=Math.floor(t*8)%4;const b=SUB.find(x=>t>=x[0]&&t<x[1]);let i=0;while(t>=ST[i+1])i++;const tz=1+.014*Math.min(3,(t-ST[i]))/2;
+ document.getElementById('r').innerHTML=`<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1920" viewBox="0 0 1080 1920"><style>.d path,.d rect,.d ellipse,.d circle{stroke-dasharray:1;stroke-dashoffset:var(--o);fill-opacity:0}.d text{opacity:0}</style><defs><filter id="w" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".022" numOctaves="2" seed="${q+3}"/><feDisplacementMap in="SourceGraphic" scale="6"/></filter></defs><rect width="1080" height="1920" fill="${CREAM}"/><g transform="translate(0 50)">`
+ +`<g transform="translate(540 760) scale(${tz}) translate(-540 -760)"><g filter="url(#w)">${scene(t)}</g></g>`
+ +`<rect x="290" y="196" width="470" height="66" rx="33" fill="${INK}"/>`+T(525,242,40,'parrainage '+BANK,'#fff',HF)
+ +(b?G(525,1250,lerp(.9,1,back(pr(t,b[0],.15))),T(0,0,b[2].length>27?56:66,b[2],INK,HF,'middle',`font-weight="bold" stroke="${CREAM}" stroke-width="14" paint-order="stroke" stroke-linejoin="round"`)):'')
+ +`<rect x="105" y="1326" width="840" height="112" rx="18" fill="#fff" stroke="#9aa79f" stroke-width="3"/>`+T(525,1374,38,'Lien de parrainage : je touche une prime',INK,HF)+T(525,1420,38,'Offre soumise à conditions',INK,HF)+`</g></svg>`};
+window.renderAt=draw;draw(0);window.READY=true;
+</script>
