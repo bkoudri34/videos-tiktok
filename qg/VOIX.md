@@ -81,3 +81,5 @@ Note 30/12/2026 : Clémence (gradium, m8gFF1h4OyN25fRO, choisie par Badr, 22/12/
 Note 31/12/2026 : Clémence (gradium, m8gFF1h4OyN25fRO, choisie par Badr, 22/12/2026), voix seule, 5 répliques en un bloc, sans speed : transcription conforme (« Monabanq », « 50 € » OK), ≈ 175 mots/min, crête -1,4 dB après mix.
 
 Note 01/01/2027 : Clémence (gradium, m8gFF1h4OyN25fRO, choisie par Badr, 22/12/2026), voix seule, 6 répliques en un bloc, sans speed : transcription conforme (« Fortuneo », « 130 euros » OK ; « supermarché » transcrit « super marché »), ≈ 173 mots/min, crête -1,8 dB après mix.
+
+Note 02/01/2027 : Clémence (gradium, m8gFF1h4OyN25fRO, choisie par Badr, 22/12/2026), voix seule, 5 répliques en un bloc, sans speed : transcription conforme (« BoursoBank » transcrit « Boursorama Bank »), ≈ 185 mots/min, crête -2,1 dB avant mix.

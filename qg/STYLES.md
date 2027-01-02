@@ -76,3 +76,5 @@ Note 30/12/2026 : D2 utilisé pour le S2 Hello bank (plateau de quiz, papier abr
 Note 31/12/2026 : style D utilisé pour le S3 Monabanq (cfg/qg_monabanq15.py, fond bleu nuit 0x1b2340, copie de qg_fortuneo9.py ; SPLITS manuels car les pauses entre répliques sont courtes). D vu 25/12, 19/12, 13/12 : pause D.
 
 Note 01/01/2027 : style X utilisé pour le S4 Fortuneo (cfg/qg_fortuneo11.py, fond brun-jaune « caisse », mascotte verte « Caissier » = `caissier()` dérivée de `mascot()`, icônes `svgico()` chariot et caisse, copie de qg_monabanq11.py). X vu 16/12 et 24/12 : pause X.
+
+Mise à jour 02/01/2027 : style E utilisé pour le S6 BoursoBank (cfg/qg_boursorama15.py, variante chambre lavande, copie de qg_hellobank7.py).
